@@ -1,0 +1,808 @@
+/**
+ * WP LocalAccessible – settings page.
+ *
+ * Builds on the WordPress admin styles. Also loaded into the live preview iframe for the
+ * sample page (section "Sample page"); all other rules are scoped to `.wpla-admin`.
+ */
+
+/* ------------------------------------------------------------------ Layout */
+
+.wpla-admin {
+	--wpla-admin-primary: #1d4ed8;
+	--wpla-admin-on-primary: #ffffff;
+	--wpla-admin-border: #c3c4c7;
+	--wpla-admin-muted: #50575e;
+}
+
+.wpla-admin .wpla-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.wpla-admin .wpla-main,
+.wpla-admin .wpla-preview {
+	min-width: 0;
+}
+
+/* ------------------------------------------------------------- Info notice */
+
+.wpla-admin .wpla-intro {
+	position: relative;
+	margin: 16px 0;
+	padding-inline-end: 38px;
+}
+
+.wpla-admin .wpla-intro p {
+	max-width: 70em;
+}
+
+.wpla-admin .notice-dismiss[hidden] {
+	display: none;
+}
+
+/* -------------------------------------------------------------------- Tabs */
+
+.wpla-admin .wpla-tablist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 16px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpla-admin .wpla-tablist-item {
+	margin: 0;
+}
+
+.wpla-admin.wpla-js .wpla-tablist {
+	gap: 4px;
+	border-bottom: 1px solid var(--wpla-admin-border);
+}
+
+.wpla-admin.wpla-js .wpla-tablist-item {
+	margin-bottom: -1px;
+}
+
+.wpla-admin.wpla-js .wpla-tab {
+	display: block;
+	padding: 9px 16px;
+	border: 1px solid var(--wpla-admin-border);
+	border-radius: 4px 4px 0 0;
+	background: #f6f7f7;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.5;
+	text-decoration: none;
+}
+
+.wpla-admin.wpla-js .wpla-tab:hover {
+	background: #ffffff;
+	color: #135e96;
+}
+
+.wpla-admin.wpla-js .wpla-tab:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.wpla-admin.wpla-js .wpla-tab[aria-selected="true"] {
+	/* The thick top border marks the selected tab independently of the colours. */
+	padding-top: 6px;
+	border-top: 4px solid #2271b1;
+	border-bottom-color: #ffffff;
+	background: #ffffff;
+	color: #1d2327;
+}
+
+/* ------------------------------------------------------------------ Panels */
+
+.wpla-admin .wpla-panel {
+	margin-top: 24px;
+}
+
+.wpla-admin.wpla-js .wpla-panel {
+	margin-top: 0;
+	padding: 4px 24px 8px;
+	border: 1px solid var(--wpla-admin-border);
+	border-top: 0;
+	background: #ffffff;
+}
+
+.wpla-admin.wpla-js .wpla-panel:focus {
+	outline: 2px solid #2271b1;
+	outline-offset: -2px;
+}
+
+/* With tabs, the tab names the panel; the heading stays for screen readers. */
+.wpla-admin.wpla-js .wpla-panel-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.wpla-admin .wpla-panel-intro {
+	max-width: 60em;
+	margin: 1em 0;
+}
+
+.wpla-admin .form-table td p.description {
+	max-width: 50em;
+}
+
+/* Radios and checkboxes with long labels: the text wraps next to the control. */
+.wpla-admin .wpla-radio {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 8px;
+	align-items: start;
+	margin: 0 0 10px;
+}
+
+.wpla-admin .wpla-radio:last-of-type {
+	margin-bottom: 0;
+}
+
+.wpla-admin .wpla-radio input[type="radio"],
+.wpla-admin label.wpla-check input[type="checkbox"] {
+	grid-column: 1;
+	margin: 2px 0 0;
+}
+
+.wpla-admin .form-table td fieldset .wpla-radio label {
+	grid-column: 2;
+	margin: 0 !important;
+}
+
+.wpla-admin .form-table td fieldset .wpla-radio .description {
+	grid-column: 2;
+	margin: 2px 0 0 !important;
+}
+
+.wpla-admin fieldset > p.description:last-child {
+	margin-top: 10px;
+}
+
+.wpla-admin label.wpla-check {
+	display: inline-grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 8px;
+	align-items: start;
+	margin: 2px 0;
+}
+
+/* Several checkboxes in one group: one per line. */
+.wpla-admin .form-table td fieldset label.wpla-check {
+	display: grid;
+	margin: 0 0 10px !important;
+}
+
+/* Distances from the edge. */
+.wpla-admin .wpla-offsets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+}
+
+.wpla-admin .wpla-offset {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.wpla-admin .wpla-offsets .description {
+	flex-basis: 100%;
+}
+
+/* ---------------------------------------------------------- Icon choices */
+
+.wpla-admin .wpla-icon-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.wpla-admin .wpla-icon-choice {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 14px 6px 10px;
+	border: 1px solid #8c8f94;
+	border-radius: 8px;
+	background: #ffffff;
+}
+
+.wpla-admin .wpla-icon-choice:has(input:checked) {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+.wpla-admin .wpla-icon-choice input[type="radio"] {
+	margin: 0;
+}
+
+.wpla-admin .form-table td fieldset .wpla-icon-choice label {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 !important;
+	cursor: pointer;
+}
+
+.wpla-admin .wpla-icon-sample {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background: var(--wpla-admin-primary);
+	color: var(--wpla-admin-on-primary);
+	/* Two-tone edge, as on the website: visible on any background. */
+	box-shadow: 0 0 0 2px #ffffff, 0 0 0 3px rgba(0, 0, 0, 0.55);
+}
+
+.wpla-admin .wpla-icon-sample svg {
+	width: 26px;
+	height: 26px;
+}
+
+/* ------------------------------------------------------------ Colour fields */
+
+.wpla-admin .wpla-color-field {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.wpla-admin input.wpla-color-hex {
+	width: 8em;
+}
+
+.wpla-admin input.wpla-color-picker {
+	width: 48px;
+	height: 32px;
+	padding: 2px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #ffffff;
+	cursor: pointer;
+}
+
+.wpla-admin input.wpla-color-picker:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.wpla-admin .wpla-color-auto {
+	display: block;
+	margin-top: 10px;
+}
+
+/* ----------------------------------------------------------- Contrast check */
+
+.wpla-admin .wpla-contrast-list {
+	margin: 0;
+}
+
+.wpla-admin .wpla-contrast-list li {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	margin: 0 0 6px;
+}
+
+.wpla-admin .wpla-contrast-list .dashicons {
+	flex: none;
+}
+
+.wpla-admin .wpla-check-pass .dashicons {
+	color: #007017;
+}
+
+.wpla-admin .wpla-check-fail {
+	font-weight: 600;
+}
+
+.wpla-admin .wpla-check-fail .dashicons {
+	color: #b32d2e;
+}
+
+/* ------------------------------------------------ Functions and profiles */
+
+.wpla-admin .wpla-group {
+	min-width: 0;
+	margin: 8px 0 24px;
+	padding: 0;
+	border: 0;
+}
+
+.wpla-admin .wpla-group-legend {
+	padding: 0;
+}
+
+.wpla-admin .wpla-group-title {
+	margin: 1em 0 0.5em;
+	font-size: 1.15em;
+}
+
+.wpla-admin .wpla-bulk {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 12px;
+}
+
+.wpla-admin .wpla-bulk[hidden] {
+	display: none;
+}
+
+.wpla-admin .wpla-option-list {
+	display: grid;
+	gap: 6px;
+	max-width: 60em;
+	margin: 0;
+}
+
+.wpla-admin .wpla-option {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 10px;
+	align-items: start;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #ffffff;
+}
+
+.wpla-admin .wpla-option > input {
+	grid-column: 1;
+	margin: 2px 0 0;
+}
+
+.wpla-admin .wpla-option > label {
+	grid-column: 2;
+	font-weight: 600;
+}
+
+.wpla-admin .wpla-option > .description,
+.wpla-admin .wpla-option > .wpla-uses {
+	grid-column: 2;
+	margin: 4px 0 0;
+}
+
+.wpla-admin .wpla-uses-label {
+	font-weight: 600;
+}
+
+.wpla-admin .wpla-uses-list {
+	display: inline;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpla-admin .wpla-uses-list li {
+	display: inline;
+	margin: 0;
+}
+
+.wpla-admin .wpla-uses-list li:not(:last-child)::after {
+	content: ", ";
+}
+
+.wpla-admin .wpla-uses-list li.is-off {
+	color: var(--wpla-admin-muted);
+}
+
+.wpla-admin .wpla-off-note[hidden],
+.wpla-admin .wpla-profile-empty[hidden] {
+	display: none;
+}
+
+.wpla-admin .wpla-profile-empty {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+	margin: 6px 0 0;
+	color: #8a2424;
+}
+
+.wpla-admin .wpla-note {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	max-width: 60em;
+	margin: 16px 0;
+	padding: 12px 16px;
+	border-inline-start: 4px solid #72aee6;
+	background: #f0f6fc;
+}
+
+.wpla-admin .wpla-note .dashicons {
+	flex: none;
+	color: #135e96;
+}
+
+.wpla-admin .wpla-hint {
+	margin: 0;
+}
+
+.wpla-admin .wpla-hint a,
+.wpla-admin .wpla-statement-view {
+	display: inline-block;
+	margin-inline-start: 8px;
+}
+
+/* ----------------------------------------------------------------- Tools */
+
+.wpla-admin .wpla-tools {
+	margin: 8px 0 16px;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+}
+
+.wpla-admin .wpla-tool {
+	max-width: 60em;
+	margin: 16px 0;
+	padding: 4px 16px 8px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.wpla-admin .wpla-tool h4 {
+	margin: 1em 0 0.5em;
+	font-size: 14px;
+}
+
+.wpla-admin .button .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	line-height: 1;
+	vertical-align: -4px;
+}
+
+.wpla-admin .button.wpla-button-danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.wpla-admin .button.wpla-button-danger:hover,
+.wpla-admin .button.wpla-button-danger:focus {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.wpla-admin .button.wpla-button-danger:focus {
+	box-shadow: 0 0 0 1px #8a2424;
+}
+
+/* ------------------------------------------------------------ Help tab */
+
+.wpla-admin .wpla-help h3 {
+	margin-top: 1.75em;
+}
+
+.wpla-admin .wpla-help p,
+.wpla-admin .wpla-list,
+.wpla-admin .wpla-facts {
+	max-width: 60em;
+}
+
+.wpla-admin .wpla-list {
+	padding-inline-start: 1.5em;
+	list-style: disc;
+}
+
+.wpla-admin .wpla-facts li {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.wpla-admin .wpla-facts .dashicons {
+	flex: none;
+	color: #007017;
+}
+
+.wpla-admin .wpla-datasheet {
+	max-width: 60em;
+}
+
+.wpla-admin .wpla-datasheet th {
+	width: 30%;
+	font-weight: 600;
+}
+
+.wpla-admin .wpla-dev {
+	max-width: 60em;
+}
+
+.wpla-admin .wpla-dev dt {
+	margin-top: 1em;
+	font-weight: 600;
+}
+
+.wpla-admin .wpla-dev dd {
+	margin: 0.25em 0 0;
+}
+
+.wpla-admin .wpla-code-block {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	margin-top: 0.5em;
+	padding: 8px 12px;
+	box-sizing: border-box;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------- Live preview */
+
+.wpla-admin .wpla-preview {
+	padding: 12px 16px 16px;
+	border: 1px solid var(--wpla-admin-border);
+	background: #ffffff;
+}
+
+.wpla-admin .wpla-preview[hidden] {
+	display: none;
+}
+
+.wpla-admin .wpla-preview-title {
+	margin: 0 0 4px;
+	font-size: 1.3em;
+}
+
+.wpla-admin .wpla-preview-intro {
+	margin: 0 0 12px;
+	color: var(--wpla-admin-muted);
+}
+
+.wpla-admin .wpla-preview-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.wpla-admin .wpla-segmented {
+	display: inline-flex;
+}
+
+.wpla-admin .wpla-segmented .button {
+	margin: 0;
+	border-radius: 0;
+}
+
+.wpla-admin .wpla-segmented .button:first-child {
+	border-start-start-radius: 3px;
+	border-end-start-radius: 3px;
+}
+
+.wpla-admin .wpla-segmented .button:last-child {
+	margin-inline-start: -1px;
+	border-start-end-radius: 3px;
+	border-end-end-radius: 3px;
+}
+
+/* Pressed toggle buttons are filled (not only a different hue). */
+.wpla-admin .wpla-preview .button[aria-pressed="true"] {
+	position: relative;
+	border-color: #2271b1;
+	background: #2271b1;
+	color: #ffffff;
+}
+
+.wpla-admin .wpla-preview .button[aria-pressed="true"]:focus {
+	box-shadow: 0 0 0 1px #ffffff, 0 0 0 3px #2271b1;
+}
+
+.wpla-admin .wpla-preview-notes {
+	margin: 0 0 8px;
+	padding: 8px 12px;
+	border-inline-start: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.wpla-admin .wpla-preview-notes[hidden] {
+	display: none;
+}
+
+.wpla-admin .wpla-preview-notes li {
+	margin: 2px 0;
+}
+
+.wpla-admin .wpla-preview-viewport {
+	position: relative;
+	height: 560px;
+	overflow: hidden;
+	border: 1px solid var(--wpla-admin-border);
+	background: #f0f0f1;
+}
+
+.wpla-admin .wpla-preview-frame {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: #ffffff;
+	transform-origin: 0 0;
+}
+
+.rtl .wpla-admin .wpla-preview-frame {
+	transform-origin: 100% 0;
+}
+
+.wpla-admin .wpla-preview-viewport.is-mobile .wpla-preview-frame {
+	box-shadow: 0 0 0 1px #8c8f94;
+}
+
+@media (min-width: 1280px) {
+
+	.wpla-admin .wpla-layout.has-preview {
+		grid-template-columns: minmax(0, 1fr) minmax(360px, 38%);
+	}
+
+	.wpla-admin.wpla-js .wpla-preview {
+		position: sticky;
+		top: 46px;
+		margin-top: 16px;
+	}
+
+	/* Room for the admin bar and the preview header, so the whole frame stays in view. */
+	.wpla-admin .wpla-preview-viewport {
+		height: clamp(320px, calc(100vh - 340px), 760px);
+	}
+}
+
+/* ------------------------------------------- Forced colors (high contrast) */
+
+@media (forced-colors: active) {
+
+	.wpla-admin.wpla-js .wpla-tab[aria-selected="true"] {
+		border-top-color: Highlight;
+	}
+
+	.wpla-admin .wpla-icon-choice:has(input:checked) {
+		outline: 2px solid Highlight;
+	}
+
+	.wpla-admin .wpla-preview .button[aria-pressed="true"] {
+		forced-color-adjust: none;
+		border-color: Highlight;
+		background: Highlight;
+		color: HighlightText;
+	}
+}
+
+/* -------------------------------------------------- Sample page (preview) */
+
+.wpla-preview-body {
+	margin: 0;
+	background: #ffffff;
+	color: #1f2328;
+	font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.wpla-preview-body a {
+	color: #0a58ca;
+}
+
+.wpla-sample-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 16px 24px;
+	border-bottom: 1px solid #d0d7de;
+	background: #f6f8fa;
+}
+
+.wpla-sample-brand {
+	margin: 0;
+	font-size: 1.25em;
+	font-weight: 700;
+}
+
+.wpla-sample-nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wpla-sample-main {
+	max-width: 44em;
+	margin: 0 auto;
+	padding: 24px 24px 40px;
+}
+
+.wpla-sample-main h1 {
+	margin: 0 0 0.5em;
+	font-size: 2em;
+	line-height: 1.2;
+}
+
+.wpla-sample-main h2 {
+	margin: 1.5em 0 0.5em;
+	font-size: 1.35em;
+	line-height: 1.3;
+}
+
+.wpla-sample-lead {
+	font-size: 1.125em;
+}
+
+.wpla-sample-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 1.5em 0;
+	border-radius: 12px;
+}
+
+.wpla-sample-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin-top: 1.5em;
+}
+
+.wpla-sample-form label {
+	flex-basis: 100%;
+	font-weight: 600;
+}
+
+.wpla-sample-form input {
+	flex: 1 1 14em;
+	min-width: 0;
+	padding: 10px 12px;
+	border: 1px solid #6e7781;
+	border-radius: 6px;
+	font: inherit;
+}
+
+.wpla-sample-form button {
+	padding: 10px 18px;
+	border: 0;
+	border-radius: 6px;
+	background: #0a58ca;
+	color: #ffffff;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.wpla-sample-footer {
+	padding: 16px 24px;
+	border-top: 1px solid #d0d7de;
+	background: #f6f8fa;
+	font-size: 0.875em;
+	text-align: center;
+}

@@ -1,0 +1,1312 @@
+/**
+ * WP LocalAccessible – widget UI styles (loaded into the shadow root of <wpla-widget>).
+ *
+ * Sizes use `em` relative to the root element `.wpla` (14/16/18 px by panel
+ * size) – never `rem`, because themes change the root font size. Theme
+ * colours are custom properties set on `.wpla`; `--wpla-primary`,
+ * `--wpla-on-primary`, `--wpla-offset-x/-y` and `--wpla-z` come from the
+ * plugin settings (set by wpla-widget.js through the CSSOM).
+ *
+ * @package WP_LocalAccessible
+ */
+
+/* -------------------------------------------------------------------------
+ * Isolation from the page.
+ * ---------------------------------------------------------------------- */
+
+:host {
+	all: initial !important;
+	display: contents !important;
+}
+
+:where(.wpla),
+:where(.wpla) *,
+:where(.wpla) *::before,
+:where(.wpla) *::after {
+	box-sizing: border-box;
+}
+
+:where(.wpla) :is(h2, h3, h4, p, ul, ol, li, fieldset, legend) {
+	margin: 0;
+	padding: 0;
+}
+
+:where(.wpla) :is(ul, ol) {
+	list-style: none;
+}
+
+:where(.wpla) fieldset {
+	border: 0;
+	min-width: 0;
+}
+
+:where(.wpla) button {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: inherit;
+	text-transform: none;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+:where(.wpla) a {
+	color: inherit;
+}
+
+.wpla [hidden] {
+	display: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Root and theme tokens.
+ * ---------------------------------------------------------------------- */
+
+.wpla {
+	--wpla-c-bg: #fff;
+	--wpla-c-fg: #1f2328;
+	--wpla-c-muted: #57606a;
+	--wpla-c-tile: #f3f4f6;
+	--wpla-c-tile-hover: #e8eaee;
+	--wpla-c-control: #fff;
+	--wpla-c-border: #d0d7de;
+	--wpla-c-border-strong: #8c959f;
+	--wpla-c-focus: #0b0c0c;
+	--wpla-c-focus-inner: #ffbf47;
+	--wpla-c-shadow: rgba(15, 23, 42, 0.28);
+	--wpla-btn: 56px;
+
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: var(--wpla-z, 2147483000);
+	width: 0;
+	height: 0;
+	color: var(--wpla-c-fg);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: start;
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	color-scheme: light;
+}
+
+.wpla[data-size="compact"] {
+	font-size: 14px;
+}
+
+.wpla[data-size="large"] {
+	font-size: 18px;
+}
+
+.wpla[data-button-size="small"] {
+	--wpla-btn: 48px;
+}
+
+.wpla[data-button-size="large"] {
+	--wpla-btn: 64px;
+}
+
+.wpla[data-theme="dark"] {
+	--wpla-c-bg: #16181d;
+	--wpla-c-fg: #f0f3f6;
+	--wpla-c-muted: #b1bac4;
+	--wpla-c-tile: #22262e;
+	--wpla-c-tile-hover: #2b3039;
+	--wpla-c-control: #16181d;
+	--wpla-c-border: #3d444d;
+	--wpla-c-border-strong: #6e7781;
+	--wpla-c-focus: #ffbf47;
+	--wpla-c-focus-inner: #16181d;
+	--wpla-c-shadow: rgba(0, 0, 0, 0.6);
+
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.wpla[data-theme="auto"] {
+		--wpla-c-bg: #16181d;
+		--wpla-c-fg: #f0f3f6;
+		--wpla-c-muted: #b1bac4;
+		--wpla-c-tile: #22262e;
+		--wpla-c-tile-hover: #2b3039;
+		--wpla-c-control: #16181d;
+		--wpla-c-border: #3d444d;
+		--wpla-c-border-strong: #6e7781;
+		--wpla-c-focus: #ffbf47;
+		--wpla-c-focus-inner: #16181d;
+		--wpla-c-shadow: rgba(0, 0, 0, 0.6);
+
+		color-scheme: dark;
+	}
+}
+
+/* The widget follows the visitor's big cursor choice (same cursors as wpla-page.css). */
+.wpla[data-cursor="black"],
+.wpla[data-cursor="black"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla[data-cursor="black"] :is(button, a[href], label, input[type="checkbox"]),
+.wpla[data-cursor="black"] :is(button, a[href], label) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+}
+
+.wpla[data-cursor="white"],
+.wpla[data-cursor="white"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla[data-cursor="white"] :is(button, a[href], label, input[type="checkbox"]),
+.wpla[data-cursor="white"] :is(button, a[href], label) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+}
+
+/* The panel follows the visitor's font choice (fonts are declared by wpla-page.css). */
+.wpla[data-font="readable"] {
+	font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif;
+}
+
+.wpla[data-font="dyslexia"] {
+	font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+}
+
+.wpla-icon {
+	display: block;
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+}
+
+[dir="rtl"] .wpla-flip {
+	transform: scaleX(-1);
+}
+
+.wpla-sr {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0 0 0 0) !important;
+	clip-path: inset(50%) !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
+
+/* Focus ring: dual-tone, visible on the panel background and on primary-coloured controls. */
+.wpla :focus:not(:focus-visible) {
+	outline: none;
+}
+
+.wpla :focus-visible,
+.wpla .wpla-radio:focus-visible + .wpla-seg {
+	outline: 3px solid var(--wpla-c-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px var(--wpla-c-focus-inner);
+}
+
+/* Browsers without :focus-visible: the (visually hidden) radio shows its focus on the label. */
+@supports not selector(:focus-visible) {
+
+	.wpla .wpla-radio:focus + .wpla-seg {
+		outline: 3px solid var(--wpla-c-focus);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px var(--wpla-c-focus-inner);
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Trigger button.
+ * ---------------------------------------------------------------------- */
+
+.wpla-trigger-wrap {
+	position: fixed;
+	inset: auto;
+	z-index: var(--wpla-z, 2147483000);
+	display: block;
+	width: auto;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	border: 0;
+	background: transparent;
+	color: inherit;
+}
+
+.wpla[data-position$="right"] .wpla-trigger-wrap {
+	right: max(var(--wpla-offset-x, 20px), env(safe-area-inset-right, 0px));
+}
+
+.wpla[data-position$="left"] .wpla-trigger-wrap {
+	left: max(var(--wpla-offset-x, 20px), env(safe-area-inset-left, 0px));
+}
+
+.wpla[data-position^="bottom"] .wpla-trigger-wrap {
+	bottom: max(var(--wpla-offset-y, 20px), env(safe-area-inset-bottom, 0px));
+}
+
+.wpla[data-position^="top"] .wpla-trigger-wrap {
+	top: max(var(--wpla-offset-y, 20px), env(safe-area-inset-top, 0px));
+}
+
+.wpla[data-position^="middle"] .wpla-trigger-wrap {
+	top: 0;
+	bottom: 0;
+	height: fit-content;
+	margin-block: auto;
+}
+
+.wpla-trigger {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	width: var(--wpla-btn);
+	height: var(--wpla-btn);
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--wpla-primary, #1d4ed8);
+	box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.55), 0 4px 14px rgba(0, 0, 0, 0.3);
+	color: var(--wpla-on-primary, #fff);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.wpla[data-shape="rounded"] .wpla-trigger {
+	border-radius: 12px;
+}
+
+.wpla[data-shape="square"] .wpla-trigger {
+	border-radius: 4px;
+}
+
+.wpla[data-button-size="large"] .wpla-trigger {
+	font-size: 16px;
+}
+
+.wpla-trigger-icon {
+	width: calc(var(--wpla-btn) * 0.56);
+	height: calc(var(--wpla-btn) * 0.56);
+}
+
+/* Visible label: pill of the same height. */
+.wpla[data-label] .wpla-trigger {
+	width: auto;
+	max-width: calc(100vw - 2 * var(--wpla-offset-x, 20px));
+	padding-inline: 14px 18px;
+}
+
+.wpla[data-label][data-shape="circle"] .wpla-trigger {
+	border-radius: 999px;
+}
+
+.wpla[data-label] .wpla-trigger-icon {
+	width: calc(var(--wpla-btn) * 0.5);
+	height: calc(var(--wpla-btn) * 0.5);
+}
+
+.wpla-trigger-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpla .wpla-trigger:focus-visible {
+	outline: 3px solid #111;
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* -------------------------------------------------------------------------
+ * Panel (modal dialog).
+ * ---------------------------------------------------------------------- */
+
+.wpla-panel {
+	position: fixed;
+	inset: auto;
+	z-index: var(--wpla-z, 2147483000);
+	display: flex;
+	flex-direction: column;
+	width: min(27.5em, calc(100vw - 32px));
+	max-width: none;
+	height: auto;
+	max-height: min(760px, calc(100vh - 32px));
+	max-height: min(760px, calc(100dvh - 32px));
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--wpla-c-border);
+	border-radius: 16px;
+	background: var(--wpla-c-bg);
+	box-shadow: 0 24px 56px -16px var(--wpla-c-shadow), 0 6px 18px -6px var(--wpla-c-shadow);
+	color: var(--wpla-c-fg);
+}
+
+.wpla-panel:not([open]) {
+	display: none;
+}
+
+.wpla-panel::backdrop {
+	background: transparent;
+}
+
+.wpla[data-position$="right"] .wpla-panel {
+	right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.wpla[data-position$="left"] .wpla-panel {
+	left: max(16px, env(safe-area-inset-left, 0px));
+}
+
+.wpla[data-position^="bottom"] .wpla-panel {
+	bottom: max(16px, env(safe-area-inset-bottom, 0px));
+}
+
+.wpla[data-position^="top"] .wpla-panel {
+	top: max(16px, env(safe-area-inset-top, 0px));
+}
+
+.wpla[data-position^="middle"] .wpla-panel {
+	top: 0;
+	bottom: 0;
+	height: fit-content;
+	margin-block: auto;
+}
+
+.wpla-panel-inner {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	scroll-padding-top: calc(var(--wpla-header-h, 4em) + 0.5em);
+	scroll-padding-bottom: 0.5em;
+}
+
+/* Full-screen sheet on small screens and at high zoom levels (≈ 480 px). */
+@media (max-width: 30em), (max-height: 30em) {
+
+	.wpla[data-position] .wpla-panel {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.wpla-header {
+		padding-top: max(0.75em, env(safe-area-inset-top, 0px));
+	}
+
+	.wpla-footer {
+		padding-bottom: max(1.25em, env(safe-area-inset-bottom, 0px));
+	}
+}
+
+/* Very short viewports (landscape phones, high zoom): a slimmer sticky header. */
+@media (max-height: 30em) {
+
+	.wpla-header {
+		padding-block: 0.25em;
+	}
+
+	.wpla-title-badge {
+		display: none;
+	}
+}
+
+.wpla-header {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 0.75em;
+	padding: 0.75em 0.75em 0.75em 1em;
+	border-bottom: 1px solid var(--wpla-c-border);
+	background: var(--wpla-c-bg);
+}
+
+.wpla-title {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	gap: 0.625em;
+	min-width: 0;
+	font-size: 1.125em;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.wpla-title:focus-visible {
+	border-radius: 6px;
+}
+
+.wpla-title-badge {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.875em;
+	height: 1.875em;
+	border-radius: 50%;
+	background: var(--wpla-primary, #1d4ed8);
+	color: var(--wpla-on-primary, #fff);
+}
+
+.wpla-title-badge .wpla-icon {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.wpla-close {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.75em;
+	height: 2.75em;
+	border-radius: 0.625em;
+	color: var(--wpla-c-fg);
+}
+
+.wpla-close .wpla-icon {
+	width: 1.375em;
+	height: 1.375em;
+}
+
+.wpla-close:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-body {
+	flex: 1 0 auto;
+	padding: 0 1em 1.25em;
+	container-name: wpla-body;
+	container-type: inline-size;
+}
+
+.wpla-section {
+	margin-top: 1.25em;
+}
+
+.wpla-section-title {
+	margin-bottom: 0.625em;
+	font-size: 1em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* -------------------------------------------------------------------------
+ * Shared control states.
+ * ---------------------------------------------------------------------- */
+
+/* Check mark badge (toggles and profiles). */
+.wpla-state {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.5em;
+	height: 1.5em;
+	border: 2px solid var(--wpla-c-border-strong);
+	border-radius: 50%;
+}
+
+.wpla-state .wpla-icon {
+	width: 0.9375em;
+	height: 0.9375em;
+	visibility: hidden;
+}
+
+[aria-pressed="true"] > .wpla-state {
+	border-color: var(--wpla-on-primary, #fff);
+	background: var(--wpla-on-primary, #fff);
+	color: var(--wpla-primary, #1d4ed8);
+}
+
+[aria-pressed="true"] > .wpla-state .wpla-icon {
+	visibility: visible;
+}
+
+/* -------------------------------------------------------------------------
+ * Profiles.
+ * ---------------------------------------------------------------------- */
+
+.wpla-profiles {
+	display: grid;
+	gap: 0.5em;
+}
+
+.wpla-profile {
+	display: flex;
+	align-items: center;
+	gap: 0.75em;
+	width: 100%;
+	min-height: 3.5em;
+	padding: 0.625em 0.75em;
+	border: 1px solid transparent;
+	border-radius: 0.75em;
+	background: var(--wpla-c-tile);
+	text-align: start;
+}
+
+.wpla-profile:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-profile-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.25em;
+	height: 2.25em;
+	border-radius: 0.625em;
+	background: var(--wpla-c-control);
+	color: var(--wpla-c-fg);
+}
+
+.wpla-profile-text {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.125em;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.wpla-profile-label {
+	font-size: 0.9375em;
+	font-weight: 650;
+	line-height: 1.3;
+}
+
+.wpla-profile-desc {
+	color: var(--wpla-c-muted);
+	font-size: 0.8125em;
+	line-height: 1.4;
+}
+
+.wpla-profile[aria-pressed="true"] {
+	border-color: var(--wpla-primary, #1d4ed8);
+	background: var(--wpla-primary, #1d4ed8);
+	color: var(--wpla-on-primary, #fff);
+}
+
+.wpla-profile[aria-pressed="true"] .wpla-profile-desc {
+	color: inherit;
+}
+
+.wpla-profile[aria-pressed="true"] .wpla-profile-icon {
+	background: var(--wpla-on-primary, #fff);
+	color: var(--wpla-primary, #1d4ed8);
+}
+
+/* -------------------------------------------------------------------------
+ * Tiles (toggles and actions).
+ * ---------------------------------------------------------------------- */
+
+.wpla-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.5em;
+	margin-top: 0.5em;
+}
+
+.wpla-grid:first-child,
+.wpla-section-title + .wpla-grid {
+	margin-top: 0;
+}
+
+.wpla-tile {
+	display: grid;
+	grid-template-areas: "icon label state";
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.625em;
+	width: 100%;
+	height: 100%;
+	min-height: max(48px, 3.5em);
+	padding: 0.625em 0.75em;
+	border: 1px solid transparent;
+	border-radius: 0.75em;
+	background: var(--wpla-c-tile);
+	text-align: start;
+}
+
+.wpla-tile:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-tile-icon {
+	grid-area: icon;
+	width: 1.5em;
+	height: 1.5em;
+}
+
+.wpla-tile-label {
+	grid-area: label;
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+.wpla-tile > .wpla-state,
+.wpla-tile-go {
+	grid-area: state;
+}
+
+.wpla-tile-go {
+	color: var(--wpla-c-muted);
+}
+
+.wpla-tile[aria-pressed="true"] {
+	border-color: var(--wpla-primary, #1d4ed8);
+	background: var(--wpla-primary, #1d4ed8);
+	color: var(--wpla-on-primary, #fff);
+}
+
+.wpla-tile[aria-disabled="true"] {
+	color: var(--wpla-c-muted);
+	cursor: not-allowed;
+}
+
+.wpla-tile[aria-disabled="true"] .wpla-state {
+	border-style: dashed;
+}
+
+/* Two columns from 360 px panel width (= 328 px content width; not for the large panel size). */
+@container wpla-body (min-width: 328px) {
+
+	.wpla:not([data-size="large"]) .wpla-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wpla:not([data-size="large"]) .wpla-grid > li:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+
+	.wpla:not([data-size="large"]) .wpla-tile {
+		grid-template-areas:
+			"icon state"
+			"label label";
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-content: space-between;
+		align-items: start;
+		min-height: max(72px, 4.5em);
+		padding: 0.75em 0.75em 0.75em 0.875em;
+	}
+}
+
+/* Helper notes (read aloud, keyboard shortcuts, forced colours). */
+.wpla-note {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	margin-top: 0.5em;
+	padding: 0.625em 0.75em;
+	border-inline-start: 3px solid var(--wpla-primary, #1d4ed8);
+	border-radius: 0.5em;
+	background: var(--wpla-c-tile);
+	font-size: 0.875em;
+	line-height: 1.45;
+}
+
+.wpla-note .wpla-icon {
+	color: var(--wpla-c-muted);
+}
+
+.wpla-section-title + .wpla-note {
+	margin: 0 0 0.5em;
+}
+
+/* -------------------------------------------------------------------------
+ * Cards: stepper and radio groups.
+ * ---------------------------------------------------------------------- */
+
+.wpla-card {
+	margin-top: 0.5em;
+	padding: 0.75em 0.875em 0.875em;
+	border: 0;
+	border-radius: 0.75em;
+	background: var(--wpla-c-tile);
+}
+
+.wpla-section-title + .wpla-card {
+	margin-top: 0;
+}
+
+.wpla-card-label {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+legend.wpla-card-label {
+	float: left;
+	width: 100%;
+	margin-bottom: 0.625em;
+}
+
+.wpla-stepper {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5em 0.75em;
+	padding-block: 0.625em;
+}
+
+.wpla-stepper-controls {
+	display: flex;
+	align-items: center;
+	gap: 0.375em;
+	margin-inline-start: auto;
+}
+
+.wpla-step {
+	display: grid;
+	place-items: center;
+	width: max(44px, 2.75em);
+	height: max(44px, 2.75em);
+	border: 1px solid var(--wpla-c-border);
+	border-radius: 0.625em;
+	background: var(--wpla-c-control);
+}
+
+.wpla-step:hover {
+	border-color: var(--wpla-c-border-strong);
+}
+
+.wpla-step[aria-disabled="true"] {
+	color: var(--wpla-c-muted);
+	cursor: not-allowed;
+}
+
+.wpla-step[aria-disabled="true"] .wpla-icon {
+	opacity: 0.45;
+}
+
+.wpla-stepper-value {
+	min-width: 4.25em;
+	font-size: 1em;
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.wpla-segments {
+	display: flex;
+	clear: both;
+	flex-wrap: wrap;
+	gap: 0.375em;
+}
+
+.wpla-seg-item {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+}
+
+.wpla-cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wpla-cols > .wpla-seg-item:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+/* Native radio, visually hidden (never display:none) – the label is the visible control. */
+.wpla-radio {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+	opacity: 0;
+}
+
+.wpla-seg {
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375em;
+	min-height: max(44px, 2.75em);
+	padding: 0.375em 0.75em;
+	border: 1px solid var(--wpla-c-border);
+	border-radius: 0.625em;
+	background: var(--wpla-c-control);
+	line-height: 1.25;
+	text-align: center;
+	cursor: pointer;
+}
+
+.wpla-seg:hover {
+	border-color: var(--wpla-c-border-strong);
+}
+
+.wpla-seg-text {
+	min-width: 0;
+	font-size: 0.875em;
+	font-weight: 500;
+	overflow-wrap: break-word;
+}
+
+.wpla-seg-check {
+	display: none;
+	width: 1em;
+	height: 1em;
+}
+
+.wpla-radio:checked + .wpla-seg {
+	border-color: var(--wpla-primary, #1d4ed8);
+	background: var(--wpla-primary, #1d4ed8);
+	color: var(--wpla-on-primary, #fff);
+}
+
+.wpla-radio:checked + .wpla-seg .wpla-seg-check {
+	display: block;
+}
+
+.wpla-radio:disabled + .wpla-seg {
+	color: var(--wpla-c-muted);
+	cursor: default;
+	opacity: 0.6;
+}
+
+/* Previews of the bundled fonts on the font options. */
+.wpla-seg[data-value="readable"] .wpla-seg-text {
+	font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif;
+}
+
+.wpla-seg[data-value="dyslexia"] .wpla-seg-text {
+	font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+}
+
+/* Colour palettes: swatch + colour name. */
+.wpla-swatches {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.25em), 1fr));
+}
+
+.wpla-swatches .wpla-seg {
+	justify-content: flex-start;
+	padding-inline: 0.625em;
+	text-align: start;
+}
+
+.wpla-swatch {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+	background: var(--wpla-swatch, transparent);
+}
+
+.wpla-swatch-none {
+	background: linear-gradient(to top right, transparent calc(50% - 1px), currentColor calc(50% - 1px), currentColor calc(50% + 1px), transparent calc(50% + 1px));
+}
+
+.wpla-radio:checked + .wpla-seg .wpla-swatch {
+	box-shadow: 0 0 0 2px var(--wpla-primary, #1d4ed8), 0 0 0 3.5px var(--wpla-on-primary, #fff);
+}
+
+/* -------------------------------------------------------------------------
+ * Page structure sub-view.
+ * ---------------------------------------------------------------------- */
+
+.wpla-view-header {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.75em;
+	margin-top: 1em;
+}
+
+.wpla-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375em;
+	min-height: max(44px, 2.75em);
+	padding: 0.375em 0.875em 0.375em 0.625em;
+	border-radius: 0.625em;
+	background: var(--wpla-c-tile);
+	font-weight: 600;
+}
+
+.wpla-back:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-view-title {
+	font-size: 1.125em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.wpla-view-title:focus-visible {
+	border-radius: 6px;
+}
+
+.wpla-st-section {
+	margin-top: 1.25em;
+}
+
+.wpla-st-title {
+	margin-bottom: 0.5em;
+	font-size: 0.9375em;
+	font-weight: 700;
+}
+
+.wpla-st-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25em;
+}
+
+.wpla-st-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.125em 0.625em;
+	width: 100%;
+	min-height: max(44px, 2.75em);
+	padding: 0.5em 0.75em;
+	padding-inline-start: calc(0.75em + var(--wpla-level, 0) * 1em);
+	border-radius: 0.5em;
+	background: var(--wpla-c-tile);
+	text-align: start;
+}
+
+.wpla-st-item:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-st-text {
+	flex: 1 1 12em;
+	min-width: 0;
+	font-size: 0.9375em;
+	overflow-wrap: anywhere;
+}
+
+.wpla-st-sub {
+	flex: 1 1 100%;
+	color: var(--wpla-c-muted);
+	font-size: 0.8125em;
+	overflow-wrap: anywhere;
+}
+
+.wpla-st-badge {
+	flex: none;
+	padding: 0.125em 0.375em;
+	border: 1px solid var(--wpla-c-border);
+	border-radius: 0.3125em;
+	background: var(--wpla-c-control);
+	color: var(--wpla-c-muted);
+	font-size: 0.75em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.wpla-empty {
+	color: var(--wpla-c-muted);
+	font-size: 0.875em;
+}
+
+/* -------------------------------------------------------------------------
+ * Footer.
+ * ---------------------------------------------------------------------- */
+
+.wpla-footer {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 0.875em;
+	padding: 1em 1em 1.25em;
+	border-top: 1px solid var(--wpla-c-border);
+}
+
+.wpla-reset {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	width: 100%;
+	min-height: max(44px, 2.75em);
+	padding: 0.5em 1em;
+	border: 1px solid var(--wpla-c-border-strong);
+	border-radius: 0.625em;
+	background: var(--wpla-c-control);
+	font-weight: 600;
+}
+
+.wpla-reset:hover {
+	background: var(--wpla-c-tile-hover);
+}
+
+.wpla-remember-row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: start;
+	gap: 0.25em 0.625em;
+}
+
+.wpla-remember {
+	width: max(24px, 1.375em);
+	height: max(24px, 1.375em);
+	margin: 0;
+	accent-color: var(--wpla-primary, #1d4ed8);
+	cursor: pointer;
+}
+
+.wpla-remember-label {
+	align-self: center;
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.wpla-remember-note {
+	grid-column: 2;
+	color: var(--wpla-c-muted);
+	font-size: 0.8125em;
+	line-height: 1.45;
+}
+
+.wpla-privacy,
+.wpla-shortcut {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	color: var(--wpla-c-muted);
+	font-size: 0.8125em;
+	line-height: 1.45;
+}
+
+.wpla-privacy .wpla-icon,
+.wpla-shortcut .wpla-icon {
+	width: 1.375em;
+	height: 1.375em;
+}
+
+.wpla-links {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125em;
+	margin-inline: -0.5em;
+}
+
+.wpla-link {
+	display: flex;
+	align-items: center;
+	gap: 0.625em;
+	width: 100%;
+	min-height: max(40px, 2.5em);
+	padding: 0.375em 0.5em;
+	border-radius: 0.5em;
+	color: var(--wpla-c-fg);
+	font-size: 0.9375em;
+	text-align: start;
+}
+
+a.wpla-link span {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.wpla-link:hover {
+	background: var(--wpla-c-tile);
+}
+
+a.wpla-link:hover span {
+	text-decoration-thickness: 2px;
+}
+
+.wpla-link .wpla-icon {
+	color: var(--wpla-c-muted);
+}
+
+.wpla-link .wpla-link-external {
+	width: 1em;
+	height: 1em;
+}
+
+.wpla-kbd {
+	font: inherit;
+	white-space: nowrap;
+}
+
+.wpla-kbd kbd {
+	display: inline-block;
+	padding: 0 0.375em;
+	border: 1px solid var(--wpla-c-border-strong);
+	border-bottom-width: 2px;
+	border-radius: 0.3125em;
+	background: var(--wpla-c-control);
+	color: var(--wpla-c-fg);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/* -------------------------------------------------------------------------
+ * Motion (only when allowed: setting on, no reduced-motion preference,
+ * "Stop animations" off – the script sets data-motion="off" otherwise).
+ * ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.wpla:not([data-motion="off"]) .wpla-trigger {
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+
+	.wpla:not([data-motion="off"]) .wpla-trigger:hover {
+		transform: scale(1.06);
+	}
+
+	.wpla:not([data-motion="off"]) :is(.wpla-tile, .wpla-profile, .wpla-seg, .wpla-step, .wpla-reset, .wpla-close, .wpla-link, .wpla-st-item, .wpla-back) {
+		transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+	}
+
+	.wpla:not([data-motion="off"]) .wpla-panel[data-anim] {
+		animation: wpla-panel-in 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	.wpla:not([data-motion="off"])[data-position^="top"] .wpla-panel[data-anim] {
+		animation-name: wpla-panel-in-top;
+	}
+}
+
+@keyframes wpla-panel-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(0.75em) scale(0.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes wpla-panel-in-top {
+
+	from {
+		opacity: 0;
+		transform: translateY(-0.75em) scale(0.98);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Forced colours (Windows high contrast): system colours, visible edges.
+ * ---------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+
+	.wpla-trigger {
+		border: 2px solid ButtonText;
+	}
+
+	.wpla .wpla-trigger:focus-visible,
+	.wpla :focus-visible,
+	.wpla .wpla-radio:focus-visible + .wpla-seg {
+		outline-color: Highlight;
+	}
+
+	.wpla-panel {
+		border: 2px solid CanvasText;
+	}
+
+	.wpla-tile,
+	.wpla-profile,
+	.wpla-card,
+	.wpla-seg,
+	.wpla-step,
+	.wpla-st-item,
+	.wpla-back,
+	.wpla-note {
+		border: 1px solid CanvasText;
+	}
+
+	.wpla-tile[aria-pressed="true"],
+	.wpla-profile[aria-pressed="true"],
+	.wpla-radio:checked + .wpla-seg {
+		forced-color-adjust: none;
+		border-color: Highlight;
+		background: Highlight;
+		color: HighlightText;
+	}
+
+	[aria-pressed="true"] > .wpla-state {
+		border-color: HighlightText;
+		background: HighlightText;
+		color: Highlight;
+	}
+
+	.wpla-profile[aria-pressed="true"] .wpla-profile-icon {
+		background: HighlightText;
+		color: Highlight;
+	}
+
+	.wpla-radio:disabled + .wpla-seg,
+	.wpla-tile[aria-disabled="true"],
+	.wpla-step[aria-disabled="true"] {
+		color: GrayText;
+	}
+
+	.wpla-title-badge {
+		border: 1px solid CanvasText;
+	}
+}
+
+@media print {
+
+	.wpla,
+	.wpla-trigger-wrap,
+	.wpla-panel {
+		display: none !important;
+	}
+}
