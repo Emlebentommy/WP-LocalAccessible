@@ -3,6 +3,7 @@
 /bin                export-ignore
 /tests              export-ignore
 /docs               export-ignore
+/dist               export-ignore
 /package.json       export-ignore
 /package-lock.json  export-ignore
 /phpcs.xml.dist     export-ignore
