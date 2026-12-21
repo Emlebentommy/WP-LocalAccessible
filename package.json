@@ -1,0 +1,16 @@
+{
+  "name": "wp-localaccessible",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Development tooling for the WP LocalAccessible WordPress plugin (not shipped with the plugin).",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test:static": "bash tests/check-local.sh",
+    "test:e2e": "node tests/e2e/smoke.js",
+    "build": "bash bin/build-zip.sh"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.48.0"
+  }
+}
