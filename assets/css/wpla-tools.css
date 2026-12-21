@@ -1,0 +1,665 @@
+/**
+ * WP LocalAccessible – styles of the interactive tools.
+ *
+ * Loaded by wpla-tools.js into the shadow root of <wpla-overlays>, so nothing here
+ * can leak into the page and theme rules cannot reach the overlays. Overlays live in
+ * the top layer (popover) when supported; the z-index values are the fallback.
+ * No animations or transitions are used, so reduced-motion preferences are honoured
+ * by construction.
+ *
+ * @package WP_LocalAccessible
+ * @since   1.0.0
+ */
+
+:host {
+	all: initial !important;
+	display: contents !important;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Wrapper: theme tokens (same palette as the widget panel)
+ * ------------------------------------------------------------------------- */
+
+.wpla-tools {
+	--wpla-t-bg: #fff;
+	--wpla-t-fg: #1f2328;
+	--wpla-t-muted: #57606a;
+	--wpla-t-border: #d0d7de;
+	--wpla-t-tile: #f3f4f6;
+	--wpla-t-hover: #e8eaee;
+	--wpla-t-focus: #0b0c0c;
+	--wpla-t-focus-ring: #ffbf47;
+
+	/* Reading mode colours (overridden by contrast / palette choices below). */
+	--wpla-r-bg: #fff;
+	--wpla-r-fg: #1a1a1a;
+	--wpla-r-link: #0b57d0;
+	--wpla-r-muted: #4a4f55;
+
+	display: contents;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.5;
+	color: var(--wpla-t-fg);
+	text-align: start;
+}
+
+.wpla-tools[data-size="compact"] {
+	font-size: 14px;
+}
+
+.wpla-tools[data-size="large"] {
+	font-size: 18px;
+}
+
+.wpla-tools[data-theme="dark"] {
+	--wpla-t-bg: #16181d;
+	--wpla-t-fg: #f0f3f6;
+	--wpla-t-muted: #b1bac4;
+	--wpla-t-border: #3d444d;
+	--wpla-t-tile: #22262e;
+	--wpla-t-hover: #2b3039;
+	--wpla-t-focus: #ffbf47;
+	--wpla-t-focus-ring: #16181d;
+	--wpla-r-bg: #16181d;
+	--wpla-r-fg: #f0f3f6;
+	--wpla-r-link: #8ab4f8;
+	--wpla-r-muted: #b1bac4;
+}
+
+@media (prefers-color-scheme: dark) {
+
+	.wpla-tools[data-theme="auto"] {
+		--wpla-t-bg: #16181d;
+		--wpla-t-fg: #f0f3f6;
+		--wpla-t-muted: #b1bac4;
+		--wpla-t-border: #3d444d;
+		--wpla-t-tile: #22262e;
+		--wpla-t-hover: #2b3039;
+		--wpla-t-focus: #ffbf47;
+		--wpla-t-focus-ring: #16181d;
+		--wpla-r-bg: #16181d;
+		--wpla-r-fg: #f0f3f6;
+		--wpla-r-link: #8ab4f8;
+		--wpla-r-muted: #b1bac4;
+	}
+}
+
+/* The visitor's contrast choice wins over the panel theme in the reading mode. */
+.wpla-tools[data-contrast="dark"],
+.wpla-tools[data-contrast="invert"] {
+	--wpla-r-bg: #000;
+	--wpla-r-fg: #fff;
+	--wpla-r-link: #ffeb3b;
+	--wpla-r-muted: #e0e0e0;
+}
+
+.wpla-tools[data-contrast="light"],
+.wpla-tools[data-contrast="high"] {
+	--wpla-r-bg: #fff;
+	--wpla-r-fg: #000;
+	--wpla-r-link: #0000d6;
+	--wpla-r-muted: #333;
+}
+
+/*
+ * Chosen background or text colours win over both (data-bg is set by wpla-tools.js):
+ * the default text gets the opposite tone of a chosen background, and a chosen text
+ * colour gets a background of the opposite tone, so the text always stays readable.
+ */
+.wpla-tools[data-bg="dark"] {
+	--wpla-r-bg: #000;
+	--wpla-r-fg: #fff;
+	--wpla-r-link: #ffeb3b;
+	--wpla-r-muted: #e0e0e0;
+}
+
+.wpla-tools[data-bg="light"] {
+	--wpla-r-bg: #fff;
+	--wpla-r-fg: #000;
+	--wpla-r-link: #0000d6;
+	--wpla-r-muted: #333;
+}
+
+/* The tools follow the visitor's big cursor choice (same cursors as wpla-page.css). */
+.wpla-tools[data-cursor="black"],
+.wpla-tools[data-cursor="black"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla-tools[data-cursor="black"] :is(button, a[href]),
+.wpla-tools[data-cursor="black"] :is(button, a[href]) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+}
+
+.wpla-tools[data-cursor="white"],
+.wpla-tools[data-cursor="white"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla-tools[data-cursor="white"] :is(button, a[href]),
+.wpla-tools[data-cursor="white"] :is(button, a[href]) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+}
+
+.wpla-tools[data-font="readable"] :is(.wpla-magnifier, .wpla-reader-content) {
+	font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif;
+}
+
+.wpla-tools[data-font="dyslexia"] :is(.wpla-magnifier, .wpla-reader-content) {
+	font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Overlay roots: reset of the UA popover styles + fallback stacking
+ * ------------------------------------------------------------------------- */
+
+.wpla-guide,
+.wpla-mask,
+.wpla-magnifier,
+.wpla-tts-player {
+	position: fixed;
+	inset: auto;
+	box-sizing: border-box;
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	overflow: visible;
+}
+
+.wpla-guide::backdrop,
+.wpla-mask::backdrop,
+.wpla-magnifier::backdrop,
+.wpla-tts-player::backdrop {
+	display: none;
+	background: transparent;
+	pointer-events: none;
+}
+
+.wpla-mask {
+	z-index: calc(var(--wpla-z, 2147483000) - 4);
+}
+
+.wpla-guide {
+	z-index: calc(var(--wpla-z, 2147483000) - 3);
+}
+
+.wpla-magnifier {
+	z-index: calc(var(--wpla-z, 2147483000) - 2);
+}
+
+.wpla-tts-player {
+	z-index: calc(var(--wpla-z, 2147483000) - 1);
+}
+
+/* ------------------------------------------------------------------------- *
+ * Reading guide: ~10 px translucent band with dark edges (light outer lines keep
+ * it visible on dark pages)
+ * ------------------------------------------------------------------------- */
+
+.wpla-guide {
+	top: 0;
+	inset-inline: 0;
+	height: 14px;
+	border-block: 2px solid #111;
+	background: rgba(255, 230, 0, 0.28);
+	box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.85), 0 2px 0 rgba(255, 255, 255, 0.85);
+	pointer-events: none;
+	will-change: transform;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Reading mask: two dimming panes around a clear window
+ * ------------------------------------------------------------------------- */
+
+.wpla-mask {
+	inset: 0;
+	pointer-events: none;
+}
+
+.wpla-mask-pane {
+	position: absolute;
+	inset-inline: 0;
+	background: rgba(0, 0, 0, 0.6);
+	pointer-events: none;
+}
+
+.wpla-mask-top {
+	top: 0;
+	height: 0;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.wpla-mask-bottom {
+	top: 100%;
+	bottom: 0;
+	box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* ------------------------------------------------------------------------- *
+ * Text magnifier: full-width banner docked at the top or bottom edge
+ * ------------------------------------------------------------------------- */
+
+.wpla-magnifier {
+	inset-inline: 0;
+	max-height: 50vh;
+	max-height: 50dvh;
+	padding: 12px max(20px, env(safe-area-inset-right), var(--wpla-mag-right, 0px)) 12px max(20px, env(safe-area-inset-left), var(--wpla-mag-left, 0px));
+	overflow: hidden;
+	background: #000;
+	color: #fff;
+	font-size: var(--wpla-mag-size, 32px);
+	font-weight: 400;
+	line-height: 1.3;
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	pointer-events: none;
+}
+
+.wpla-magnifier[data-dock="top"] {
+	top: 0;
+	border-bottom: 3px solid #fff;
+	box-shadow: 0 3px 0 #000;
+}
+
+.wpla-magnifier[data-dock="bottom"] {
+	bottom: var(--wpla-mag-bottom, 0px);
+	padding-bottom: max(12px, env(safe-area-inset-bottom));
+	border-top: 3px solid #fff;
+	box-shadow: 0 -3px 0 #000;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Read aloud player (bottom centre)
+ * ------------------------------------------------------------------------- */
+
+.wpla-tts-player {
+	bottom: max(16px, env(safe-area-inset-bottom));
+	left: 50%;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	max-width: calc(100vw - 32px);
+	padding: 8px;
+	border: 1px solid var(--wpla-t-border);
+	border-radius: 14px;
+	background: var(--wpla-t-bg);
+	color: var(--wpla-t-fg);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.06);
+	transform: translateX(-50%);
+	pointer-events: auto;
+}
+
+.wpla-tts-btn,
+.wpla-reader-close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-width: 44px;
+	min-height: 44px;
+	margin: 0;
+	padding: 4px 14px;
+	border: 2px solid transparent;
+	border-radius: 10px;
+	background: var(--wpla-t-tile);
+	color: var(--wpla-t-fg);
+	font: inherit;
+	font-size: 0.9375em;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	cursor: pointer;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.wpla-tts-btn:hover {
+	background: var(--wpla-t-hover);
+}
+
+.wpla-tts-read {
+	background: var(--wpla-primary, #1d4ed8);
+	color: var(--wpla-on-primary, #fff);
+}
+
+.wpla-tts-read:hover {
+	background: var(--wpla-primary, #1d4ed8);
+	border-color: var(--wpla-t-fg);
+}
+
+.wpla-tts-btn[aria-disabled="true"],
+.wpla-tts-btn[aria-disabled="true"]:hover {
+	border-color: var(--wpla-t-border);
+	background: transparent;
+	color: var(--wpla-t-muted);
+	cursor: not-allowed;
+}
+
+.wpla-tts-btn svg,
+.wpla-reader-close svg {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.wpla-tts-btn:focus-visible,
+.wpla-reader-close:focus-visible {
+	outline: 3px solid var(--wpla-t-focus);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px var(--wpla-t-focus-ring);
+}
+
+/* Narrow screens and 400 % zoom: icon buttons; the labels stay the accessible names. */
+@media (max-width: 30em) {
+
+	.wpla-tts-btn,
+	.wpla-reader-close {
+		padding: 4px;
+	}
+
+	.wpla-tts-label,
+	.wpla-reader-close span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+}
+
+/* ------------------------------------------------------------------------- *
+ * Reading mode
+ * ------------------------------------------------------------------------- */
+
+.wpla-reader {
+	position: fixed;
+	inset: 0;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	background: var(--wpla-r-bg-color, var(--wpla-r-bg));
+	color: var(--wpla-r-text-color, var(--wpla-r-fg));
+}
+
+.wpla-reader::backdrop {
+	background: rgba(0, 0, 0, 0.5);
+}
+
+.wpla-reader-bar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
+	border-bottom: 1px solid currentColor;
+	background: inherit;
+	color: inherit;
+}
+
+.wpla-reader-title {
+	margin: 0;
+	font-size: 1.125em;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.wpla-reader-title:focus {
+	outline: none;
+}
+
+.wpla-reader-title:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+.wpla-reader-close {
+	border-color: currentColor;
+	background: transparent;
+	color: inherit;
+}
+
+.wpla-reader-close:hover {
+	text-decoration: underline;
+}
+
+.wpla-reader-content {
+	display: block;
+	box-sizing: content-box;
+	max-width: 70ch;
+	margin: 0 auto;
+	padding: 24px 20px 112px;
+	font-size: calc(20px * var(--wpla-r-scale, 1));
+	line-height: max(1.7, var(--wpla-r-line-height, 1.7));
+	letter-spacing: var(--wpla-r-letter-spacing, normal);
+	word-spacing: var(--wpla-r-word-spacing, normal);
+	overflow-wrap: break-word;
+}
+
+.wpla-reader-content :is(h1, h2, h3, h4, h5, h6) {
+	margin: 1.6em 0 0.6em;
+	color: var(--wpla-r-title-color, inherit);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.wpla-reader-content > :first-child {
+	margin-top: 0;
+}
+
+.wpla-reader-content h1 {
+	font-size: 1.9em;
+}
+
+.wpla-reader-content h2 {
+	font-size: 1.5em;
+}
+
+.wpla-reader-content h3 {
+	font-size: 1.25em;
+}
+
+.wpla-reader-content h4 {
+	font-size: 1.1em;
+}
+
+.wpla-reader-content :is(h5, h6) {
+	font-size: 1em;
+}
+
+.wpla-reader-content :is(p, ul, ol, dl, blockquote, figure, table, pre) {
+	margin: 0 0 1.2em;
+}
+
+.wpla-reader-content :is(ul, ol) {
+	padding-inline-start: 1.5em;
+}
+
+.wpla-reader-content li + li {
+	margin-top: 0.4em;
+}
+
+.wpla-reader-content dt {
+	font-weight: 700;
+}
+
+.wpla-reader-content dd {
+	margin: 0 0 0.6em;
+	margin-inline-start: 1.5em;
+}
+
+.wpla-reader-content blockquote {
+	margin-inline: 0;
+	padding-inline-start: 1em;
+	border-inline-start: 4px solid currentColor;
+}
+
+.wpla-reader-content :is(img, canvas) {
+	max-width: 100%;
+	height: auto;
+	vertical-align: middle;
+}
+
+.wpla-reader-content figure :is(img, canvas) {
+	display: block;
+}
+
+.wpla-reader-content figcaption,
+.wpla-reader-content caption,
+.wpla-reader-alt {
+	color: var(--wpla-r-text-color, var(--wpla-r-muted));
+	font-size: 0.85em;
+}
+
+.wpla-reader-alt,
+.wpla-reader-empty {
+	font-style: italic;
+}
+
+.wpla-reader-content table {
+	max-width: 100%;
+	border-collapse: collapse;
+}
+
+.wpla-reader-content :is(th, td) {
+	padding: 0.4em 0.6em;
+	border: 1px solid currentColor;
+	text-align: start;
+	vertical-align: top;
+}
+
+.wpla-reader-content a {
+	color: var(--wpla-r-text-color, var(--wpla-r-link));
+	text-decoration: underline;
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.15em;
+}
+
+.wpla-reader-content a:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 5px var(--wpla-t-focus-ring);
+}
+
+.wpla-reader-content :is(pre, code) {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+.wpla-reader-content pre {
+	padding: 0.8em;
+	border: 1px solid currentColor;
+	border-radius: 6px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.wpla-reader-content hr {
+	margin: 2em 0;
+	border: 0;
+	border-top: 1px solid currentColor;
+}
+
+.wpla-reader-content mark {
+	background: #ffeb3b;
+	color: #000;
+}
+
+/* Block currently read aloud (the page itself is styled by wpla-page.css). */
+.wpla-reader-content .wpla-tts-current,
+.wpla-reader-content .wpla-tts-current * {
+	background-color: #ffeb3b;
+	color: #000;
+}
+
+.wpla-reader-content .wpla-tts-current {
+	outline: 2px solid #000;
+	outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------- *
+ * Forced colours (Windows high contrast) and print
+ * ------------------------------------------------------------------------- */
+
+@media (forced-colors: active) {
+
+	.wpla-guide {
+		forced-color-adjust: none;
+		border-block-color: Highlight;
+		background: transparent;
+		box-shadow: none;
+	}
+
+	.wpla-mask-pane {
+		forced-color-adjust: none;
+		background: rgba(0, 0, 0, 0.6);
+	}
+
+	.wpla-magnifier {
+		border-color: CanvasText;
+	}
+
+	.wpla-tts-player,
+	.wpla-tts-btn,
+	.wpla-reader-close {
+		border: 2px solid ButtonText;
+	}
+
+	.wpla-tts-btn[aria-disabled="true"] {
+		border-color: GrayText;
+		color: GrayText;
+	}
+
+	.wpla-tts-btn:focus-visible,
+	.wpla-reader-close:focus-visible,
+	.wpla-reader-content a:focus-visible {
+		outline-color: Highlight;
+	}
+
+	.wpla-reader-content .wpla-tts-current,
+	.wpla-reader-content .wpla-tts-current * {
+		forced-color-adjust: none;
+		background-color: Highlight;
+		color: HighlightText;
+	}
+}
+
+@media print {
+
+	.wpla-guide,
+	.wpla-mask,
+	.wpla-magnifier,
+	.wpla-tts-player {
+		display: none !important;
+	}
+}

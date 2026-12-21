@@ -1,0 +1,582 @@
+/**
+ * WP LocalAccessible – page adjustments.
+ *
+ * Every rule is inactive until wpla-core.js puts the matching class on <html>
+ * (contract: specification §5.5). All rules live in the cascade layer "wpla"
+ * and are !important: important declarations in a layer beat unlayered
+ * !important rules of themes and page builders, which keeps the adjustments
+ * robust. Inline !important declarations set by wpla-core.js (text size) win
+ * over everything in here.
+ *
+ * Conventions
+ * - Never touched: the widget hosts, the WordPress toolbar and every subtree
+ *   marked with data-wpla-ignore:
+ *   :not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)
+ * - Text rules skip icon-font elements, code, SVG and MathML; pseudo-elements
+ *   are never styled, so icon glyphs keep their fonts.
+ * - Selectors after the html class are wrapped in :where(), so every rule has
+ *   the same specificity (0,1,1) and the source order decides: base text
+ *   rules → contrast → palette colours → highlights → focus → helpers.
+ * - Screen only: printing shows the page unchanged.
+ *
+ * @package WP_LocalAccessible
+ * @since   1.0.0
+ */
+
+/* Bundled fonts (SIL OFL 1.1, see assets/fonts/*). Downloaded from this site
+ * only while a font option is active. */
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-ext-400-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-ext-400-italic.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-ext-700-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-ext-700-italic.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Atkinson Hyperlegible";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/atkinson-hyperlegible/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/opendyslexic/opendyslexic-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/opendyslexic/opendyslexic-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/opendyslexic/opendyslexic-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "OpenDyslexic";
+	font-style: italic;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/opendyslexic/opendyslexic-latin-700-italic.woff2") format("woff2");
+}
+
+@layer wpla {
+
+	@media screen {
+
+		/* Set by wpla-core.js only during its synchronous text-size updates
+		 * (never painted) on pages where many elements transition their font
+		 * size: the new sizes apply at once instead of animating. */
+		html.wpla-no-transitions,
+		html.wpla-no-transitions :where(body, body *) {
+			transition: none !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Text spacing (WCAG 1.4.12). Unitless / em values are set on every
+		 * element, so nothing inherits a fixed pixel value.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-line-height :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			line-height: var(--wpla-line-height) !important;
+		}
+
+		html.wpla-line-height :where(body p:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			margin-block-end: 2em !important;
+		}
+
+		html.wpla-letter-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			letter-spacing: var(--wpla-letter-spacing) !important;
+		}
+
+		html.wpla-word-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			word-spacing: var(--wpla-word-spacing) !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Text alignment. Form controls and elements with their own text
+		 * direction keep their alignment.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-align-left :where(body *:not(input, select, textarea, button, option, [dir], svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			text-align: left !important;
+		}
+
+		html.wpla-align-center :where(body *:not(input, select, textarea, button, option, [dir], svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			text-align: center !important;
+		}
+
+		html.wpla-align-right :where(body *:not(input, select, textarea, button, option, [dir], svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			text-align: right !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Fonts and weight. Icon-font elements are excluded (their glyphs
+		 * would break), as are code and graphics.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-font-readable :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif !important;
+		}
+
+		html.wpla-font-dyslexia :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif !important;
+		}
+
+		html.wpla-bold :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			font-weight: 700 !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Contrast "dark" and "light". Images, video, canvas, SVG and
+		 * embedded frames keep their colours. ("high" and "invert" are
+		 * filters, see below.)
+		 * ------------------------------------------------------------- */
+
+		html.wpla-contrast-dark {
+			background-color: #000 !important;
+			color-scheme: dark !important;
+		}
+
+		html.wpla-contrast-dark :where(body, body *:not(img, picture, video, audio, canvas, svg, svg *, iframe, embed, object, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-color: #000 !important;
+			color: #fff !important;
+			-webkit-text-fill-color: currentcolor !important;
+			border-color: #fff !important;
+			box-shadow: none !important;
+			text-shadow: none !important;
+		}
+
+		html.wpla-contrast-dark :where(body :is(a[href], [role="link"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *), body :is(a[href], [role="link"]) *:not(svg, svg *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			color: #ffeb3b !important;
+		}
+
+		html.wpla-contrast-dark :where(body :is(button, select, textarea, [role="button"], input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="image"], [type="hidden"])):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			box-shadow: inset 0 0 0 1px #fff !important;
+		}
+
+		html.wpla-contrast-dark :where(body :is(input, textarea):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *))::placeholder {
+			color: #ccc !important;
+			-webkit-text-fill-color: #ccc !important;
+			opacity: 1 !important;
+		}
+
+		html.wpla-contrast-light {
+			background-color: #fff !important;
+			color-scheme: light !important;
+		}
+
+		html.wpla-contrast-light :where(body, body *:not(img, picture, video, audio, canvas, svg, svg *, iframe, embed, object, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-color: #fff !important;
+			color: #000 !important;
+			-webkit-text-fill-color: currentcolor !important;
+			border-color: #000 !important;
+			box-shadow: none !important;
+			text-shadow: none !important;
+		}
+
+		html.wpla-contrast-light :where(body :is(a[href], [role="link"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *), body :is(a[href], [role="link"]) *:not(svg, svg *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			color: #0000d6 !important;
+		}
+
+		html.wpla-contrast-light :where(body a[href]:visited:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			color: #551a8b !important;
+		}
+
+		html.wpla-contrast-light :where(body :is(button, select, textarea, [role="button"], input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="image"], [type="hidden"])):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			box-shadow: inset 0 0 0 1px #000 !important;
+		}
+
+		html.wpla-contrast-light :where(body :is(input, textarea):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *))::placeholder {
+			color: #595959 !important;
+			-webkit-text-fill-color: #595959 !important;
+			opacity: 1 !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Palette colours (custom properties set by wpla-core.js). They come
+		 * after the contrast rules, so they win when both are active.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-text-color :where(body, body *:not(h1, h2, h3, h4, h5, h6, [role="heading"], :is(h1, h2, h3, h4, h5, h6, [role="heading"]) *, img, picture, video, audio, canvas, svg, svg *, iframe, embed, object, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			color: var(--wpla-text-color) !important;
+			-webkit-text-fill-color: currentcolor !important;
+		}
+
+		html.wpla-text-color :where(body :is(a[href], [role="link"]):not(:is(h1, h2, h3, h4, h5, h6, [role="heading"]) *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			text-decoration-line: underline !important;
+		}
+
+		html.wpla-title-color :where(body :is(h1, h2, h3, h4, h5, h6, [role="heading"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *), body :is(h1, h2, h3, h4, h5, h6, [role="heading"]) *:not(svg, svg *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			color: var(--wpla-title-color) !important;
+			-webkit-text-fill-color: currentcolor !important;
+		}
+
+		html.wpla-bg-color,
+		html.wpla-bg-color :where(body, body *:not(img, picture, video, audio, canvas, svg, svg *, iframe, embed, object, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-color: var(--wpla-bg-color) !important;
+		}
+
+		/* The rules above also override the theme's focus styles (often a
+		 * change of border, background or shadow): keep the focus visible. */
+		html:is(.wpla-contrast-dark, .wpla-contrast-light, .wpla-bg-color) :where(body :focus-visible:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 3px solid #ffbf47 !important;
+			outline-offset: 2px !important;
+			box-shadow: 0 0 0 2px #000 !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Colour filters: one composed filter on <html> (never on body or
+		 * wrappers – filters there break position: fixed).
+		 * ------------------------------------------------------------- */
+
+		html.wpla-filter {
+			filter: var(--wpla-filter) !important;
+		}
+
+		html.wpla-canvas-fix {
+			background-color: Canvas !important;
+		}
+
+		/* Inverted colours: turn photos and media back to normal once
+		 * (never twice for nested media). */
+		html.wpla-contrast-invert :where(body :is(img, picture, video, canvas, iframe, embed, object, svg image, [style*="background-image"], [data-wpla-bg]):not(:is(picture, [style*="background-image"], [data-wpla-bg]) *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			filter: invert(1) hue-rotate(180deg) !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Highlights. Two-tone outlines (dark + light) stay visible on any
+		 * background. Links use box-shadow rings, so focus outlines of the
+		 * theme remain visible.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-highlight-headings :where(body :is(h1, h2, h3, h4, h5, h6, [role="heading"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 2px solid #000 !important;
+			outline-offset: 2px !important;
+			box-shadow: 0 0 0 6px #fff !important;
+		}
+
+		html.wpla-highlight-links :where(body :is(a[href], [role="link"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			text-decoration-line: underline !important;
+			text-decoration-thickness: 0.12em !important;
+			text-underline-offset: 0.18em !important;
+			box-shadow: 0 0 0 2px #000, 0 0 0 4px #ffeb3b !important;
+		}
+
+		/* Text links (no images or blocks inside): black on yellow. */
+		html.wpla-highlight-links :where(body :is(a[href], [role="link"]):not(:has(img, svg, picture, video, canvas, iframe, figure, div, p, h1, h2, h3, h4, h5, h6, ul, ol, table, section, article, header, footer), wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-color: #ffeb3b !important;
+			color: #000 !important;
+			-webkit-text-fill-color: #000 !important;
+		}
+
+		html.wpla-highlight-links :where(body :is(a[href], [role="link"]):not(:has(img, svg, picture, video, canvas, iframe, figure, div, p, h1, h2, h3, h4, h5, h6, ul, ol, table, section, article, header, footer)) *:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-color: transparent !important;
+			color: #000 !important;
+			-webkit-text-fill-color: #000 !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Big cursor: 48 px SVG cursors (arrow, pointing hand); text fields
+		 * keep the text cursor.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-cursor-black,
+		html.wpla-cursor-black :where(body, body *:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+		}
+
+		html.wpla-cursor-black :where(body :is(a[href], area[href], button, summary, label, select, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [onclick], input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="image"], [type="file"], [type="color"], [type="range"])):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *), body :is(a[href], area[href], button, summary, label, [role="button"], [role="link"]) *:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+		}
+
+		html.wpla-cursor-white,
+		html.wpla-cursor-white :where(body, body *:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+		}
+
+		html.wpla-cursor-white :where(body :is(a[href], area[href], button, summary, label, select, [role="button"], [role="link"], [role="tab"], [role="menuitem"], [role="option"], [onclick], input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="image"], [type="file"], [type="color"], [type="range"])):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *), body :is(a[href], area[href], button, summary, label, [role="button"], [role="link"]) *:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+		}
+
+		html:is(.wpla-cursor-black, .wpla-cursor-white) :where(body :is(textarea, [contenteditable]:not([contenteditable="false"]), input:not([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"], [type="image"], [type="file"], [type="color"], [type="range"], [type="hidden"])):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			cursor: text !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Stop animations: everything jumps to its end state (never
+		 * "animation: none", which can leave content invisible). Media,
+		 * GIFs and carousels are handled by wpla-tools.js.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-stop-animations,
+		html.wpla-stop-animations :where(*:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)),
+		html.wpla-stop-animations :where(*:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *))::before,
+		html.wpla-stop-animations :where(*:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *))::after {
+			animation-duration: 0.001ms !important;
+			animation-delay: 0s !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.001ms !important;
+			transition-delay: 0s !important;
+			scroll-behavior: auto !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Hide images: invisible but still in the layout, accessible names
+		 * stay. Small images (data-wpla-small, < 40 px) and WordPress emoji
+		 * stay visible. Large CSS backgrounds are marked by wpla-core.js.
+		 * ------------------------------------------------------------- */
+
+		html.wpla-hide-images :where(body :is(img:not(.emoji, .wp-smiley), picture, svg[role="img"], [role="img"]:not(svg), video[poster]:not([controls]), canvas):not([data-wpla-small], wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			opacity: 0 !important;
+		}
+
+		html.wpla-hide-images :where(body [data-wpla-bg]:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			background-image: none !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Hover and focus highlights (focus wins: it comes last).
+		 * ------------------------------------------------------------- */
+
+		html.wpla-hover-highlight :where(body :is(a, button, input, select, textarea, summary, [role="button"], p, li, h1, h2, h3, h4, h5, h6, img, td, th, label):hover:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 2px solid #000 !important;
+			outline-offset: 2px !important;
+			box-shadow: 0 0 0 4px #fff !important;
+		}
+
+		html.wpla-focus-highlight :where(body :focus:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 3px solid #000 !important;
+			outline-offset: 2px !important;
+			box-shadow: 0 0 0 6px #ffbf47 !important;
+		}
+
+		/* ---------------------------------------------------------------
+		 * Helper classes used by wpla-tools.js and wpla-core.js.
+		 * ------------------------------------------------------------- */
+
+		/* Element currently read aloud. */
+		html .wpla-tts-current {
+			background-color: #ffeb3b !important;
+			color: #000 !important;
+			-webkit-text-fill-color: #000 !important;
+			outline: 2px solid #000 !important;
+			outline-offset: 2px !important;
+			-webkit-box-decoration-break: clone !important;
+			box-decoration-break: clone !important;
+		}
+
+		html .wpla-tts-current * {
+			background-color: transparent !important;
+			color: #000 !important;
+			-webkit-text-fill-color: #000 !important;
+		}
+
+		/* Element reached via page structure / keyboard navigation (2 s).
+		 * With motion allowed the outline contracts onto the element once;
+		 * the animation's end value (fill-mode both) holds the offset. */
+		html .wpla-flash {
+			outline: 3px solid #000 !important;
+			box-shadow: 0 0 0 7px #ffbf47 !important;
+		}
+
+		@media (prefers-reduced-motion: no-preference) {
+
+			html:not(.wpla-stop-animations) .wpla-flash {
+				animation: wpla-flash 0.6s ease-out both !important;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+
+			html .wpla-flash {
+				outline-offset: 3px !important;
+			}
+		}
+
+		html.wpla-stop-animations .wpla-flash {
+			outline-offset: 3px !important;
+		}
+
+		@keyframes wpla-flash {
+
+			from {
+				outline-offset: 14px;
+			}
+
+			to {
+				outline-offset: 3px;
+			}
+		}
+
+		/* "Skip to content" link added by wpla-core.js when the theme has none. */
+		html .wpla-skip-link {
+			position: absolute !important;
+			top: 0 !important;
+			inset-inline-start: 0 !important;
+			width: 1px !important;
+			height: 1px !important;
+			margin: -1px !important;
+			padding: 0 !important;
+			border: 0 !important;
+			overflow: hidden !important;
+			clip-path: inset(50%) !important;
+			white-space: nowrap !important;
+			/* Themes with "a { transition: all }" would animate it into view. */
+			transition: none !important;
+		}
+
+		html .wpla-skip-link:focus {
+			position: fixed !important;
+			top: 8px !important;
+			inset-inline-start: 8px !important;
+			z-index: 2147483647 !important;
+			width: auto !important;
+			height: auto !important;
+			margin: 0 !important;
+			padding: 12px 20px !important;
+			border: 2px solid #fff !important;
+			border-radius: 4px !important;
+			overflow: visible !important;
+			clip-path: none !important;
+			white-space: normal !important;
+			background: #000 !important;
+			color: #fff !important;
+			-webkit-text-fill-color: #fff !important;
+			font: 700 18px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+			letter-spacing: normal !important;
+			word-spacing: normal !important;
+			text-decoration: underline !important;
+			text-underline-offset: 0.15em !important;
+			outline: 3px solid #ffbf47 !important;
+			outline-offset: 0 !important;
+			box-shadow: 0 0 0 6px #000 !important;
+			opacity: 1 !important;
+			visibility: visible !important;
+			transform: none !important;
+		}
+	}
+
+	/* Frozen GIF frame (wpla-tools.js positions it with inline styles). It
+	 * stays in print because the animated original is hidden meanwhile. */
+	html .wpla-gif-freeze {
+		display: block !important;
+		max-width: none !important;
+		max-height: none !important;
+		pointer-events: none !important;
+	}
+
+	@media print {
+
+		html .wpla-skip-link {
+			display: none !important;
+		}
+	}
+
+	/* Windows high contrast & co.: the system colours win, so colour
+	 * adjustments are switched off; highlights use system colours. */
+	@media screen and (forced-colors: active) {
+
+		html.wpla-filter,
+		html.wpla-contrast-invert :where(body :is(img, picture, video, canvas, iframe, embed, object, svg image, [style*="background-image"], [data-wpla-bg])) {
+			filter: none !important;
+		}
+
+		html.wpla-highlight-links :where(body :is(a[href], [role="link"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 2px solid LinkText !important;
+			outline-offset: 2px !important;
+		}
+
+		html.wpla-highlight-headings :where(body :is(h1, h2, h3, h4, h5, h6, [role="heading"]):not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline-color: CanvasText !important;
+		}
+
+		html.wpla-hover-highlight :where(body :is(a, button, input, select, textarea, summary, [role="button"], p, li, h1, h2, h3, h4, h5, h6, img, td, th, label):hover:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)),
+		html.wpla-focus-highlight :where(body :focus:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)),
+		html .wpla-flash,
+		html .wpla-skip-link:focus {
+			outline-color: Highlight !important;
+		}
+
+		html .wpla-tts-current,
+		html .wpla-tts-current * {
+			forced-color-adjust: none !important;
+			background-color: Highlight !important;
+			color: HighlightText !important;
+			-webkit-text-fill-color: HighlightText !important;
+		}
+
+		html .wpla-tts-current {
+			outline-color: CanvasText !important;
+		}
+	}
+}

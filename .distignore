@@ -1,0 +1,14 @@
+/.git
+/.github
+/bin
+/tests
+/docs
+/node_modules
+/package.json
+/package-lock.json
+/phpcs.xml.dist
+/.editorconfig
+/.gitattributes
+/.gitignore
+/.distignore
+/README.md
