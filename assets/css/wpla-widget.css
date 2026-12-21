@@ -74,7 +74,7 @@
 	--wpla-c-tile-hover: #e8eaee;
 	--wpla-c-control: #fff;
 	--wpla-c-border: #d0d7de;
-	--wpla-c-border-strong: #8c959f;
+	--wpla-c-border-strong: #6e7781; /* ≥ 3:1 on tile and hover backgrounds (state circle). */
 	--wpla-c-focus: #0b0c0c;
 	--wpla-c-focus-inner: #ffbf47;
 	--wpla-c-shadow: rgba(15, 23, 42, 0.28);
@@ -121,7 +121,7 @@
 	--wpla-c-tile-hover: #2b3039;
 	--wpla-c-control: #16181d;
 	--wpla-c-border: #3d444d;
-	--wpla-c-border-strong: #6e7781;
+	--wpla-c-border-strong: #7d8590;
 	--wpla-c-focus: #ffbf47;
 	--wpla-c-focus-inner: #16181d;
 	--wpla-c-shadow: rgba(0, 0, 0, 0.6);
@@ -139,7 +139,7 @@
 		--wpla-c-tile-hover: #2b3039;
 		--wpla-c-control: #16181d;
 		--wpla-c-border: #3d444d;
-		--wpla-c-border-strong: #6e7781;
+		--wpla-c-border-strong: #7d8590;
 		--wpla-c-focus: #ffbf47;
 		--wpla-c-focus-inner: #16181d;
 		--wpla-c-shadow: rgba(0, 0, 0, 0.6);
@@ -413,11 +413,12 @@
 		box-shadow: none;
 	}
 
-	.wpla-header {
+	/* ".wpla" raises the specificity above the base rules further down. */
+	.wpla .wpla-header {
 		padding-top: max(0.75em, env(safe-area-inset-top, 0px));
 	}
 
-	.wpla-footer {
+	.wpla .wpla-footer {
 		padding-bottom: max(1.25em, env(safe-area-inset-bottom, 0px));
 	}
 }
@@ -425,11 +426,11 @@
 /* Very short viewports (landscape phones, high zoom): a slimmer sticky header. */
 @media (max-height: 30em) {
 
-	.wpla-header {
-		padding-block: 0.25em;
+	.wpla .wpla-header {
+		padding-block: max(0.25em, env(safe-area-inset-top, 0px)) 0.25em;
 	}
 
-	.wpla-title-badge {
+	.wpla .wpla-title-badge {
 		display: none;
 	}
 }
@@ -842,13 +843,17 @@ legend.wpla-card-label {
 	grid-column: 1 / -1;
 }
 
-/* Native radio, visually hidden (never display:none) – the label is the visible control. */
+/*
+ * Native radio, visually hidden (never display:none) – the label is the visible control.
+ * It covers the label's box (clipped, so clicks still reach the label), so that the
+ * browser scrolls the whole label into view when the radio receives focus.
+ */
 .wpla-radio {
 	position: absolute;
 	top: 0;
 	left: 0;
-	width: 1px;
-	height: 1px;
+	width: 100%;
+	height: 100%;
 	margin: 0;
 	padding: 0;
 	overflow: hidden;

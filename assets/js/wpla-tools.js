@@ -66,21 +66,6 @@
 	}
 
 	/**
-	 * Minimal sprintf: replaces %1$s, %2$s … and plain %s placeholders.
-	 *
-	 * @param {string} format Format string.
-	 * @param {...*}   args   Values.
-	 * @return {string} Formatted string.
-	 */
-	function fmt( format, ...args ) {
-		let next = 0;
-		return String( format ).replace( /%(?:(\d+)\$)?s/g, ( match, position ) => {
-			const value = position ? args[ position - 1 ] : args[ next++ ];
-			return undefined === value ? '' : String( value );
-		} );
-	}
-
-	/**
 	 * Collapses whitespace.
 	 *
 	 * @param {*} text Text.
@@ -549,6 +534,9 @@
 	/** Background palette keys that need light text in the reading mode. */
 	const DARK_BACKGROUNDS = [ 'black', 'navy', 'darkgray' ];
 
+	/** Text palette keys that need a dark background in the reading mode. */
+	const LIGHT_TEXTS = [ 'white', 'yellow' ];
+
 	const layer = {
 		host: null,
 		shadow: null,
@@ -682,8 +670,28 @@
 	}
 
 	/**
-	 * Mirrors font, contrast, text size, colours and spacing onto the wrapper, so the
-	 * reading mode and the magnifier follow the visitor's choices.
+	 * Light or dark reading mode for the visitor's colour choices, so that the text
+	 * always contrasts with the background: a chosen background colour decides;
+	 * otherwise the background contrasts with the chosen text (or title) colour.
+	 *
+	 * @return {string} 'dark', 'light', or '' when the panel theme and contrast decide.
+	 */
+	function readerTone() {
+		const bg = W.get( 'bg-color' );
+		if ( bg ) {
+			return DARK_BACKGROUNDS.includes( bg ) ? 'dark' : 'light';
+		}
+		const text = W.get( 'text-color' ) || W.get( 'title-color' );
+		if ( text ) {
+			return LIGHT_TEXTS.includes( text ) ? 'dark' : 'light';
+		}
+		return '';
+	}
+
+	/**
+	 * Mirrors font, contrast, text size, colours, spacing and the big cursor onto the
+	 * wrapper, so the reading mode, the player and the magnifier follow the visitor's
+	 * choices.
 	 */
 	function syncTheme() {
 		const wrap = layer.wrap;
@@ -692,10 +700,12 @@
 		}
 		const font = W.get( 'font' );
 		const contrast = W.get( 'contrast' );
+		const cursor = W.get( 'big-cursor' );
 		const level = parseInt( W.get( 'text-size' ), 10 ) || 0;
 		setData( wrap, 'font', 'readable' === font || 'dyslexia' === font ? font : '' );
 		setData( wrap, 'contrast', 'string' === typeof contrast ? contrast : '' );
-		setData( wrap, 'bg', DARK_BACKGROUNDS.includes( W.get( 'bg-color' ) ) ? 'dark' : '' );
+		setData( wrap, 'bg', readerTone() );
+		setData( wrap, 'cursor', 'black' === cursor || 'white' === cursor ? cursor : '' );
 		wrap.style.setProperty( '--wpla-r-scale', String( TEXT_SCALE[ level ] || 1 ) );
 		const computed = window.getComputedStyle( html );
 		MIRRORED.forEach( ( [ className, property ] ) => {
@@ -1145,7 +1155,9 @@
 			}
 		}, { signal } );
 		doc.addEventListener( 'pointerout', ( event ) => {
-			if ( ! event.relatedTarget ) {
+			// The pointer left the window. A lifted finger fires the same event, so a
+			// tapped text stays magnified (until scrolling, Escape or another tap).
+			if ( ! event.relatedTarget && 'touch' !== event.pointerType ) {
 				magnifierHide();
 			}
 		}, { passive: true, signal } );
@@ -2561,6 +2573,10 @@
 			img.style.setProperty( 'opacity', entry.opacity, entry.priority );
 		} else {
 			img.style.removeProperty( 'opacity' );
+			// Do not leave an empty style="" behind that the page never had.
+			if ( '' === ( img.getAttribute( 'style' ) || '' ).trim() ) {
+				img.removeAttribute( 'style' );
+			}
 		}
 	}
 
@@ -2650,8 +2666,8 @@
 		if ( video.autoplay ) {
 			video.autoplay = false;
 			motion.autoplay.add( video );
-			motion.videos.add( video );
 		}
+		// Only videos that were playing are resumed later (not paused or unstarted ones).
 		if ( ! video.paused && ! video.ended ) {
 			video.pause();
 			motion.videos.add( video );
@@ -3050,12 +3066,12 @@
 	 * ------------------------------------------------------------------------- */
 
 	const KEY_TYPES = {
-		h: { selector: 'h1, h2, h3, h4, h5, h6, [role="heading"]', key: 'kbd_h', fallback: 'heading' },
-		m: { selector: 'nav, [role="navigation"], [role="menubar"], [role="menu"]', key: 'kbd_m', fallback: 'menu', region: true },
-		f: { selector: 'input:not([type="hidden"]), select, textarea, [contenteditable="true"]', key: 'kbd_f', fallback: 'form field' },
-		b: { selector: 'button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]', key: 'kbd_b', fallback: 'button' },
-		g: { selector: 'img, svg[role="img"], [role="img"]', key: 'kbd_g', fallback: 'image' },
-		l: { selector: 'a[href]', key: 'kbd_l', fallback: 'link' },
+		h: { selector: 'h1, h2, h3, h4, h5, h6, [role="heading"]' },
+		m: { selector: 'nav, [role="navigation"], [role="menubar"], [role="menu"]', region: true },
+		f: { selector: 'input:not([type="hidden"]), select, textarea, [contenteditable="true"]' },
+		b: { selector: 'button, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]' },
+		g: { selector: 'img, svg[role="img"], [role="img"]' },
+		l: { selector: 'a[href]' },
 	};
 
 	const keys = { active: false, ac: null, last: null };
@@ -3152,10 +3168,9 @@
 		}
 		keys.last = target;
 		const focusTarget = type.region ? Array.from( target.querySelectorAll( FOCUSABLE ) ).find( isTabbable ) || target : target;
+		// Moving the focus is announced by screen readers; no extra live-region
+		// message, which would make them read the target twice.
 		focusElement( focusTarget );
-		const label = t( type.key, type.fallback );
-		const name = type.region ? landmarkLabel( target ) || accessibleText( focusTarget ) : accessibleText( target );
-		announce( name ? fmt( t( 'announce', '%1$s: %2$s' ), label, name ) : label );
 	}
 
 	/**

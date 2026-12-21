@@ -92,8 +92,7 @@
 
 /* The visitor's contrast choice wins over the panel theme in the reading mode. */
 .wpla-tools[data-contrast="dark"],
-.wpla-tools[data-contrast="invert"],
-.wpla-tools[data-bg="dark"] {
+.wpla-tools[data-contrast="invert"] {
 	--wpla-r-bg: #000;
 	--wpla-r-fg: #fff;
 	--wpla-r-link: #ffeb3b;
@@ -106,6 +105,46 @@
 	--wpla-r-fg: #000;
 	--wpla-r-link: #0000d6;
 	--wpla-r-muted: #333;
+}
+
+/*
+ * Chosen background or text colours win over both (data-bg is set by wpla-tools.js):
+ * the default text gets the opposite tone of a chosen background, and a chosen text
+ * colour gets a background of the opposite tone, so the text always stays readable.
+ */
+.wpla-tools[data-bg="dark"] {
+	--wpla-r-bg: #000;
+	--wpla-r-fg: #fff;
+	--wpla-r-link: #ffeb3b;
+	--wpla-r-muted: #e0e0e0;
+}
+
+.wpla-tools[data-bg="light"] {
+	--wpla-r-bg: #fff;
+	--wpla-r-fg: #000;
+	--wpla-r-link: #0000d6;
+	--wpla-r-muted: #333;
+}
+
+/* The tools follow the visitor's big cursor choice (same cursors as wpla-page.css). */
+.wpla-tools[data-cursor="black"],
+.wpla-tools[data-cursor="black"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla-tools[data-cursor="black"] :is(button, a[href]),
+.wpla-tools[data-cursor="black"] :is(button, a[href]) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23000' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
+}
+
+.wpla-tools[data-cursor="white"],
+.wpla-tools[data-cursor="white"] * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M3 3v35l8-8 6.5 14.5 6.5-3-6.5-14h11z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto !important;
+}
+
+.wpla-tools[data-cursor="white"] :is(button, a[href]),
+.wpla-tools[data-cursor="white"] :is(button, a[href]) * {
+	cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M17 4.5a3.5 3.5 0 0 1 7 0V19a3.25 3.25 0 0 1 6.5 0v1.5a3.25 3.25 0 0 1 6.5 0V22a3 3 0 0 1 6 0v10c0 7.2-5.3 12.5-12.5 12.5H27c-4.2 0-7.2-1.7-9.6-4.9L9.2 29.4a3.3 3.3 0 0 1 5.2-4.1l2.6 3.2z' fill='%23fff' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 20 2, pointer !important;
 }
 
 .wpla-tools[data-font="readable"] :is(.wpla-magnifier, .wpla-reader-content) {
@@ -382,7 +421,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 8px 16px;
-	padding: 10px max(16px, env(safe-area-inset-left)) 10px max(16px, env(safe-area-inset-right));
+	padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left));
 	border-bottom: 1px solid currentColor;
 	background: inherit;
 	color: inherit;

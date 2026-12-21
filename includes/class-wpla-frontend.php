@@ -489,12 +489,6 @@ final class WPLA_Frontend {
 			// Keyboard shortcuts feature.
 			'kbdHint'              => __( 'Keys: H headings, M menus, F form fields, B buttons, G images, L links. Hold Shift to go backwards.', 'wp-localaccessible' ),
 			'kbdNone'              => __( 'No more elements of this type.', 'wp-localaccessible' ),
-			'kbd_h'                => __( 'heading', 'wp-localaccessible' ),
-			'kbd_m'                => __( 'menu', 'wp-localaccessible' ),
-			'kbd_f'                => __( 'form field', 'wp-localaccessible' ),
-			'kbd_b'                => __( 'button', 'wp-localaccessible' ),
-			'kbd_g'                => __( 'image', 'wp-localaccessible' ),
-			'kbd_l'                => __( 'link', 'wp-localaccessible' ),
 
 			// Option labels of the multi-value features.
 			'o_text_align_left'    => __( 'Left aligned', 'wp-localaccessible' ),

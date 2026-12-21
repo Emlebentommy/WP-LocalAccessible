@@ -229,7 +229,7 @@ document.addEventListener( 'wpla:ready', () => {
 Folgende Elemente öffnen und schließen das Bedienfeld, z. B. ein Menüeintrag:
 
 - Elemente mit der Klasse `wpla-open`
-- Links mit `href` auf `#wpla-open` (`a[href$="#wpla-open"]`)
+- Links mit `href` auf `#wpla-open` (`a[href$="#wpla-open"]`); zeigt der Link auf eine andere Seite (z. B. `/kontakt/#wpla-open`), wird diese aufgerufen und öffnet das Bedienfeld dort
 - Elemente mit dem Attribut `data-wpla-open`
 - die Adresse mit dem Fragment `#wpla-open`, z. B. `https://example.org/#wpla-open` (das Fragment wird nach dem Öffnen aus der Adresse entfernt)
 

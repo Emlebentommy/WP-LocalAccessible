@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T21:43:30+00:00\n"
+"POT-Creation-Date: 2026-12-21T22:35:32+00:00\n"
 "Project-Id-Version: WP LocalAccessible 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Emlebentommy/WP-LocalAccessible/issues\n"
 "X-Domain: wp-localaccessible\n"
@@ -535,137 +535,113 @@ msgstr ""
 msgid "No more elements of this type."
 msgstr ""
 
-#: includes/class-wpla-frontend.php:492
-msgid "heading"
-msgstr ""
-
-#: includes/class-wpla-frontend.php:493
-msgid "menu"
-msgstr ""
-
 #: includes/class-wpla-frontend.php:494
-msgid "form field"
-msgstr ""
-
-#: includes/class-wpla-frontend.php:495
-msgid "button"
-msgstr ""
-
-#: includes/class-wpla-frontend.php:496
-msgid "image"
-msgstr ""
-
-#: includes/class-wpla-frontend.php:497
-msgid "link"
-msgstr ""
-
-#: includes/class-wpla-frontend.php:500
 msgid "Left aligned"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:501
+#: includes/class-wpla-frontend.php:495
 msgid "Centered"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:502
+#: includes/class-wpla-frontend.php:496
 msgid "Right aligned"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:503
+#: includes/class-wpla-frontend.php:497
 msgid "Dark contrast"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:504
+#: includes/class-wpla-frontend.php:498
 msgid "Light contrast"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:505
+#: includes/class-wpla-frontend.php:499
 msgid "High contrast"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:506
+#: includes/class-wpla-frontend.php:500
 msgid "Inverted colors"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:507
+#: includes/class-wpla-frontend.php:501
 msgid "Low saturation"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:508
+#: includes/class-wpla-frontend.php:502
 msgid "High saturation"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:509
+#: includes/class-wpla-frontend.php:503
 msgid "Monochrome"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:510
+#: includes/class-wpla-frontend.php:504
 msgid "Red weakness (protanopia)"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:511
+#: includes/class-wpla-frontend.php:505
 msgid "Green weakness (deuteranopia)"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:512
+#: includes/class-wpla-frontend.php:506
 msgid "Blue weakness (tritanopia)"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:513
-#: includes/class-wpla-frontend.php:520
+#: includes/class-wpla-frontend.php:507
+#: includes/class-wpla-frontend.php:514
 msgid "Black"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:514
-#: includes/class-wpla-frontend.php:521
+#: includes/class-wpla-frontend.php:508
+#: includes/class-wpla-frontend.php:515
 msgid "White"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:515
+#: includes/class-wpla-frontend.php:509
 msgid "Readable font"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:516
+#: includes/class-wpla-frontend.php:510
 msgid "Dyslexia-friendly font"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:519
+#: includes/class-wpla-frontend.php:513
 msgid "Default"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:522
+#: includes/class-wpla-frontend.php:516
 msgid "Dark blue"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:523
+#: includes/class-wpla-frontend.php:517
 msgid "Dark green"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:524
+#: includes/class-wpla-frontend.php:518
 msgid "Dark red"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:525
+#: includes/class-wpla-frontend.php:519
 msgid "Yellow"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:526
+#: includes/class-wpla-frontend.php:520
 msgid "Cream"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:527
+#: includes/class-wpla-frontend.php:521
 msgid "Light yellow"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:528
+#: includes/class-wpla-frontend.php:522
 msgid "Light blue"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:529
+#: includes/class-wpla-frontend.php:523
 msgid "Light green"
 msgstr ""
 
-#: includes/class-wpla-frontend.php:530
+#: includes/class-wpla-frontend.php:524
 msgid "Dark gray"
 msgstr ""
 
@@ -1712,7 +1688,7 @@ msgstr ""
 #. translators: 1: storage key of the settings, 2: storage key of the hidden button.
 #: includes/views/admin-page.php:599
 #, php-format
-msgid "Only after a visitor changes a setting: the key %1$s with the chosen setting values (e.g. the text size level) – no identifiers, no IP address, no browsing history. The key %2$s (sessionStorage) only when the visitor hides the button. When all settings are back at their defaults, the key is removed."
+msgid "Only after a visitor changes a setting: the key %1$s with the chosen setting values (e.g. the text size level) and, when stored permanently in localStorage, an expiry date – no identifiers, no IP address, no browsing history. The key %2$s (sessionStorage) only when the visitor hides the button. When all settings are back at their defaults, the key is removed."
 msgstr ""
 
 #: includes/views/admin-page.php:607

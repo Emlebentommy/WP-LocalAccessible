@@ -468,6 +468,11 @@
 	font-size: 14px;
 }
 
+/* The native file input is wider than a 320 px screen. */
+.wpla-admin .wpla-tool input[type="file"] {
+	max-width: 100%;
+}
+
 .wpla-admin .button .dashicons {
 	width: 18px;
 	height: 18px;
@@ -527,6 +532,12 @@
 .wpla-admin .wpla-datasheet th {
 	width: 30%;
 	font-weight: 600;
+}
+
+/* Long words (e.g. German compounds) must not widen the table beyond narrow screens. */
+.wpla-admin .wpla-datasheet th,
+.wpla-admin .wpla-datasheet td {
+	overflow-wrap: anywhere;
 }
 
 .wpla-admin .wpla-dev {

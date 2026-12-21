@@ -146,7 +146,7 @@
 		 * element, so nothing inherits a fixed pixel value.
 		 * ------------------------------------------------------------- */
 
-		html.wpla-line-height :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-line-height :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			line-height: var(--wpla-line-height) !important;
 		}
 
@@ -154,11 +154,11 @@
 			margin-block-end: 2em !important;
 		}
 
-		html.wpla-letter-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-letter-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			letter-spacing: var(--wpla-letter-spacing) !important;
 		}
 
-		html.wpla-word-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-word-spacing :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			word-spacing: var(--wpla-word-spacing) !important;
 		}
 
@@ -184,15 +184,15 @@
 		 * would break), as are code and graphics.
 		 * ------------------------------------------------------------- */
 
-		html.wpla-font-readable :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-font-readable :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif !important;
 		}
 
-		html.wpla-font-dyslexia :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-font-dyslexia :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif !important;
 		}
 
-		html.wpla-bold :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+		html.wpla-bold :where(body, body *:not(i, [class*="icon"], [class*="Icon"], [class*="fa-"], [class^="fa"], [class*=" fa"], [class*="eicon"], [class*="dashicons"], [class*="genericon"], [class*="glyph"], [class*="material-icons"], [class*="material-symbols"], [class^="ti-"], [class*=" ti-"], [class^="bi-"], [class*=" bi-"], [class*="et-pb-icon"], [class*="uagb-icon"], [data-icon], [aria-hidden="true"]:empty, [class*="star-rating"], [class*="star-rating"] *, code, code *, pre, pre *, kbd, samp, var, .wpla-keep-font, svg, svg *, math, math *, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			font-weight: 700 !important;
 		}
 
@@ -284,6 +284,14 @@
 		html.wpla-bg-color,
 		html.wpla-bg-color :where(body, body *:not(img, picture, video, audio, canvas, svg, svg *, iframe, embed, object, wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
 			background-color: var(--wpla-bg-color) !important;
+		}
+
+		/* The rules above also override the theme's focus styles (often a
+		 * change of border, background or shadow): keep the focus visible. */
+		html:is(.wpla-contrast-dark, .wpla-contrast-light, .wpla-bg-color) :where(body :focus-visible:not(wpla-widget, wpla-overlays, #wpadminbar, #wpadminbar *, [data-wpla-ignore], [data-wpla-ignore] *)) {
+			outline: 3px solid #ffbf47 !important;
+			outline-offset: 2px !important;
+			box-shadow: 0 0 0 2px #000 !important;
 		}
 
 		/* ---------------------------------------------------------------
@@ -483,6 +491,8 @@
 			overflow: hidden !important;
 			clip-path: inset(50%) !important;
 			white-space: nowrap !important;
+			/* Themes with "a { transition: all }" would animate it into view. */
+			transition: none !important;
 		}
 
 		html .wpla-skip-link:focus {

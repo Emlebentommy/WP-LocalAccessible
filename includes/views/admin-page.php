@@ -348,7 +348,7 @@ $wpla_tabs       = array(
 								$wpla_available = array_intersect( array_keys( $wpla_profile['state'] ), $wpla_settings['features'] );
 								?>
 								<li class="wpla-option" data-wpla-profile="<?php echo esc_attr( $wpla_id ); ?>">
-									<input type="checkbox" id="<?php echo esc_attr( $wpla_field ); ?>" name="<?php echo esc_attr( $this->field_name( 'profiles' ) ); ?>[]" value="<?php echo esc_attr( $wpla_id ); ?>"<?php checked( in_array( $wpla_id, $wpla_settings['profiles'], true ) ); ?> aria-describedby="<?php echo esc_attr( $wpla_field . '-desc ' . $wpla_field . '-uses' ); ?>">
+									<input type="checkbox" id="<?php echo esc_attr( $wpla_field ); ?>" name="<?php echo esc_attr( $this->field_name( 'profiles' ) ); ?>[]" value="<?php echo esc_attr( $wpla_id ); ?>"<?php checked( in_array( $wpla_id, $wpla_settings['profiles'], true ) ); ?> aria-describedby="<?php echo esc_attr( ( '' !== $wpla_profile['description'] ? $wpla_field . '-desc ' : '' ) . $wpla_field . '-uses' ); ?>">
 									<label for="<?php echo esc_attr( $wpla_field ); ?>"><?php echo esc_html( $wpla_profile['label'] ); ?></label>
 									<?php $this->description( $wpla_field, esc_html( $wpla_profile['description'] ) ); ?>
 									<div class="wpla-uses" id="<?php echo esc_attr( $wpla_field . '-uses' ); ?>">
@@ -596,7 +596,7 @@ $wpla_tabs       = array(
 									<?php
 									printf(
 										/* translators: 1: storage key of the settings, 2: storage key of the hidden button. */
-										esc_html__( 'Only after a visitor changes a setting: the key %1$s with the chosen setting values (e.g. the text size level) – no identifiers, no IP address, no browsing history. The key %2$s (sessionStorage) only when the visitor hides the button. When all settings are back at their defaults, the key is removed.', 'wp-localaccessible' ),
+										esc_html__( 'Only after a visitor changes a setting: the key %1$s with the chosen setting values (e.g. the text size level) and, when stored permanently in localStorage, an expiry date – no identifiers, no IP address, no browsing history. The key %2$s (sessionStorage) only when the visitor hides the button. When all settings are back at their defaults, the key is removed.', 'wp-localaccessible' ),
 										'<code>wpla_prefs_v1</code>',
 										'<code>wpla_hidden_v1</code>'
 									);

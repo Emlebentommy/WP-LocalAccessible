@@ -5,13 +5,15 @@
 #   - a URL to another host (http://, https:// or protocol-relative //host),
 #   - a network API (fetch, XMLHttpRequest, sendBeacon, WebSocket, EventSource),
 #   - cookie access (document.cookie, setcookie).
+# Not scanned: languages/ (generated translations; they contain the plugin header
+# strings such as the Plugin URI, which is never requested).
 # Allowed: XML namespace identifiers (never requested) and the plugin header /
 # license URLs in wp-localaccessible.php, plus comments that only document URLs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 status=0
-files=$(git ls-files -- '*.php' '*.js' '*.css' '*.svg' '*.json' | grep -v -E '^(tests|docs|bin|node_modules)/' | grep -v -E '^package(-lock)?\.json$' || true)
+files=$(git ls-files -- '*.php' '*.js' '*.css' '*.svg' '*.json' | grep -v -E '^(tests|docs|bin|node_modules|languages)/' | grep -v -E '^package(-lock)?\.json$' || true)
 
 url_hits=$(grep -H -n -i -E "https?://[a-z0-9.-]+|[\"'(]//[a-z0-9-]+(\.[a-z0-9-]+)+" $files \
 	| grep -v -E "www\.w3\.org/(2000/svg|1999/xhtml|1999/xlink)" \

@@ -1005,7 +1005,8 @@
 			// Left over from an earlier configuration that used localStorage.
 			storeRemove( localStore, PREFS_KEY );
 		}
-		if ( 'ask' === mode || 'session' === mode ) {
+		// Mode "local" too: persist() falls back to sessionStorage when localStorage is full.
+		if ( 'none' !== mode ) {
 			const parsed = parseEntry( storeGet( sessionStore, PREFS_KEY ), false );
 			if ( false === parsed ) {
 				storeRemove( sessionStore, PREFS_KEY );
@@ -1045,6 +1046,8 @@
 				storeRemove( sessionStore, PREFS_KEY );
 				return;
 			}
+			// Quota exceeded: an older entry must not override the session copy on the next page.
+			storeRemove( localStore, PREFS_KEY );
 		}
 		storeSet( sessionStore, PREFS_KEY, JSON.stringify( { v: 1, s: values } ) );
 	}
@@ -1379,6 +1382,10 @@
 	const textEngine = ( () => {
 		// element → { fs, lh, fsValue, fsPriority, lhValue, lhPriority, hadStyle, k }
 		const records = new WeakMap();
+		// Scaled elements carry their original inline declarations in this
+		// attribute, so copies made with cloneNode() (carousel clones) can be
+		// recognised and restored instead of being scaled a second time.
+		const MARKER = 'data-wpla-ts';
 		const scaled = new Set();
 		let active = false;
 		let suspended = false;
@@ -1550,10 +1557,53 @@
 			if ( null !== record.lh ) {
 				restoreProperty( element.style, 'line-height', record.lhValue, record.lhPriority );
 			}
+			element.removeAttribute( MARKER );
 			if ( ! record.hadStyle ) {
 				dropEmptyStyleAttribute( element );
 			}
 			record.k = 1;
+		}
+
+		/**
+		 * Gives a scaled element its original font size (and line height as
+		 * a ratio, the usual way it is inherited) while new descendants are
+		 * measured, so inherited and relative sizes resolve to their
+		 * original values instead of being scaled twice (spec §5.6).
+		 *
+		 * @param {Element} element Element.
+		 * @param {Object}  record  Measurement.
+		 */
+		function unscale( element, record ) {
+			element.style.setProperty( 'font-size', record.fs + 'px', 'important' );
+			if ( null !== record.lh ) {
+				const ratio = Math.round( ( record.lh / record.fs ) * 10000 ) / 10000;
+				element.style.setProperty( 'line-height', String( ratio ), 'important' );
+			}
+		}
+
+		/**
+		 * Restores a copy of a scaled element (cloneNode() copies the scaled
+		 * inline sizes) to the original declarations kept in its marker.
+		 *
+		 * @param {Element} element Unrecorded element carrying the marker.
+		 */
+		function unmark( element ) {
+			let originals = null;
+			try {
+				originals = JSON.parse( element.getAttribute( MARKER ) );
+			} catch ( error ) {
+				originals = null;
+			}
+			element.removeAttribute( MARKER );
+			if ( ! Array.isArray( originals ) ) {
+				return;
+			}
+			const text = ( index ) => ( 'string' === typeof originals[ index ] ? originals[ index ] : '' );
+			restoreProperty( element.style, 'font-size', text( 0 ), text( 1 ) );
+			if ( originals.length > 2 ) {
+				restoreProperty( element.style, 'line-height', text( 2 ), text( 3 ) );
+			}
+			dropEmptyStyleAttribute( element );
 		}
 
 		/**
@@ -1563,14 +1613,22 @@
 		 */
 		function commit( pairs ) {
 			for ( let i = 0; i < pairs.length; i++ ) {
-				records.set( pairs[ i ][ 0 ], pairs[ i ][ 1 ] );
-				scaled.add( pairs[ i ][ 0 ] );
-				scale( pairs[ i ][ 0 ], pairs[ i ][ 1 ] );
+				const element = pairs[ i ][ 0 ];
+				const record = pairs[ i ][ 1 ];
+				const originals = [ record.fsValue, record.fsPriority ];
+				if ( null !== record.lh ) {
+					originals.push( record.lhValue, record.lhPriority );
+				}
+				records.set( element, record );
+				scaled.add( element );
+				scale( element, record );
+				element.setAttribute( MARKER, JSON.stringify( originals ) );
 			}
 		}
 
 		/**
-		 * Restores every scaled element and forgets the measurements.
+		 * Restores every scaled element and forgets the measurements, also
+		 * copies of scaled elements that were not processed yet.
 		 */
 		function restoreAll() {
 			scaled.forEach( ( element ) => {
@@ -1578,6 +1636,7 @@
 				records.delete( element );
 			} );
 			scaled.clear();
+			qsa( '[' + MARKER + ']' ).forEach( unmark );
 		}
 
 		/**
@@ -1642,8 +1701,8 @@
 
 		/**
 		 * Scales elements added after the initial scan. The nearest scaled
-		 * ancestor is restored while measuring so inherited / em sizes resolve
-		 * to their original values (spec §5.6).
+		 * ancestor of new content gets its original size while measuring, so
+		 * inherited / em sizes resolve to their original values (spec §5.6).
 		 *
 		 * @param {Element[]} roots Added subtree roots (connected).
 		 */
@@ -1652,6 +1711,7 @@
 				return;
 			}
 			const seen = new Set();
+			const fresh = new Set();
 			const anchors = new Set();
 			const groups = [];
 			roots.forEach( ( root ) => {
@@ -1663,25 +1723,34 @@
 					if ( ! seen.has( element ) ) {
 						seen.add( element );
 						elements.push( element );
+						if ( ! records.has( element ) ) {
+							fresh.add( element );
+						}
 					}
 				} );
-				if ( ! elements.length ) {
-					return;
+				if ( elements.length ) {
+					groups.push( elements );
 				}
-				let anchor = root.parentElement;
-				while ( anchor && ! records.has( anchor ) ) {
+			} );
+			fresh.forEach( ( element ) => {
+				let anchor = element.parentElement;
+				while ( anchor && ! records.has( anchor ) && ! fresh.has( anchor ) ) {
 					anchor = anchor.parentElement;
 				}
-				if ( anchor ) {
+				if ( anchor && records.has( anchor ) ) {
 					anchors.add( anchor );
 				}
-				groups.push( elements );
 			} );
-			if ( ! groups.length ) {
+			if ( ! fresh.size ) {
 				return;
 			}
 			instantly( () => {
-				anchors.forEach( ( anchor ) => restore( anchor, records.get( anchor ) ) );
+				fresh.forEach( ( element ) => {
+					if ( element.hasAttribute( MARKER ) ) {
+						unmark( element );
+					}
+				} );
+				anchors.forEach( ( anchor ) => unscale( anchor, records.get( anchor ) ) );
 				settle();
 				const measured = groups.map( measure );
 				suppressIfNeeded();
@@ -2170,7 +2239,11 @@
 		if ( attributes ) {
 			imageMarkers.scheduleRescan();
 		}
-		if ( ( pendingRoots.length || pendingPrune ) && ! batchScheduled ) {
+		if ( pendingRoots.length > 500 ) {
+			// Hidden tabs run no animation frames: do not keep collecting
+			// (and retaining) nodes of a page that changes all the time.
+			processBatch();
+		} else if ( ( pendingRoots.length || pendingPrune ) && ! batchScheduled ) {
 			batchScheduled = true;
 			window.requestAnimationFrame( processBatch );
 		}

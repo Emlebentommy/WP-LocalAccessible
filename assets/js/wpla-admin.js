@@ -937,9 +937,10 @@
 		/**
 		 * Sends a command to the widget inside the preview.
 		 *
-		 * When the widget opens its panel it focuses the panel heading. Opening it from here
-		 * must not take the focus away from the settings form, so for a moment any focus that
-		 * moves into the preview is sent back to the element that had it before.
+		 * When the widget opens its panel it focuses the panel heading; when it closes the panel
+		 * it focuses its button. Commands from here must not take the focus away from the
+		 * settings form, so for a moment any focus that moves into the preview is sent back to
+		 * the element that had it before.
 		 *
 		 * @param {string} action "open" or "close".
 		 */
@@ -947,18 +948,28 @@
 			if ( ! frame.contentWindow ) {
 				return;
 			}
-			if ( 'open' === action && document.activeElement && document.activeElement !== frame ) {
+			if ( document.activeElement && document.activeElement !== frame ) {
 				focusGuard = { element: document.activeElement, until: Date.now() + 1000 };
 			}
 			// The sandboxed document has an opaque origin, so no specific target origin is possible.
 			frame.contentWindow.postMessage( { type: 'wpla-preview', action }, '*' );
 		}
 
-		frame.addEventListener( 'focus', function () {
-			if ( focusGuard && Date.now() < focusGuard.until && focusGuard.element.isConnected ) {
+		/**
+		 * Sends the focus back while the guard is active.
+		 */
+		function restoreFocus() {
+			if ( focusGuard && document.activeElement === frame && Date.now() < focusGuard.until && focusGuard.element.isConnected ) {
 				focusGuard.element.focus( { preventScroll: true } );
 			}
 			focusGuard = null;
+		}
+
+		frame.addEventListener( 'focus', restoreFocus );
+		// Chromium fires no focus event on the iframe element when a script inside the preview
+		// takes the focus; this window only gets a blur event, after which the focus can move back.
+		window.addEventListener( 'blur', function () {
+			window.setTimeout( restoreFocus );
 		} );
 
 		/**

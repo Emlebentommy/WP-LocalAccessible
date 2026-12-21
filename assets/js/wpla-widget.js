@@ -1686,6 +1686,14 @@
 			if ( ! opener ) {
 				return;
 			}
+			// A link to "#wpla-open" on another page must navigate: that page opens
+			// the panel from its URL hash. Only same-page links are handled here.
+			if ( opener.matches( 'a[href]' ) && ! opener.matches( '.wpla-open, [data-wpla-open]' ) ) {
+				const url = new URL( opener.href, window.location.href );
+				if ( url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.search !== window.location.search ) {
+					return;
+				}
+			}
 			event.preventDefault();
 			unhide();
 			openPanel( opener );
@@ -1731,7 +1739,16 @@
 		}
 
 		if ( 'function' === typeof api.subscribe ) {
-			api.subscribe( render );
+			api.subscribe( () => {
+				render();
+				// Once every subscriber has run: read aloud may just have released the
+				// scroll padding of its player that kept the trigger's own from being set.
+				Promise.resolve().then( () => {
+					if ( ! scrollPadding ) {
+						updateScrollPadding();
+					}
+				} );
+			} );
 		}
 
 		if ( config.preview ) {
