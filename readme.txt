@@ -89,9 +89,9 @@ The plugin is licensed under GPL-2.0-or-later. The fonts OpenDyslexic and Atkins
 
 == Installation ==
 
-1. Upload the folder `wp-localaccessible` to `/wp-content/plugins/`, or install the ZIP file under Plugins > Add New > Upload Plugin.
-2. Activate the plugin under Plugins.
-3. Open Settings > WP LocalAccessible and review the options. For a first try, switch on test mode so that only administrators see the widget.
+1. Download the ready-to-install ZIP: https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip
+2. In WordPress, go to Plugins > Add New > Upload Plugin, choose the ZIP, install and activate it.
+3. The settings are under Settings > LocalAccessible.
 
 Requirements: WordPress 6.0 or later, PHP 7.4 or later.
 
@@ -119,7 +119,7 @@ Add a custom link with the address `#wpla-open` to your menu. You can also give 
 
 = Can I exclude parts of the page? =
 
-Yes. Add the attribute `data-wpla-ignore` to an element, or enter CSS selectors under Settings > WP LocalAccessible > Advanced. The adjustments leave these elements unchanged.
+Yes. Add the attribute `data-wpla-ignore` to an element, or enter CSS selectors under Settings > LocalAccessible > Advanced. The adjustments leave these elements unchanged.
 
 = Can I change the offered functions? =
 

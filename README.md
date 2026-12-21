@@ -2,6 +2,8 @@
 
 Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher einer WordPress-Website: größere Schrift, mehr Abstand, andere Kontraste, Lesehilfen, Vorlesen und einige Bedienhilfen. Alles läuft im Browser der Besucherin oder des Besuchers. Das Plugin setzt **keine Cookies**, stellt **keine Anfragen an externe Server** und enthält **kein Tracking**. Schriften und Symbole werden mit dem Plugin ausgeliefert.
 
+**Download:** [wp-localaccessible.zip](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip) – fertig zum Hochladen in WordPress (Version 1.0.0).
+
 ![Geöffnetes Bedienfeld auf einer Testseite (Desktop)](docs/images/panel-desktop.png)
 
 ## Inhalt
@@ -9,7 +11,7 @@ Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher einer WordPress-W
 - [Was das Plugin leistet – und was nicht](#was-das-plugin-leistet--und-was-nicht)
 - [Funktionen](#funktionen)
 - [Datenschutz](#datenschutz)
-- [Installation](#installation)
+- [Download](#download)
 - [Einstellungen](#einstellungen)
 - [Für Entwicklerinnen und Entwickler](#für-entwicklerinnen-und-entwickler)
 - [Kompatibilität](#kompatibilität)
@@ -118,25 +120,15 @@ Kurzfassung (Details für Datenschutzbeauftragte: [docs/Datenschutz.md](docs/Dat
 - **Außerhalb des Plugins:** WordPress selbst kann Verbindungen zu wordpress.org (Update-Prüfung), Gravatar oder – bei Browsern ohne Emoji-Unterstützung – zum Emoji-CDN von WordPress aufbauen. Das ist Verhalten des WordPress-Kerns und unabhängig von diesem Plugin.
 - **Datenschutzerklärung:** Das Plugin liefert einen Textvorschlag für die Datenschutzerklärung (Einstellungen → Datenschutz → Hilfe zur Datenschutzerklärung). Der Text folgt der gewählten Konfiguration.
 
-## Installation
+## Download
 
-Voraussetzungen: WordPress ab 6.0, PHP ab 7.4.
+**[wp-localaccessible.zip herunterladen](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip)** – Version 1.0.0, für WordPress ab 6.0 und PHP ab 7.4.
 
-1. Installierbares ZIP erzeugen (im Ordner des Repositorys):
-
-   ```bash
-   bin/build-zip.sh
-   ```
-
-   Das Skript legt `build/wp-localaccessible-<Version>.zip` an. Das ZIP enthält einen Ordner `wp-localaccessible` und nur die Dateien des Plugins (Tests und Dokumentation sind ausgeschlossen).
-2. In WordPress unter **Plugins → Installieren → Plugin hochladen** das ZIP auswählen, installieren und aktivieren.
-3. Unter **Einstellungen → WP LocalAccessible** die Optionen prüfen. Beim ersten Einsatz empfiehlt sich der Testmodus (nur Administratoren sehen das Bedienfeld).
-
-Alternativ den Ordner `wp-localaccessible` direkt nach `wp-content/plugins/` kopieren.
+Das ZIP in WordPress unter **Plugins → Installieren → Plugin hochladen** auswählen und aktivieren. Die Einstellungen stehen danach unter **Einstellungen → LocalAccessible**.
 
 ## Einstellungen
 
-Die Einstellungsseite (Einstellungen → WP LocalAccessible) hat sieben Tabs und enthält eine **Live-Vorschau** des Buttons und des Bedienfelds. Änderungen werden erst nach dem Speichern auf der Website wirksam.
+Die Einstellungsseite (Einstellungen → LocalAccessible) hat sieben Tabs und enthält eine **Live-Vorschau** des Buttons und des Bedienfelds. Änderungen werden erst nach dem Speichern auf der Website wirksam.
 
 ![Einstellungsseite, Tab „Darstellung“ mit Live-Vorschau](docs/images/admin-design.png)
 
@@ -172,6 +164,10 @@ Wichtige Optionen:
 - **Export, Import, Zurücksetzen:** Export der gespeicherten Einstellungen als JSON-Datei, Import per Datei oder eingefügtem Text (höchstens 100 KB; fehlende Werte erhalten Standardwerte), Zurücksetzen auf die Standardeinstellungen. Im Browser gespeicherte Besuchereinstellungen bleiben davon unberührt.
 
 ## Für Entwicklerinnen und Entwickler
+
+### ZIP selbst bauen
+
+`bin/build-zip.sh` erzeugt aus dem eingecheckten Stand `dist/wp-localaccessible.zip` (Ordner `wp-localaccessible`, ohne Tests, Dokumentation und Werkzeuge). Nach einer Code-Änderung: Änderung committen, Skript ausführen, das aktualisierte ZIP committen.
 
 ### PHP-Filter
 

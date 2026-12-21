@@ -41,7 +41,7 @@ Beispiel für den Inhalt von `wpla_prefs_v1` im `localStorage`: `{"v":1,"s":{"te
 
 ### Speichermodi
 
-Betreiber legen den Modus unter Einstellungen → WP LocalAccessible → Allgemein („Speicherung der Einstellungen von Besuchenden“) fest.
+Betreiber legen den Modus unter Einstellungen → LocalAccessible → Allgemein („Speicherung der Einstellungen von Besuchenden“) fest.
 
 | Modus | Verhalten |
 |---|---|
