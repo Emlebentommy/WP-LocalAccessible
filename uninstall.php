@@ -4,7 +4,7 @@
  *
  * Visitor preferences live only in the visitors' browsers; the plugin stores nothing else.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

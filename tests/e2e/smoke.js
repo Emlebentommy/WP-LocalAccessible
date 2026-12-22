@@ -1,5 +1,5 @@
 /**
- * End-to-end smoke test for WP LocalAccessible.
+ * End-to-end smoke test for LocalAccessible.
  *
  * Runs against a live WordPress page with the plugin active (as an anonymous
  * visitor) and checks the product promises:

@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – widget UI styles (loaded into the shadow root of <wpla-widget>).
+ * LocalAccessible – widget UI styles (loaded into the shadow root of <wpla-widget>).
  *
  * Sizes use `em` relative to the root element `.wpla` (14/16/18 px by panel
  * size) – never `rem`, because themes change the root font size. Theme
@@ -7,7 +7,7 @@
  * `--wpla-on-primary`, `--wpla-offset-x/-y` and `--wpla-z` come from the
  * plugin settings (set by wpla-widget.js through the CSSOM).
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 /* -------------------------------------------------------------------------
@@ -911,15 +911,6 @@ legend.wpla-card-label {
 	color: var(--wpla-c-muted);
 	cursor: default;
 	opacity: 0.6;
-}
-
-/* Previews of the bundled fonts on the font options. */
-.wpla-seg[data-value="readable"] .wpla-seg-text {
-	font-family: "Atkinson Hyperlegible", Verdana, Tahoma, "Segoe UI", sans-serif;
-}
-
-.wpla-seg[data-value="dyslexia"] .wpla-seg-text {
-	font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
 }
 
 /* Colour palettes: swatch + colour name. */

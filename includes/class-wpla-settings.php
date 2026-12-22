@@ -2,7 +2,7 @@
 /**
  * Settings schema, defaults, feature/profile registries and sanitisation.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -507,218 +507,218 @@ final class WPLA_Settings {
 
 		$features = array(
 			'text-size'          => array(
-				'label'       => __( 'Text size', 'wp-localaccessible' ),
-				'description' => __( 'Enlarges the text of the page in five steps, up to 200 %.', 'wp-localaccessible' ),
+				'label'       => __( 'Text size', 'localaccessible' ),
+				'description' => __( 'Enlarges the text of the page in five steps, up to 200 %.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'stepper',
 				'default_on'  => true,
 				'levels'      => 5,
 			),
 			'line-height'        => array(
-				'label'       => __( 'Line height', 'wp-localaccessible' ),
-				'description' => __( 'Increases the line height to 1.5, 1.75 or 2 times the font size and adds space after paragraphs.', 'wp-localaccessible' ),
+				'label'       => __( 'Line height', 'localaccessible' ),
+				'description' => __( 'Increases the line height to 1.5, 1.75 or 2 times the font size and adds space after paragraphs.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'level',
 				'default_on'  => true,
 				'levels'      => 3,
 			),
 			'letter-spacing'     => array(
-				'label'       => __( 'Letter spacing', 'wp-localaccessible' ),
-				'description' => __( 'Increases the space between letters in three steps.', 'wp-localaccessible' ),
+				'label'       => __( 'Letter spacing', 'localaccessible' ),
+				'description' => __( 'Increases the space between letters in three steps.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'level',
 				'default_on'  => true,
 				'levels'      => 3,
 			),
 			'word-spacing'       => array(
-				'label'       => __( 'Word spacing', 'wp-localaccessible' ),
-				'description' => __( 'Increases the space between words in three steps.', 'wp-localaccessible' ),
+				'label'       => __( 'Word spacing', 'localaccessible' ),
+				'description' => __( 'Increases the space between words in three steps.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'level',
 				'default_on'  => true,
 				'levels'      => 3,
 			),
 			'text-align'         => array(
-				'label'       => __( 'Text alignment', 'wp-localaccessible' ),
-				'description' => __( 'Aligns the text of the page left, centered or right.', 'wp-localaccessible' ),
+				'label'       => __( 'Text alignment', 'localaccessible' ),
+				'description' => __( 'Aligns the text of the page left, centered or right.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'option',
 				'default_on'  => true,
 				'options'     => array( 'left', 'center', 'right' ),
 			),
 			'bold-text'          => array(
-				'label'       => __( 'Bold text', 'wp-localaccessible' ),
-				'description' => __( 'Shows the text of the page in a bold font weight.', 'wp-localaccessible' ),
+				'label'       => __( 'Bold text', 'localaccessible' ),
+				'description' => __( 'Shows the text of the page in a bold font weight.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'font'               => array(
-				'label'       => __( 'Font', 'wp-localaccessible' ),
-				'description' => __( 'Switches the text to Atkinson Hyperlegible (readable font) or OpenDyslexic (dyslexia-friendly font); both fonts are bundled with the plugin and only load when chosen.', 'wp-localaccessible' ),
+				'label'       => __( 'Font', 'localaccessible' ),
+				'description' => __( 'Switches the text to Atkinson Hyperlegible (readable font) or OpenDyslexic (dyslexia-friendly font); both fonts are bundled with the plugin and only load when chosen.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'option',
 				'default_on'  => true,
 				'options'     => array( 'readable', 'dyslexia' ),
 			),
 			'highlight-links'    => array(
-				'label'       => __( 'Highlight links', 'wp-localaccessible' ),
-				'description' => __( 'Underlines links and marks them with a high-contrast outline so they stand out from the text.', 'wp-localaccessible' ),
+				'label'       => __( 'Highlight links', 'localaccessible' ),
+				'description' => __( 'Underlines links and marks them with a high-contrast outline so they stand out from the text.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'highlight-headings' => array(
-				'label'       => __( 'Highlight headings', 'wp-localaccessible' ),
-				'description' => __( 'Marks headings with a high-contrast outline to make the structure of the page easier to see.', 'wp-localaccessible' ),
+				'label'       => __( 'Highlight headings', 'localaccessible' ),
+				'description' => __( 'Marks headings with a high-contrast outline to make the structure of the page easier to see.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'text-magnifier'     => array(
-				'label'       => __( 'Text magnifier', 'wp-localaccessible' ),
-				'description' => __( 'Shows the text under the mouse pointer or keyboard focus in large print in a bar at the edge of the screen.', 'wp-localaccessible' ),
+				'label'       => __( 'Text magnifier', 'localaccessible' ),
+				'description' => __( 'Shows the text under the mouse pointer or keyboard focus in large print in a bar at the edge of the screen.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'text-to-speech'     => array(
-				'label'       => __( 'Read aloud', 'wp-localaccessible' ),
-				'description' => __( 'Reads clicked or selected text aloud with a voice installed on the visitor’s device; online voices are never used, so the function is unavailable on devices without a local voice.', 'wp-localaccessible' ),
+				'label'       => __( 'Read aloud', 'localaccessible' ),
+				'description' => __( 'Reads clicked or selected text aloud with a voice installed on the visitor’s device; online voices are never used, so the function is unavailable on devices without a local voice.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'reading-mode'       => array(
-				'label'       => __( 'Reading mode', 'wp-localaccessible' ),
-				'description' => __( 'Opens the main content of the page in a simplified view without layout, menus or sidebars.', 'wp-localaccessible' ),
+				'label'       => __( 'Reading mode', 'localaccessible' ),
+				'description' => __( 'Opens the main content of the page in a simplified view without layout, menus or sidebars.', 'localaccessible' ),
 				'category'    => 'text',
 				'type'        => 'action',
 				'default_on'  => true,
 			),
 			'contrast'           => array(
-				'label'       => __( 'Contrast', 'wp-localaccessible' ),
-				'description' => __( 'Switches the page to dark, light or high contrast or inverts its colors.', 'wp-localaccessible' ),
+				'label'       => __( 'Contrast', 'localaccessible' ),
+				'description' => __( 'Switches the page to dark, light or high contrast or inverts its colors.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'option',
 				'default_on'  => true,
 				'options'     => array( 'dark', 'light', 'high', 'invert' ),
 			),
 			'saturation'         => array(
-				'label'       => __( 'Saturation', 'wp-localaccessible' ),
-				'description' => __( 'Reduces or increases the color saturation or shows the page in black and white.', 'wp-localaccessible' ),
+				'label'       => __( 'Saturation', 'localaccessible' ),
+				'description' => __( 'Reduces or increases the color saturation or shows the page in black and white.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'option',
 				'default_on'  => true,
 				'options'     => array( 'low', 'high', 'mono' ),
 			),
 			'color-blind'        => array(
-				'label'       => __( 'Color vision filter', 'wp-localaccessible' ),
-				'description' => __( 'Applies a color filter that can make some color combinations easier to tell apart for visitors with a red, green or blue color weakness.', 'wp-localaccessible' ),
+				'label'       => __( 'Color vision filter', 'localaccessible' ),
+				'description' => __( 'Applies a color filter that can make some color combinations easier to tell apart for visitors with a red, green or blue color weakness.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'option',
 				'default_on'  => false,
 				'options'     => array( 'protan', 'deutan', 'tritan' ),
 			),
 			'blue-filter'        => array(
-				'label'       => __( 'Blue light filter', 'wp-localaccessible' ),
-				'description' => __( 'Gives the page a warm, yellowish tint in three strengths, similar to the night mode of many devices.', 'wp-localaccessible' ),
+				'label'       => __( 'Blue light filter', 'localaccessible' ),
+				'description' => __( 'Gives the page a warm, yellowish tint in three strengths, similar to the night mode of many devices.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'level',
 				'default_on'  => false,
 				'levels'      => 3,
 			),
 			'text-color'         => array(
-				'label'       => __( 'Text color', 'wp-localaccessible' ),
-				'description' => __( 'Lets visitors choose the text color from a fixed palette.', 'wp-localaccessible' ),
+				'label'       => __( 'Text color', 'localaccessible' ),
+				'description' => __( 'Lets visitors choose the text color from a fixed palette.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'palette',
 				'default_on'  => false,
 				'options'     => $palette_text,
 			),
 			'title-color'        => array(
-				'label'       => __( 'Heading color', 'wp-localaccessible' ),
-				'description' => __( 'Lets visitors choose the heading color from a fixed palette.', 'wp-localaccessible' ),
+				'label'       => __( 'Heading color', 'localaccessible' ),
+				'description' => __( 'Lets visitors choose the heading color from a fixed palette.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'palette',
 				'default_on'  => false,
 				'options'     => $palette_text,
 			),
 			'bg-color'           => array(
-				'label'       => __( 'Background color', 'wp-localaccessible' ),
-				'description' => __( 'Lets visitors choose the background color from a fixed palette.', 'wp-localaccessible' ),
+				'label'       => __( 'Background color', 'localaccessible' ),
+				'description' => __( 'Lets visitors choose the background color from a fixed palette.', 'localaccessible' ),
 				'category'    => 'color',
 				'type'        => 'palette',
 				'default_on'  => false,
 				'options'     => array( 'white', 'cream', 'lightyellow', 'lightblue', 'lightgreen', 'black', 'navy', 'darkgray' ),
 			),
 			'reading-guide'      => array(
-				'label'       => __( 'Reading guide', 'wp-localaccessible' ),
-				'description' => __( 'Shows a horizontal bar that follows the mouse pointer or keyboard focus to help keep the place while reading.', 'wp-localaccessible' ),
+				'label'       => __( 'Reading guide', 'localaccessible' ),
+				'description' => __( 'Shows a horizontal bar that follows the mouse pointer or keyboard focus to help keep the place while reading.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'reading-mask'       => array(
-				'label'       => __( 'Reading mask', 'wp-localaccessible' ),
-				'description' => __( 'Darkens the page except for a horizontal strip around the mouse pointer or keyboard focus.', 'wp-localaccessible' ),
+				'label'       => __( 'Reading mask', 'localaccessible' ),
+				'description' => __( 'Darkens the page except for a horizontal strip around the mouse pointer or keyboard focus.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'big-cursor'         => array(
-				'label'       => __( 'Big cursor', 'wp-localaccessible' ),
-				'description' => __( 'Shows a large black or white mouse pointer; offered only on devices with a mouse or trackpad.', 'wp-localaccessible' ),
+				'label'       => __( 'Big cursor', 'localaccessible' ),
+				'description' => __( 'Shows a large black or white mouse pointer; offered only on devices with a mouse or trackpad.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'option',
 				'default_on'  => true,
 				'options'     => array( 'black', 'white' ),
 			),
 			'focus-highlight'    => array(
-				'label'       => __( 'Highlight focus', 'wp-localaccessible' ),
-				'description' => __( 'Shows a thick, high-contrast outline around the element that has the keyboard focus.', 'wp-localaccessible' ),
+				'label'       => __( 'Highlight focus', 'localaccessible' ),
+				'description' => __( 'Shows a thick, high-contrast outline around the element that has the keyboard focus.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'hover-highlight'    => array(
-				'label'       => __( 'Highlight on hover', 'wp-localaccessible' ),
-				'description' => __( 'Outlines the element under the mouse pointer; offered only on devices with a mouse or trackpad.', 'wp-localaccessible' ),
+				'label'       => __( 'Highlight on hover', 'localaccessible' ),
+				'description' => __( 'Outlines the element under the mouse pointer; offered only on devices with a mouse or trackpad.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => false,
 			),
 			'keyboard-nav'       => array(
-				'label'       => __( 'Keyboard shortcuts', 'wp-localaccessible' ),
-				'description' => __( 'Adds single-key shortcuts that jump to the next heading, menu, form field, button, image or link.', 'wp-localaccessible' ),
+				'label'       => __( 'Keyboard shortcuts', 'localaccessible' ),
+				'description' => __( 'Adds single-key shortcuts that jump to the next heading, menu, form field, button, image or link.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'stop-animations'    => array(
-				'label'       => __( 'Stop animations', 'wp-localaccessible' ),
-				'description' => __( 'Stops CSS animations and transitions and pauses videos, animated GIFs and common sliders.', 'wp-localaccessible' ),
+				'label'       => __( 'Stop animations', 'localaccessible' ),
+				'description' => __( 'Stops CSS animations and transitions and pauses videos, animated GIFs and common sliders.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'hide-images'        => array(
-				'label'       => __( 'Hide images', 'wp-localaccessible' ),
-				'description' => __( 'Hides images and background images while keeping the layout and the alternative texts.', 'wp-localaccessible' ),
+				'label'       => __( 'Hide images', 'localaccessible' ),
+				'description' => __( 'Hides images and background images while keeping the layout and the alternative texts.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'mute-sounds'        => array(
-				'label'       => __( 'Mute sounds', 'wp-localaccessible' ),
-				'description' => __( 'Mutes the audio and video elements of the page; sound in embedded players such as YouTube cannot be muted.', 'wp-localaccessible' ),
+				'label'       => __( 'Mute sounds', 'localaccessible' ),
+				'description' => __( 'Mutes the audio and video elements of the page; sound in embedded players such as YouTube cannot be muted.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'toggle',
 				'default_on'  => true,
 			),
 			'page-structure'     => array(
-				'label'       => __( 'Page structure', 'wp-localaccessible' ),
-				'description' => __( 'Lists the headings, page regions and links of the current page and jumps to them.', 'wp-localaccessible' ),
+				'label'       => __( 'Page structure', 'localaccessible' ),
+				'description' => __( 'Lists the headings, page regions and links of the current page and jumps to them.', 'localaccessible' ),
 				'category'    => 'nav',
 				'type'        => 'action',
 				'default_on'  => true,
@@ -797,16 +797,16 @@ final class WPLA_Settings {
 	public static function profiles(): array {
 		$profiles = array(
 			'calm'      => array(
-				'label'       => __( 'Less motion', 'wp-localaccessible' ),
-				'description' => __( 'Stops animations and tones down colors – for visitors who find movement or flashing content uncomfortable.', 'wp-localaccessible' ),
+				'label'       => __( 'Less motion', 'localaccessible' ),
+				'description' => __( 'Stops animations and tones down colors – for visitors who find movement or flashing content uncomfortable.', 'localaccessible' ),
 				'state'       => array(
 					'stop-animations' => true,
 					'saturation'      => 'low',
 				),
 			),
 			'vision'    => array(
-				'label'       => __( 'See better', 'wp-localaccessible' ),
-				'description' => __( 'Larger, clearer text, higher contrast and a big cursor.', 'wp-localaccessible' ),
+				'label'       => __( 'See better', 'localaccessible' ),
+				'description' => __( 'Larger, clearer text, higher contrast and a big cursor.', 'localaccessible' ),
 				'state'       => array(
 					'text-size'  => 2,
 					'font'       => 'readable',
@@ -815,8 +815,8 @@ final class WPLA_Settings {
 				),
 			),
 			'focus'     => array(
-				'label'       => __( 'Focused reading', 'wp-localaccessible' ),
-				'description' => __( 'Fewer distractions: reading mask, no animations, calmer colors.', 'wp-localaccessible' ),
+				'label'       => __( 'Focused reading', 'localaccessible' ),
+				'description' => __( 'Fewer distractions: reading mask, no animations, calmer colors.', 'localaccessible' ),
 				'state'       => array(
 					'reading-mask'    => true,
 					'stop-animations' => true,
@@ -824,8 +824,8 @@ final class WPLA_Settings {
 				),
 			),
 			'structure' => array(
-				'label'       => __( 'Clear structure', 'wp-localaccessible' ),
-				'description' => __( 'Highlighted headings and links, readable font and more line spacing.', 'wp-localaccessible' ),
+				'label'       => __( 'Clear structure', 'localaccessible' ),
+				'description' => __( 'Highlighted headings and links, readable font and more line spacing.', 'localaccessible' ),
 				'state'       => array(
 					'highlight-headings' => true,
 					'highlight-links'    => true,
@@ -834,8 +834,8 @@ final class WPLA_Settings {
 				),
 			),
 			'dyslexia'  => array(
-				'label'       => __( 'Dyslexia-friendly', 'wp-localaccessible' ),
-				'description' => __( 'Dyslexia-friendly font, more letter and line spacing and a reading guide.', 'wp-localaccessible' ),
+				'label'       => __( 'Dyslexia-friendly', 'localaccessible' ),
+				'description' => __( 'Dyslexia-friendly font, more letter and line spacing and a reading guide.', 'localaccessible' ),
 				'state'       => array(
 					'font'           => 'dyslexia',
 					'letter-spacing' => 2,
@@ -844,8 +844,8 @@ final class WPLA_Settings {
 				),
 			),
 			'keyboard'  => array(
-				'label'       => __( 'Keyboard and pointer', 'wp-localaccessible' ),
-				'description' => __( 'Strong focus outline, keyboard shortcuts, big cursor and highlighted links.', 'wp-localaccessible' ),
+				'label'       => __( 'Keyboard and pointer', 'localaccessible' ),
+				'description' => __( 'Strong focus outline, keyboard shortcuts, big cursor and highlighted links.', 'localaccessible' ),
 				'state'       => array(
 					'focus-highlight' => true,
 					'keyboard-nav'    => true,
@@ -854,8 +854,8 @@ final class WPLA_Settings {
 				),
 			),
 			'larger'    => array(
-				'label'       => __( 'Larger and clearer', 'wp-localaccessible' ),
-				'description' => __( 'Larger text, a big cursor, clearly marked links and no animations.', 'wp-localaccessible' ),
+				'label'       => __( 'Larger and clearer', 'localaccessible' ),
+				'description' => __( 'Larger text, a big cursor, clearly marked links and no animations.', 'localaccessible' ),
 				'state'       => array(
 					'text-size'       => 2,
 					'big-cursor'      => 'black',
@@ -895,9 +895,9 @@ final class WPLA_Settings {
 	 */
 	public static function categories(): array {
 		return array(
-			'text'  => __( 'Text and readability', 'wp-localaccessible' ),
-			'color' => __( 'Colors and contrast', 'wp-localaccessible' ),
-			'nav'   => __( 'Orientation and navigation', 'wp-localaccessible' ),
+			'text'  => __( 'Text and readability', 'localaccessible' ),
+			'color' => __( 'Colors and contrast', 'localaccessible' ),
+			'nav'   => __( 'Orientation and navigation', 'localaccessible' ),
 		);
 	}
 
@@ -910,77 +910,77 @@ final class WPLA_Settings {
 	 */
 	public static function choices( string $key ): array {
 		$positions = array(
-			'bottom-right' => __( 'Bottom right', 'wp-localaccessible' ),
-			'bottom-left'  => __( 'Bottom left', 'wp-localaccessible' ),
-			'top-right'    => __( 'Top right', 'wp-localaccessible' ),
-			'top-left'     => __( 'Top left', 'wp-localaccessible' ),
-			'middle-right' => __( 'Middle right', 'wp-localaccessible' ),
-			'middle-left'  => __( 'Middle left', 'wp-localaccessible' ),
+			'bottom-right' => __( 'Bottom right', 'localaccessible' ),
+			'bottom-left'  => __( 'Bottom left', 'localaccessible' ),
+			'top-right'    => __( 'Top right', 'localaccessible' ),
+			'top-left'     => __( 'Top left', 'localaccessible' ),
+			'middle-right' => __( 'Middle right', 'localaccessible' ),
+			'middle-left'  => __( 'Middle left', 'localaccessible' ),
 		);
 
 		switch ( $key ) {
 			case 'display_mode':
 				return array(
-					'all'     => __( 'On all pages', 'wp-localaccessible' ),
-					'include' => __( 'Only on the selected pages', 'wp-localaccessible' ),
-					'exclude' => __( 'On all pages except the selected ones', 'wp-localaccessible' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Choice label, not a query argument.
+					'all'     => __( 'On all pages', 'localaccessible' ),
+					'include' => __( 'Only on the selected pages', 'localaccessible' ),
+					'exclude' => __( 'On all pages except the selected ones', 'localaccessible' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Choice label, not a query argument.
 				);
 
 			case 'storage':
 				return array(
-					'ask'     => __( 'Until the tab is closed; visitors can choose to remember their settings', 'wp-localaccessible' ),
-					'session' => __( 'Until the tab is closed', 'wp-localaccessible' ),
-					'local'   => __( 'Always remember on the visitor’s device', 'wp-localaccessible' ),
-					'none'    => __( 'Do not store (settings are lost when the page changes)', 'wp-localaccessible' ),
+					'ask'     => __( 'Until the tab is closed; visitors can choose to remember their settings', 'localaccessible' ),
+					'session' => __( 'Until the tab is closed', 'localaccessible' ),
+					'local'   => __( 'Always remember on the visitor’s device', 'localaccessible' ),
+					'none'    => __( 'Do not store (settings are lost when the page changes)', 'localaccessible' ),
 				);
 
 			case 'shortcut':
 				return array(
-					'none'  => __( 'No keyboard shortcut', 'wp-localaccessible' ),
-					'alt_a' => __( 'Alt + A (Option + A on a Mac)', 'wp-localaccessible' ),
+					'none'  => __( 'No keyboard shortcut', 'localaccessible' ),
+					'alt_a' => __( 'Alt + A (Option + A on a Mac)', 'localaccessible' ),
 				);
 
 			case 'tab_order':
 				return array(
-					'start' => __( 'At the start of the page', 'wp-localaccessible' ),
-					'end'   => __( 'At the end of the page', 'wp-localaccessible' ),
+					'start' => __( 'At the start of the page', 'localaccessible' ),
+					'end'   => __( 'At the end of the page', 'localaccessible' ),
 				);
 
 			case 'position':
 				return $positions;
 
 			case 'position_mobile':
-				return array( 'same' => __( 'Same as on desktop', 'wp-localaccessible' ) ) + $positions;
+				return array( 'same' => __( 'Same as on desktop', 'localaccessible' ) ) + $positions;
 
 			case 'icon':
 				return WPLA_Icons::names();
 
 			case 'button_size':
 				return array(
-					'small'  => __( 'Small (48 px)', 'wp-localaccessible' ),
-					'medium' => __( 'Medium (56 px)', 'wp-localaccessible' ),
-					'large'  => __( 'Large (64 px)', 'wp-localaccessible' ),
+					'small'  => __( 'Small (48 px)', 'localaccessible' ),
+					'medium' => __( 'Medium (56 px)', 'localaccessible' ),
+					'large'  => __( 'Large (64 px)', 'localaccessible' ),
 				);
 
 			case 'button_shape':
 				return array(
-					'circle'  => __( 'Circle', 'wp-localaccessible' ),
-					'rounded' => __( 'Rounded square', 'wp-localaccessible' ),
-					'square'  => __( 'Square', 'wp-localaccessible' ),
+					'circle'  => __( 'Circle', 'localaccessible' ),
+					'rounded' => __( 'Rounded square', 'localaccessible' ),
+					'square'  => __( 'Square', 'localaccessible' ),
 				);
 
 			case 'panel_theme':
 				return array(
-					'light' => __( 'Light', 'wp-localaccessible' ),
-					'dark'  => __( 'Dark', 'wp-localaccessible' ),
-					'auto'  => __( 'Automatic (follows the visitor’s system setting)', 'wp-localaccessible' ),
+					'light' => __( 'Light', 'localaccessible' ),
+					'dark'  => __( 'Dark', 'localaccessible' ),
+					'auto'  => __( 'Automatic (follows the visitor’s system setting)', 'localaccessible' ),
 				);
 
 			case 'panel_size':
 				return array(
-					'compact' => __( 'Compact (14 px)', 'wp-localaccessible' ),
-					'normal'  => __( 'Normal (16 px)', 'wp-localaccessible' ),
-					'large'   => __( 'Large (18 px)', 'wp-localaccessible' ),
+					'compact' => __( 'Compact (14 px)', 'localaccessible' ),
+					'normal'  => __( 'Normal (16 px)', 'localaccessible' ),
+					'large'   => __( 'Large (18 px)', 'localaccessible' ),
 				);
 		}
 

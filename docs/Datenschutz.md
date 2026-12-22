@@ -1,6 +1,6 @@
 # Datenschutz – Datenblatt für Datenschutzbeauftragte
 
-Dieses Dokument beschreibt, welche Daten WP LocalAccessible (Version 1.0.0) verarbeitet, wo sie liegen und wie lange. Es richtet sich an Datenschutzbeauftragte und Website-Betreiber. Die Angaben gelten für das Plugin selbst, nicht für WordPress, das Theme oder andere Plugins.
+Dieses Dokument beschreibt, welche Daten LocalAccessible (Version 1.0.0) verarbeitet, wo sie liegen und wie lange. Es richtet sich an Datenschutzbeauftragte und Website-Betreiber. Die Angaben gelten für das Plugin selbst, nicht für WordPress, das Theme oder andere Plugins.
 
 > **Keine Rechtsberatung.** Die rechtlichen Hinweise in diesem Dokument (Abschnitt 8) fassen öffentliche Quellen zusammen und ersetzen keine Prüfung des Einzelfalls durch eine Rechtsanwältin, einen Rechtsanwalt oder Ihre Datenschutzbeauftragte bzw. Ihren Datenschutzbeauftragten.
 
@@ -151,7 +151,7 @@ Folgendes geschieht unabhängig von diesem Plugin und ist in der eigenen Bewertu
 
 ## 10 Textvorschlag für die Datenschutzerklärung
 
-WordPress bietet unter **Einstellungen → Datenschutz → Hilfe zur Datenschutzerklärung** Textvorschläge von Plugins an. WP LocalAccessible liefert dort einen Abschnitt, der sich nach der Konfiguration richtet (Speichermodus, Speicherdauer, Vorlesen, Ausblenden). Ändern Sie die Konfiguration, meldet WordPress eine geänderte Empfehlung.
+WordPress bietet unter **Einstellungen → Datenschutz → Hilfe zur Datenschutzerklärung** Textvorschläge von Plugins an. LocalAccessible liefert dort einen Abschnitt, der sich nach der Konfiguration richtet (Speichermodus, Speicherdauer, Vorlesen, Ausblenden). Ändern Sie die Konfiguration, meldet WordPress eine geänderte Empfehlung.
 
 Beispiel für den Standardmodus mit 30 Tagen (sinngemäß der Vorschlag im Plugin):
 

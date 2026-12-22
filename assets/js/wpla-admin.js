@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – settings page.
+ * LocalAccessible – settings page.
  *
  * Enhances the server-rendered settings page: tabs (WAI-ARIA APG, automatic activation),
  * colour fields with native pickers, the contrast check, bulk selection of functions,

@@ -2,7 +2,7 @@
 /**
  * Inline SVG icons of the trigger button (PHP side, e.g. for the settings page).
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -56,10 +56,10 @@ final class WPLA_Icons {
 	 */
 	public static function names(): array {
 		return array(
-			'universal' => __( 'Universal access', 'wp-localaccessible' ),
-			'person'    => __( 'Person', 'wp-localaccessible' ),
-			'eye'       => __( 'Eye', 'wp-localaccessible' ),
-			'sliders'   => __( 'Sliders', 'wp-localaccessible' ),
+			'universal' => __( 'Universal access', 'localaccessible' ),
+			'person'    => __( 'Person', 'localaccessible' ),
+			'eye'       => __( 'Eye', 'localaccessible' ),
+			'sliders'   => __( 'Sliders', 'localaccessible' ),
 		);
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * Settings page with live preview, plus the export, import and reset actions.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,7 +22,7 @@ final class WPLA_Admin {
 	 *
 	 * @var string
 	 */
-	const PAGE_SLUG = 'wp-localaccessible';
+	const PAGE_SLUG = 'localaccessible';
 
 	/**
 	 * Settings API option group.
@@ -93,8 +93,8 @@ final class WPLA_Admin {
 	 */
 	public function add_page(): void {
 		$hook_suffix = add_options_page(
-			__( 'Accessibility widget (WP LocalAccessible)', 'wp-localaccessible' ),
-			__( 'LocalAccessible', 'wp-localaccessible' ),
+			__( 'Accessibility widget (LocalAccessible)', 'localaccessible' ),
+			__( 'LocalAccessible', 'localaccessible' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( $this, 'render_page' )
@@ -131,7 +131,7 @@ final class WPLA_Admin {
 		$settings_link = sprintf(
 			'<a href="%1$s">%2$s</a>',
 			esc_url( $this->page_url() ),
-			esc_html__( 'Settings', 'wp-localaccessible' )
+			esc_html__( 'Settings', 'localaccessible' )
 		);
 
 		return array_merge( array( 'settings' => $settings_link ), (array) $links );
@@ -182,9 +182,9 @@ final class WPLA_Admin {
 		$notice = isset( $_GET['wpla_notice'] ) ? sanitize_key( wp_unslash( $_GET['wpla_notice'] ) ) : '';
 
 		$notices = array(
-			'imported'     => array( 'success', __( 'The settings have been imported.', 'wp-localaccessible' ) ),
-			'import_error' => array( 'error', __( 'The settings could not be imported. Please choose a JSON file exported by WP LocalAccessible (100 KB at most) or paste its content.', 'wp-localaccessible' ) ),
-			'reset'        => array( 'success', __( 'All settings have been reset to their defaults.', 'wp-localaccessible' ) ),
+			'imported'     => array( 'success', __( 'The settings have been imported.', 'localaccessible' ) ),
+			'import_error' => array( 'error', __( 'The settings could not be imported. Please choose a JSON file exported by LocalAccessible (100 KB at most) or paste its content.', 'localaccessible' ) ),
+			'reset'        => array( 'success', __( 'All settings have been reset to their defaults.', 'localaccessible' ) ),
 		);
 
 		if ( ! isset( $notices[ $notice ] ) ) {
@@ -205,7 +205,7 @@ final class WPLA_Admin {
 	 */
 	public function render_page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'wp-localaccessible' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'localaccessible' ), '', array( 'response' => 403 ) );
 		}
 
 		require WPLA_PATH . 'includes/views/admin-page.php';
@@ -221,7 +221,7 @@ final class WPLA_Admin {
 		check_admin_referer( 'wpla_export' );
 
 		$export = array(
-			'plugin'   => 'wp-localaccessible',
+			'plugin'   => 'localaccessible',
 			'version'  => WPLA_VERSION,
 			'exported' => gmdate( 'c' ),
 			'settings' => $this->settings(),
@@ -229,7 +229,7 @@ final class WPLA_Admin {
 
 		nocache_headers();
 		header( 'Content-Type: application/json; charset=utf-8' );
-		header( 'Content-Disposition: attachment; filename="wp-localaccessible-settings-' . gmdate( 'Y-m-d' ) . '.json"' );
+		header( 'Content-Disposition: attachment; filename="localaccessible-settings-' . gmdate( 'Y-m-d' ) . '.json"' );
 		header( 'X-Content-Type-Options: nosniff' );
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON file download, not HTML.
@@ -453,29 +453,30 @@ final class WPLA_Admin {
 		);
 		$id   = $this->field_id( $key );
 
-		$attributes = sprintf(
-			' id="%1$s" name="%2$s" class="%3$s"',
-			esc_attr( $id ),
-			esc_attr( $this->field_name( $key ) ),
-			esc_attr( $args['class'] )
+		$attributes = array(
+			'id'    => $id,
+			'name'  => $this->field_name( $key ),
+			'class' => $args['class'],
 		);
 		if ( $args['maxlength'] > 0 ) {
-			$attributes .= ' maxlength="' . esc_attr( (string) $args['maxlength'] ) . '"';
+			$attributes['maxlength'] = (string) $args['maxlength'];
 		}
 		if ( '' !== $args['placeholder'] ) {
-			$attributes .= ' placeholder="' . esc_attr( $args['placeholder'] ) . '"';
+			$attributes['placeholder'] = $args['placeholder'];
 		}
 		if ( $args['code'] ) {
-			$attributes .= ' spellcheck="false" autocomplete="off" dir="ltr"';
+			$attributes['spellcheck']   = 'false';
+			$attributes['autocomplete'] = 'off';
+			$attributes['dir']          = 'ltr';
 		}
 		?>
 		<tr>
 			<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label></th>
 			<td>
 				<?php if ( $args['textarea'] ) : ?>
-					<textarea rows="3"<?php echo $attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?><?php $this->describedby( $id, $args['description'] ); ?>><?php echo esc_textarea( (string) $this->value( $key ) ); ?></textarea>
+					<textarea rows="3"<?php $this->attributes( $attributes ); ?><?php $this->describedby( $id, $args['description'] ); ?>><?php echo esc_textarea( (string) $this->value( $key ) ); ?></textarea>
 				<?php else : ?>
-					<input type="<?php echo esc_attr( $args['type'] ); ?>"<?php echo $attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?> value="<?php echo esc_attr( (string) $this->value( $key ) ); ?>"<?php $this->describedby( $id, $args['description'] ); ?>>
+					<input type="<?php echo esc_attr( $args['type'] ); ?>"<?php $this->attributes( $attributes ); ?> value="<?php echo esc_attr( (string) $this->value( $key ) ); ?>"<?php $this->describedby( $id, $args['description'] ); ?>>
 				<?php endif; ?>
 				<?php $this->description( $id, $args['description'] ); ?>
 			</td>
@@ -564,6 +565,18 @@ final class WPLA_Admin {
 			<input type="color" class="wpla-color-picker" id="<?php echo esc_attr( $id . '-picker' ); ?>" value="<?php echo esc_attr( $value ); ?>" data-wpla-sync="<?php echo esc_attr( $id ); ?>" hidden>
 		</span>
 		<?php
+	}
+
+	/**
+	 * Prints HTML attributes, escaping each name and value at output.
+	 *
+	 * @param array $attributes Attribute name => value.
+	 * @return void
+	 */
+	public function attributes( array $attributes ): void {
+		foreach ( $attributes as $name => $value ) {
+			printf( ' %s="%s"', esc_attr( $name ), esc_attr( $value ) );
+		}
 	}
 
 	/**
@@ -658,7 +671,7 @@ final class WPLA_Admin {
 		$selected = (int) $this->value( 'statement_page_id' );
 		?>
 		<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $this->field_name( 'statement_page_id' ) ); ?>" aria-describedby="<?php echo esc_attr( $id . '-desc' ); ?>">
-			<option value="0"<?php selected( 0, $selected ); ?>><?php esc_html_e( '— No page —', 'wp-localaccessible' ); ?></option>
+			<option value="0"<?php selected( 0, $selected ); ?>><?php esc_html_e( '— No page —', 'localaccessible' ); ?></option>
 			<?php
 			echo wp_kses(
 				walk_page_dropdown_tree(
@@ -762,30 +775,30 @@ final class WPLA_Admin {
 		$choices  = WPLA_Settings::choices( 'storage' );
 		$period   = sprintf(
 			/* translators: %s: number of days. */
-			_n( '%s day after the last change', '%s days after the last change', $days, 'wp-localaccessible' ),
+			_n( '%s day after the last change', '%s days after the last change', $days, 'localaccessible' ),
 			number_format_i18n( $days )
 		);
 
 		switch ( $settings['storage'] ) {
 			case 'session':
-				$type     = __( 'sessionStorage', 'wp-localaccessible' );
-				$lifetime = __( 'Until the visitor closes the browser tab.', 'wp-localaccessible' );
+				$type     = __( 'sessionStorage', 'localaccessible' );
+				$lifetime = __( 'Until the visitor closes the browser tab.', 'localaccessible' );
 				break;
 
 			case 'local':
-				$type     = __( 'localStorage', 'wp-localaccessible' );
+				$type     = __( 'localStorage', 'localaccessible' );
 				$lifetime = $period;
 				break;
 
 			case 'none':
-				$type     = __( 'None – the settings are only kept in memory.', 'wp-localaccessible' );
-				$lifetime = __( 'Until the visitor opens another page.', 'wp-localaccessible' );
+				$type     = __( 'None – the settings are only kept in memory.', 'localaccessible' );
+				$lifetime = __( 'Until the visitor opens another page.', 'localaccessible' );
 				break;
 
 			default:
-				$type = __( 'sessionStorage; localStorage only after the visitor ticks “Remember my settings on this device”.', 'wp-localaccessible' );
+				$type = __( 'sessionStorage; localStorage only after the visitor ticks “Remember my settings on this device”.', 'localaccessible' );
 				/* translators: %s: storage period, e.g. "30 days after the last change". */
-				$lifetime = sprintf( __( 'Until the visitor closes the browser tab; remembered settings: %s.', 'wp-localaccessible' ), $period );
+				$lifetime = sprintf( __( 'Until the visitor closes the browser tab; remembered settings: %s.', 'localaccessible' ), $period );
 		}
 
 		return array(
@@ -802,26 +815,26 @@ final class WPLA_Admin {
 	 */
 	public function strings(): array {
 		return array(
-			'pass'          => __( 'Pass', 'wp-localaccessible' ),
-			'fail'          => __( 'Fail', 'wp-localaccessible' ),
+			'pass'          => __( 'Pass', 'localaccessible' ),
+			'fail'          => __( 'Fail', 'localaccessible' ),
 			/* translators: 1: what was checked, 2: measured contrast ratio, e.g. "4.52:1", 3: "Pass" or "Fail", 4: required contrast ratio, e.g. "3:1". */
-			'checkLine'     => __( '%1$s: %2$s – %3$s (required: %4$s)', 'wp-localaccessible' ),
-			'checkIcon'     => __( 'Icon on the button color', 'wp-localaccessible' ),
-			'checkIconText' => __( 'Icon and text on the button color', 'wp-localaccessible' ),
-			'checkLight'    => __( 'Button color on the light panel', 'wp-localaccessible' ),
-			'checkDark'     => __( 'Button color on the dark panel', 'wp-localaccessible' ),
-			'confirmReset'  => __( 'Reset all settings to their defaults? This cannot be undone.', 'wp-localaccessible' ),
+			'checkLine'     => __( '%1$s: %2$s – %3$s (required: %4$s)', 'localaccessible' ),
+			'checkIcon'     => __( 'Icon on the button color', 'localaccessible' ),
+			'checkIconText' => __( 'Icon and text on the button color', 'localaccessible' ),
+			'checkLight'    => __( 'Button color on the light panel', 'localaccessible' ),
+			'checkDark'     => __( 'Button color on the dark panel', 'localaccessible' ),
+			'confirmReset'  => __( 'Reset all settings to their defaults? This cannot be undone.', 'localaccessible' ),
 			/* translators: %s: name of a category of functions. */
-			'allSelected'   => __( 'All functions in “%s” are selected.', 'wp-localaccessible' ),
+			'allSelected'   => __( 'All functions in “%s” are selected.', 'localaccessible' ),
 			/* translators: %s: name of a category of functions. */
-			'noneSelected'  => __( 'All functions in “%s” are deselected.', 'wp-localaccessible' ),
-			'featureOff'    => __( '(switched off)', 'wp-localaccessible' ),
-			'previewOff'    => __( 'The widget is switched off: visitors do not see it.', 'wp-localaccessible' ),
-			'previewTest'   => __( 'Test mode is on: only administrators see the widget.', 'wp-localaccessible' ),
-			'previewHidden' => __( 'The button is hidden at this screen size.', 'wp-localaccessible' ),
+			'noneSelected'  => __( 'All functions in “%s” are deselected.', 'localaccessible' ),
+			'featureOff'    => __( '(switched off)', 'localaccessible' ),
+			'previewOff'    => __( 'The widget is switched off: visitors do not see it.', 'localaccessible' ),
+			'previewTest'   => __( 'Test mode is on: only administrators see the widget.', 'localaccessible' ),
+			'previewHidden' => __( 'The button is hidden at this screen size.', 'localaccessible' ),
 			/* translators: %s: scale in percent, e.g. "62 %". */
-			'previewScale'  => __( 'Shown at %s of the actual size.', 'wp-localaccessible' ),
-			'previewTitle'  => __( 'Preview', 'wp-localaccessible' ),
+			'previewScale'  => __( 'Shown at %s of the actual size.', 'localaccessible' ),
+			'previewTitle'  => __( 'Preview', 'localaccessible' ),
 		);
 	}
 
@@ -843,7 +856,7 @@ final class WPLA_Admin {
 	 */
 	private function check_permission(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'wp-localaccessible' ), '', array( 'response' => 403 ) );
+			wp_die( esc_html__( 'Sorry, you are not allowed to manage these settings.', 'localaccessible' ), '', array( 'response' => 403 ) );
 		}
 	}
 
@@ -1044,40 +1057,40 @@ final class WPLA_Admin {
 	private function sample_html(): string {
 		$site_name = trim( wp_strip_all_tags( get_bloginfo( 'name' ) ) );
 		if ( '' === $site_name ) {
-			$site_name = __( 'Sample website', 'wp-localaccessible' );
+			$site_name = __( 'Sample website', 'localaccessible' );
 		}
 
 		ob_start();
 		?>
 <header class="wpla-sample-header">
 	<p class="wpla-sample-brand"><?php echo esc_html( $site_name ); ?></p>
-	<nav class="wpla-sample-nav" aria-label="<?php esc_attr_e( 'Main menu', 'wp-localaccessible' ); ?>">
+	<nav class="wpla-sample-nav" aria-label="<?php esc_attr_e( 'Main menu', 'localaccessible' ); ?>">
 		<ul>
-			<li><a href="#"><?php esc_html_e( 'Home', 'wp-localaccessible' ); ?></a></li>
-			<li><a href="#"><?php esc_html_e( 'Services', 'wp-localaccessible' ); ?></a></li>
-			<li><a href="#"><?php esc_html_e( 'Contact', 'wp-localaccessible' ); ?></a></li>
+			<li><a href="#"><?php esc_html_e( 'Home', 'localaccessible' ); ?></a></li>
+			<li><a href="#"><?php esc_html_e( 'Services', 'localaccessible' ); ?></a></li>
+			<li><a href="#"><?php esc_html_e( 'Contact', 'localaccessible' ); ?></a></li>
 		</ul>
 	</nav>
 </header>
 <main id="wpla-sample-main" class="wpla-sample-main">
-	<h1><?php esc_html_e( 'Welcome to our website', 'wp-localaccessible' ); ?></h1>
-	<p class="wpla-sample-lead"><?php esc_html_e( 'This is sample content for the preview. Open the panel and try the display and reading aids: they change this page in the same way as your website.', 'wp-localaccessible' ); ?></p>
+	<h1><?php esc_html_e( 'Welcome to our website', 'localaccessible' ); ?></h1>
+	<p class="wpla-sample-lead"><?php esc_html_e( 'This is sample content for the preview. Open the panel and try the display and reading aids: they change this page in the same way as your website.', 'localaccessible' ); ?></p>
 	<img class="wpla-sample-image" src="<?php echo esc_url( WPLA_URL . 'assets/img/preview.svg' ); ?>" alt="" width="720" height="360">
-	<h2><?php esc_html_e( 'Opening hours', 'wp-localaccessible' ); ?></h2>
+	<h2><?php esc_html_e( 'Opening hours', 'localaccessible' ); ?></h2>
 	<ul>
-		<li><?php esc_html_e( 'Monday to Friday: 9 am to 6 pm', 'wp-localaccessible' ); ?></li>
-		<li><?php esc_html_e( 'Saturday: 10 am to 2 pm', 'wp-localaccessible' ); ?></li>
+		<li><?php esc_html_e( 'Monday to Friday: 9 am to 6 pm', 'localaccessible' ); ?></li>
+		<li><?php esc_html_e( 'Saturday: 10 am to 2 pm', 'localaccessible' ); ?></li>
 	</ul>
-	<h2><?php esc_html_e( 'Contact', 'wp-localaccessible' ); ?></h2>
-	<p><?php esc_html_e( 'Do you have a question?', 'wp-localaccessible' ); ?> <a href="#"><?php esc_html_e( 'Send us a message', 'wp-localaccessible' ); ?></a> <?php esc_html_e( 'or call us – we are happy to help.', 'wp-localaccessible' ); ?></p>
+	<h2><?php esc_html_e( 'Contact', 'localaccessible' ); ?></h2>
+	<p><?php esc_html_e( 'Do you have a question?', 'localaccessible' ); ?> <a href="#"><?php esc_html_e( 'Send us a message', 'localaccessible' ); ?></a> <?php esc_html_e( 'or call us – we are happy to help.', 'localaccessible' ); ?></p>
 	<div class="wpla-sample-form">
-		<label for="wpla-sample-email"><?php esc_html_e( 'Email address', 'wp-localaccessible' ); ?></label>
+		<label for="wpla-sample-email"><?php esc_html_e( 'Email address', 'localaccessible' ); ?></label>
 		<input type="email" id="wpla-sample-email" autocomplete="off">
-		<button type="button"><?php esc_html_e( 'Subscribe to the newsletter', 'wp-localaccessible' ); ?></button>
+		<button type="button"><?php esc_html_e( 'Subscribe to the newsletter', 'localaccessible' ); ?></button>
 	</div>
 </main>
 <footer class="wpla-sample-footer">
-	<p><a href="#"><?php esc_html_e( 'Legal notice', 'wp-localaccessible' ); ?></a> · <a href="#"><?php esc_html_e( 'Privacy policy', 'wp-localaccessible' ); ?></a></p>
+	<p><a href="#"><?php esc_html_e( 'Legal notice', 'localaccessible' ); ?></a> · <a href="#"><?php esc_html_e( 'Privacy policy', 'localaccessible' ); ?></a></p>
 </footer>
 		<?php
 		return (string) ob_get_clean();

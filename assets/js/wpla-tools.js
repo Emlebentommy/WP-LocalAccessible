@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – interactive tools.
+ * LocalAccessible – interactive tools.
  *
  * Implements the tools of the widget on top of the state engine in wpla-core.js
  * (window.WPLA): reading guide, reading mask, text magnifier, read aloud with
@@ -15,7 +15,7 @@
  * - Nothing inside <wpla-widget>, <wpla-overlays>, #wpadminbar or [data-wpla-ignore]
  *   is read or changed.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  * @since   1.0.0
  */
 ( function () {
@@ -100,7 +100,7 @@
 	 */
 	function warn( error ) {
 		if ( W && W.debug && window.console ) {
-			window.console.warn( '[WP LocalAccessible tools]', error );
+			window.console.warn( '[LocalAccessible tools]', error );
 		}
 	}
 

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="WP LocalAccessible">
-	<description>Coding standard for WP LocalAccessible (WordPress Coding Standards).</description>
+<ruleset name="LocalAccessible">
+	<description>Coding standard for LocalAccessible (WordPress Coding Standards).</description>
 
 	<file>.</file>
 	<exclude-pattern>/node_modules/*</exclude-pattern>
@@ -21,7 +21,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="wp-localaccessible"/>
+				<element value="localaccessible"/>
 			</property>
 		</properties>
 	</rule>

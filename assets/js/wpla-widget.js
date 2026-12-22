@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – widget UI (trigger button and settings panel).
+ * LocalAccessible – widget UI (trigger button and settings panel).
  *
  * Renders the visitor-facing user interface inside the open shadow root of
  * `<wpla-widget id="wpla-root">`. All state handling (validation, storage,
@@ -10,20 +10,20 @@
  * Everything runs locally: no network requests, no cookies, no innerHTML and
  * no inline style attributes (styles are set through the CSSOM only).
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 ( function () {
 	'use strict';
 
 	const SVG_NS = 'http://www.w3.org/2000/svg';
 
-	/** Text size factor per level (spec §5.6), used to display the current value. */
+	/** Text size factor per level, used to display the current value. */
 	const TEXT_SCALE = [ 1, 1.15, 1.3, 1.5, 1.75, 2 ];
 
-	/** Line height per level (spec §7.1), shown as radio labels ("1.5×"). */
+	/** Line height per level, shown as radio labels ("1.5×"). */
 	const LINE_HEIGHT = [ 1, 1.5, 1.75, 2 ];
 
-	/** Fixed colour palettes (spec §7.1): stored key → swatch colour. */
+	/** Fixed colour palettes: stored key → swatch colour. */
 	const PALETTE = {
 		black: '#000000',
 		white: '#ffffff',
@@ -137,10 +137,10 @@
 	 * Shape mini-syntax: "M…" path data, "c cx cy r" circle,
 	 * "r x y width height rx" rectangle; a leading "f" draws the shape filled
 	 * (fill currentColor, no stroke). The four trigger icons use exactly the
-	 * path data of spec §8.6 (shared with WPLA_Icons in PHP).
+	 * path data shared with WPLA_Icons in PHP.
 	 */
 	const ICONS = {
-		// Trigger icons (spec §8.6).
+		// Trigger icons.
 		universal: { w: 1.8, s: [ 'c12 12 10.25', 'fc12 6.75 1.6', 'M6.75 9.6 12 10.6l5.25-1', 'M12 10.6v3.2l-2.6 5.1M12 13.8l2.6 5.1' ] },
 		person: [ 'fc12 4.25 2.1', 'M4 8.5 12 10l8-1.5', 'M12 10v4.6l-3.6 7M12 14.6l3.6 7' ],
 		eye: [ 'M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z', 'c12 12 3' ],
@@ -393,7 +393,7 @@
 	/**
 	 * Builds and mounts the widget.
 	 *
-	 * @param {Object} api The `window.WPLA` core API (spec §5.4).
+	 * @param {Object} api The `window.WPLA` core API.
 	 */
 	function mount( api ) {
 		const config = api.config;
@@ -541,7 +541,7 @@
 		let voicesListening = false;
 
 		/* ------------------------------------------------------------------
-		 * Announcements (spec §8.4 "Announcer").
+		 * Announcements.
 		 * ------------------------------------------------------------------ */
 
 		/**
@@ -766,7 +766,7 @@
 		}
 
 		/**
-		 * Profiles section (spec §8.4 "Profiles").
+		 * Profiles section.
 		 *
 		 * @return {HTMLElement|null} Section, or null without profiles.
 		 */
@@ -881,7 +881,7 @@
 		}
 
 		/**
-		 * Toggle or action tile (spec §8.4 "toggle", "action").
+		 * Toggle or action tile.
 		 *
 		 * @param {string} id  Feature ID.
 		 * @param {Object} def Feature definition.
@@ -973,7 +973,7 @@
 		}
 
 		/**
-		 * Text size stepper (spec §8.4 "stepper").
+		 * Text size stepper.
 		 *
 		 * @param {string} id  Feature ID.
 		 * @param {Object} def Feature definition.
@@ -1013,7 +1013,7 @@
 		}
 
 		/**
-		 * Radio card for option, level and palette features (spec §8.4).
+		 * Radio card for option, level and palette features.
 		 *
 		 * @param {string} id  Feature ID.
 		 * @param {Object} def Feature definition.
@@ -1201,7 +1201,7 @@
 		}
 
 		/* ------------------------------------------------------------------
-		 * Page structure sub-view (spec §8.4 "action").
+		 * Page structure sub-view.
 		 * ------------------------------------------------------------------ */
 
 		/**
@@ -1851,7 +1851,7 @@
 		}
 
 		/* ------------------------------------------------------------------
-		 * Public API (spec §5.4, §8.5).
+		 * Public API.
 		 * ------------------------------------------------------------------ */
 
 		/**

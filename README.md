@@ -1,8 +1,8 @@
-# WP LocalAccessible
+# LocalAccessible
 
 Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher einer WordPress-Website: größere Schrift, mehr Abstand, andere Kontraste, Lesehilfen, Vorlesen und einige Bedienhilfen. Alles läuft im Browser der Besucherin oder des Besuchers. Das Plugin setzt **keine Cookies**, stellt **keine Anfragen an externe Server** und enthält **kein Tracking**. Schriften und Symbole werden mit dem Plugin ausgeliefert.
 
-**Download:** [wp-localaccessible.zip](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip) – fertig zum Hochladen in WordPress (Version 1.0.0).
+**Download:** [localaccessible.zip](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/localaccessible.zip) – fertig zum Hochladen in WordPress (Version 1.0.0).
 
 ![Geöffnetes Bedienfeld auf einer Testseite (Desktop)](docs/images/panel-desktop.png)
 
@@ -22,9 +22,9 @@ Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher einer WordPress-W
 
 ## Was das Plugin leistet – und was nicht
 
-WP LocalAccessible stellt Besucherinnen und Besuchern ein Bedienfeld bereit, mit dem sie die Darstellung der Seite an ihre Bedürfnisse anpassen können, zum Beispiel Text vergrößern, Abstände erhöhen, Kontraste ändern oder Animationen anhalten. Die Anpassungen gelten nur für die jeweilige Besucherin oder den jeweiligen Besucher und ändern weder den Quelltext noch die Inhalte Ihrer Seite.
+LocalAccessible stellt Besucherinnen und Besuchern ein Bedienfeld bereit, mit dem sie die Darstellung der Seite an ihre Bedürfnisse anpassen können, zum Beispiel Text vergrößern, Abstände erhöhen, Kontraste ändern oder Animationen anhalten. Die Anpassungen gelten nur für die jeweilige Besucherin oder den jeweiligen Besucher und ändern weder den Quelltext noch die Inhalte Ihrer Seite.
 
-**Das Plugin ergänzt eine barrierefrei gestaltete Website, ersetzt sie aber nicht.** Es behebt keine Mängel in Templates, Inhalten, Formularen, Bildern oder Dokumenten. Es ändert keinen HTML-Code, ergänzt keine Alternativtexte oder ARIA-Attribute und prüft Ihre Seite nicht. Ob Ihre Website gesetzliche Anforderungen erfüllt, hängt von der Website selbst ab, nicht vom Vorhandensein eines Bedienfelds. Das Plugin gibt dazu keine Zusicherung.
+**Das Plugin ergänzt eine barrierefrei gestaltete Website, ersetzt sie aber nicht.** Es behebt keine Mängel in Templates, Inhalten, Formularen, Bildern oder Dokumenten. Abgesehen von seinem eigenen Button und Bedienfeld und einem optionalen Sprunglink (nur wenn das Theme keinen hat) fügt es nichts in den Quelltext ein – keine Alternativtexte, Beschriftungen oder ARIA-Attribute – und prüft Ihre Seite nicht. Ob Ihre Website gesetzliche Anforderungen erfüllt, hängt von der Website selbst ab, nicht vom Vorhandensein eines Bedienfelds. Das Plugin gibt dazu keine Zusicherung.
 
 Empfehlung: Testen Sie Ihre Website immer **mit ausgeschaltetem Widget** (Einstellung „Aktiv“ aus oder `wpla_should_display` auf `false`) mit Tastatur, Screenreader und Vergrößerung. Was ohne Widget nicht funktioniert, wird durch das Widget nicht behoben.
 
@@ -122,9 +122,11 @@ Kurzfassung (Details für Datenschutzbeauftragte: [docs/Datenschutz.md](docs/Dat
 
 ## Download
 
-**[wp-localaccessible.zip herunterladen](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip)** – Version 1.0.0, für WordPress ab 6.0 und PHP ab 7.4.
+**[localaccessible.zip herunterladen](https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/localaccessible.zip)** – Version 1.0.0, für WordPress ab 6.0 und PHP ab 7.4.
 
 Das ZIP in WordPress unter **Plugins → Installieren → Plugin hochladen** auswählen und aktivieren. Die Einstellungen stehen danach unter **Einstellungen → LocalAccessible**.
+
+Das Plugin ist für das WordPress.org-Plugin-Verzeichnis vorbereitet (siehe [docs/WordPress-org.md](docs/WordPress-org.md)). Nach der Aufnahme lässt es sich auch direkt in WordPress über die Suche nach „LocalAccessible“ installieren.
 
 ## Einstellungen
 
@@ -167,7 +169,7 @@ Wichtige Optionen:
 
 ### ZIP selbst bauen
 
-`bin/build-zip.sh` erzeugt aus dem eingecheckten Stand `dist/wp-localaccessible.zip` (Ordner `wp-localaccessible`, ohne Tests, Dokumentation und Werkzeuge). Nach einer Code-Änderung: Änderung committen, Skript ausführen, das aktualisierte ZIP committen.
+`bin/build-zip.sh` erzeugt aus dem eingecheckten Stand `dist/localaccessible.zip` (Ordner `localaccessible`, ohne Tests, Dokumentation und Werkzeuge). Nach einer Code-Änderung: Änderung committen, Skript ausführen, das aktualisierte ZIP committen.
 
 ### PHP-Filter
 
@@ -279,7 +281,7 @@ Bekannte Einschränkungen:
 
 ## Übersetzungen
 
-Die Quellsprache ist Englisch. Mitgeliefert werden Deutsch (Du-Form, `de_DE`) und Deutsch (Sie-Form, `de_DE_formal`). Andere deutsche Varianten (z. B. `de_AT`, `de_CH`) greifen auf die mitgelieferten deutschen Texte zurück. Die Oberfläche des Bedienfelds folgt der Sprache der Website. Übersetzungsvorlage: `languages/wp-localaccessible.pot`.
+Die Quellsprache ist Englisch. Mitgeliefert werden Deutsch (Du-Form, `de_DE`) und Deutsch (Sie-Form, `de_DE_formal`). Andere deutsche Varianten (z. B. `de_AT`, `de_CH`) greifen auf die mitgelieferten deutschen Texte zurück. Die Oberfläche des Bedienfelds folgt der Sprache der Website. Übersetzungsvorlage: `languages/localaccessible.pot`.
 
 ## Tests
 
@@ -294,3 +296,4 @@ Ausführliche Anleitung: [tests/README.md](tests/README.md). Kurz: `npm run test
 
 - [docs/Wettbewerbsanalyse.md](docs/Wettbewerbsanalyse.md): Funktionsvergleich mit 19 Produkten, Datenschutzmodelle, Einordnung der Kritik an Overlays
 - [docs/Datenschutz.md](docs/Datenschutz.md): Datenblatt für Datenschutzbeauftragte
+- [docs/WordPress-org.md](docs/WordPress-org.md): Einreichung im WordPress.org-Plugin-Verzeichnis und Veröffentlichung neuer Versionen per SVN
