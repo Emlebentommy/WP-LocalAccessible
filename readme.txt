@@ -1,6 +1,6 @@
 === LocalAccessible ===
 Contributors: your-wordpress-org-username
-Tags: accessibility, a11y, readability, privacy, gdpr
+Tags: accessibility, a11y, readability, dyslexia, privacy
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -14,7 +14,7 @@ Display and reading aids for your visitors. Runs entirely in the browser: no coo
 
 LocalAccessible adds a button and a panel to your website. Visitors use it to adjust how the site is displayed: larger text, more spacing, other contrasts, reading aids, read aloud and a few navigation aids. Everything is calculated in the visitor's browser. The plugin sets no cookies, makes no requests to other servers and has no tracking. Fonts and icons ship with the plugin.
 
-**What the plugin does not do:** it complements an accessible website, it does not replace one. It does not change your HTML, does not add alternative texts or ARIA attributes and does not check your site. It makes no statement about whether your website meets legal requirements or standards. Please test your website with the widget switched off, using a keyboard, a screen reader and zoom.
+**What the plugin does not do:** it complements an accessible website, it does not replace one. Apart from its own button and panel and an optional skip link (only if the theme has none), it adds nothing to your markup – no alternative texts, labels or ARIA attributes – and it does not check your site. It makes no statement about whether your website meets legal requirements or standards. Please test your website with the widget switched off, using a keyboard, a screen reader and zoom.
 
 = Text and readability =
 
@@ -22,7 +22,7 @@ LocalAccessible adds a button and a panel to your website. Visitors use it to ad
 * Line height, letter spacing, word spacing
 * Text alignment
 * Bold text
-* Readable font (Atkinson Hyperlegible) or dyslexia-friendly font (OpenDyslexic), both bundled and loaded only when chosen
+* Readable font (Atkinson Hyperlegible) or dyslexia-friendly font (OpenDyslexic), both bundled and loaded from your own site only when a visitor chooses them
 * Highlight links and headings
 * Text magnifier
 * Read aloud with voices installed on the visitor's device

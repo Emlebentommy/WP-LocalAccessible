@@ -1136,7 +1136,7 @@ msgstr "Anzeige- und Lesehilfen – kein Reparaturwerkzeug."
 
 #: includes/views/admin-page.php:37
 msgid "The widget offers your visitors optional display and reading aids. It does not make your website accessible or legally compliant. Please test your website and remove barriers in the website itself."
-msgstr "Das Widget bietet deinen Besuchenden optionale Anzeige- und Lesehilfen. Es behebt keine Barrieren deiner Website und garantiert keine rechtliche Konformität. Bitte teste deine Website selbst und beseitige Barrieren in der Website selbst."
+msgstr "Das Widget bietet deinen Besuchenden optionale Anzeige- und Lesehilfen. Es macht deine Website weder barrierefrei noch rechtskonform. Bitte teste deine Website und beseitige Barrieren in der Website selbst."
 
 #: includes/views/admin-page.php:39
 msgid "Dismiss this notice"

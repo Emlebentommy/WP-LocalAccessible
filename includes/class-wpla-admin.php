@@ -453,29 +453,30 @@ final class WPLA_Admin {
 		);
 		$id   = $this->field_id( $key );
 
-		$attributes = sprintf(
-			' id="%1$s" name="%2$s" class="%3$s"',
-			esc_attr( $id ),
-			esc_attr( $this->field_name( $key ) ),
-			esc_attr( $args['class'] )
+		$attributes = array(
+			'id'    => $id,
+			'name'  => $this->field_name( $key ),
+			'class' => $args['class'],
 		);
 		if ( $args['maxlength'] > 0 ) {
-			$attributes .= ' maxlength="' . esc_attr( (string) $args['maxlength'] ) . '"';
+			$attributes['maxlength'] = (string) $args['maxlength'];
 		}
 		if ( '' !== $args['placeholder'] ) {
-			$attributes .= ' placeholder="' . esc_attr( $args['placeholder'] ) . '"';
+			$attributes['placeholder'] = $args['placeholder'];
 		}
 		if ( $args['code'] ) {
-			$attributes .= ' spellcheck="false" autocomplete="off" dir="ltr"';
+			$attributes['spellcheck']   = 'false';
+			$attributes['autocomplete'] = 'off';
+			$attributes['dir']          = 'ltr';
 		}
 		?>
 		<tr>
 			<th scope="row"><label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label></th>
 			<td>
 				<?php if ( $args['textarea'] ) : ?>
-					<textarea rows="3"<?php echo $attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?><?php $this->describedby( $id, $args['description'] ); ?>><?php echo esc_textarea( (string) $this->value( $key ) ); ?></textarea>
+					<textarea rows="3"<?php $this->attributes( $attributes ); ?><?php $this->describedby( $id, $args['description'] ); ?>><?php echo esc_textarea( (string) $this->value( $key ) ); ?></textarea>
 				<?php else : ?>
-					<input type="<?php echo esc_attr( $args['type'] ); ?>"<?php echo $attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above. ?> value="<?php echo esc_attr( (string) $this->value( $key ) ); ?>"<?php $this->describedby( $id, $args['description'] ); ?>>
+					<input type="<?php echo esc_attr( $args['type'] ); ?>"<?php $this->attributes( $attributes ); ?> value="<?php echo esc_attr( (string) $this->value( $key ) ); ?>"<?php $this->describedby( $id, $args['description'] ); ?>>
 				<?php endif; ?>
 				<?php $this->description( $id, $args['description'] ); ?>
 			</td>
@@ -564,6 +565,18 @@ final class WPLA_Admin {
 			<input type="color" class="wpla-color-picker" id="<?php echo esc_attr( $id . '-picker' ); ?>" value="<?php echo esc_attr( $value ); ?>" data-wpla-sync="<?php echo esc_attr( $id ); ?>" hidden>
 		</span>
 		<?php
+	}
+
+	/**
+	 * Prints HTML attributes, escaping each name and value at output.
+	 *
+	 * @param array $attributes Attribute name => value.
+	 * @return void
+	 */
+	public function attributes( array $attributes ): void {
+		foreach ( $attributes as $name => $value ) {
+			printf( ' %s="%s"', esc_attr( $name ), esc_attr( $value ) );
+		}
 	}
 
 	/**

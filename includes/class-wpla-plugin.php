@@ -64,8 +64,8 @@ final class WPLA_Plugin {
 	/**
 	 * Registers the plugin's language directory.
 	 *
-	 * The plugin bundles its translations (it is not distributed via WordPress.org language
-	 * packs); translations in `wp-content/languages/plugins/` still take precedence (core).
+	 * The bundled translations serve as a fallback: language packs from translate.wordpress.org
+	 * in `wp-content/languages/plugins/` take precedence (core behaviour).
 	 *
 	 * @return void
 	 */
@@ -110,9 +110,18 @@ final class WPLA_Plugin {
 		}
 
 		foreach ( $candidates as $candidate ) {
-			$file = self::bundled_mofile( $candidate );
-			if ( $candidate !== $locale && self::translation_exists( $file ) ) {
-				return $file;
+			if ( $candidate === $locale ) {
+				continue;
+			}
+			// A language pack from translate.wordpress.org wins over the bundled file.
+			$files = array(
+				trailingslashit( WP_LANG_DIR ) . 'plugins/' . self::TEXT_DOMAIN . '-' . $candidate . '.mo',
+				self::bundled_mofile( $candidate ),
+			);
+			foreach ( $files as $file ) {
+				if ( self::translation_exists( $file ) ) {
+					return $file;
+				}
 			}
 		}
 

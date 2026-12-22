@@ -48,7 +48,7 @@
 	const TEXT_COLORS = [ 'black', 'white', 'navy', 'green', 'maroon', 'yellow' ];
 
 	/**
-	 * Feature definitions (spec §7.1/§7.2), in registry order.
+	 * Feature definitions, in registry order.
 	 * `levels` = number of non-zero levels; `options` = allowed values.
 	 */
 	const DEFINITIONS = {
@@ -118,7 +118,7 @@
 		'hover-highlight',
 	];
 
-	// Values behind the levels / options (spec §5.5, §5.6, §7.1).
+	// Values behind the levels / options.
 	const TEXT_SCALES = [ 1, 1.15, 1.3, 1.5, 1.75, 2 ];
 	const LEVEL_PROPERTIES = {
 		'line-height': [ 'wpla-line-height', '--wpla-line-height', [ '', '1.5', '1.75', '2' ] ],
@@ -221,7 +221,7 @@
 		return list;
 	} )();
 
-	// Subtrees the engine never touches (spec §1 ignore marker, §5.6).
+	// Subtrees the engine never touches.
 	const IGNORED_CONTEXT = '[data-wpla-ignore], #wpadminbar, wpla-widget, wpla-overlays';
 	const EXCLUDED_CONTEXT = IGNORED_CONTEXT + ', svg, math';
 	const NO_TEXT_TAGS = [
@@ -260,7 +260,7 @@
 	const MEDIA_SELECTOR =
 		'img:not(.emoji):not(.wp-smiley), picture, svg[role="img"], [role="img"]:not(svg), video[poster]:not([controls]), canvas';
 
-	// Skip link detection and target candidates (spec §5.9).
+	// Skip link detection and target candidates.
 	const SKIP_LINK_SELECTOR =
 		'.skip-link, .skip-to-content, .screen-reader-shortcut, a[href="#content"], a[href="#main"], a[href="#main-content"], a[href="#primary"]';
 	const SKIP_TARGETS = [
@@ -361,7 +361,7 @@
 	}
 
 	/**
-	 * Logs an error, but only in debug mode (spec §1).
+	 * Logs an error, but only in debug mode.
 	 *
 	 * @param {*} error Caught error.
 	 */
@@ -542,7 +542,7 @@
 	/* ------------------------------------------------------------------ */
 
 	/**
-	 * Reads and normalises the JSON configuration printed by PHP (spec §6).
+	 * Reads and normalises the JSON configuration printed by PHP.
 	 * Missing or invalid values fall back to the PHP defaults.
 	 *
 	 * @return {Object} Configuration with defaults filled in.
@@ -616,7 +616,7 @@
 	const i18n = config.i18n;
 
 	/**
-	 * Default value of a feature type: 0 / '' / false (spec §7.1).
+	 * Default value of a feature type: 0 / '' / false.
 	 *
 	 * @param {string} type Feature type.
 	 * @return {number|string|boolean} Default value.
@@ -655,7 +655,7 @@
 	const features = buildFeatures();
 
 	/**
-	 * Validates a value against a feature definition (spec §5.3).
+	 * Validates a value against a feature definition.
 	 * Invalid values become the default value.
 	 *
 	 * @param {Object} definition Feature definition.
@@ -696,7 +696,7 @@
 
 	/**
 	 * Builds the enabled profiles: unknown/disabled features are dropped,
-	 * values validated, empty profiles removed (spec §3.2, §7.3).
+	 * values validated, empty profiles removed.
 	 *
 	 * @return {Object} Frozen profiles keyed by ID.
 	 */
@@ -810,7 +810,7 @@
 	}
 
 	/**
-	 * Informs subscribers and dispatches `wpla:change` (spec §5.4).
+	 * Informs subscribers and dispatches `wpla:change`.
 	 *
 	 * @param {Object}   prevState State before the change.
 	 * @param {string[]} changed   Changed feature IDs.
@@ -842,7 +842,7 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Storage (spec §5.2)                                                */
+	/* Storage                                                            */
 	/* ------------------------------------------------------------------ */
 
 	/**
@@ -1175,7 +1175,7 @@
 	};
 
 	/* ------------------------------------------------------------------ */
-	/* <html> classes and custom properties (spec §5.5)                   */
+	/* <html> classes and custom properties                               */
 	/* ------------------------------------------------------------------ */
 
 	const rootHadStyle = html.hasAttribute( 'style' );
@@ -1299,7 +1299,7 @@
 
 	/**
 	 * Chromium does not filter the default canvas when neither <html> nor
-	 * <body> paints a background (spec §5.7). Decides whether the fix is needed.
+	 * <body> paints a background. Decides whether the fix is needed.
 	 * Before <body> exists only <html> can be checked; the decision is
 	 * repeated once the document has been parsed.
 	 *
@@ -1376,7 +1376,7 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Text scaling engine (spec §5.6)                                    */
+	/* Text scaling engine                                                */
 	/* ------------------------------------------------------------------ */
 
 	const textEngine = ( () => {
@@ -1568,7 +1568,7 @@
 		 * Gives a scaled element its original font size (and line height as
 		 * a ratio, the usual way it is inherited) while new descendants are
 		 * measured, so inherited and relative sizes resolve to their
-		 * original values instead of being scaled twice (spec §5.6).
+		 * original values instead of being scaled twice.
 		 *
 		 * @param {Element} element Element.
 		 * @param {Object}  record  Measurement.
@@ -1702,7 +1702,7 @@
 		/**
 		 * Scales elements added after the initial scan. The nearest scaled
 		 * ancestor of new content gets its original size while measuring, so
-		 * inherited / em sizes resolve to their original values (spec §5.6).
+		 * inherited / em sizes resolve to their original values.
 		 *
 		 * @param {Element[]} roots Added subtree roots (connected).
 		 */
@@ -1832,7 +1832,7 @@
 	} )();
 
 	/* ------------------------------------------------------------------ */
-	/* Image markers (spec §5.8)                                          */
+	/* Image markers                                                      */
 	/* ------------------------------------------------------------------ */
 
 	const imageMarkers = ( () => {
@@ -2026,7 +2026,7 @@
 	}
 
 	/**
-	 * Injects the colour-vision filters once (spec §5.8).
+	 * Injects the colour-vision filters once.
 	 *
 	 * @return {boolean} True when the filters exist.
 	 */
@@ -2072,7 +2072,7 @@
 	}
 
 	/**
-	 * Whether the page already offers a skip link (spec §5.9).
+	 * Whether the page already offers a skip link.
 	 *
 	 * @return {boolean} True when a skip link exists.
 	 */
@@ -2143,7 +2143,7 @@
 	}
 
 	/**
-	 * Adds a "Skip to content" link when the theme has none (spec §5.9).
+	 * Adds a "Skip to content" link when the theme has none.
 	 */
 	function insertSkipLink() {
 		if ( ! config.skipLink || ! document.body || document.querySelector( '.wpla-skip-link' ) ) {
@@ -2349,7 +2349,7 @@
 	}
 
 	/* ------------------------------------------------------------------ */
-	/* Public API (spec §5.4)                                             */
+	/* Public API                                                         */
 	/* ------------------------------------------------------------------ */
 
 	const noop = () => {};
