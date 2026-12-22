@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – widget UI (trigger button and settings panel).
+ * LocalAccessible – widget UI (trigger button and settings panel).
  *
  * Renders the visitor-facing user interface inside the open shadow root of
  * `<wpla-widget id="wpla-root">`. All state handling (validation, storage,
@@ -10,7 +10,7 @@
  * Everything runs locally: no network requests, no cookies, no innerHTML and
  * no inline style attributes (styles are set through the CSSOM only).
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 ( function () {
 	'use strict';

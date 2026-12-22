@@ -1,19 +1,18 @@
 <?php
 /**
- * Plugin Name:       WP LocalAccessible
+ * Plugin Name:       LocalAccessible
  * Plugin URI:        https://github.com/Emlebentommy/WP-LocalAccessible
  * Description:       Local display and reading aids for visitors – no cookies, no external requests, no tracking.
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
- * Author:            WP LocalAccessible contributors
- * License:           GPL-2.0-or-later
+ * Author:            LocalAccessible contributors
+ * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       wp-localaccessible
+ * Text Domain:       localaccessible
  * Domain Path:       /languages
- * Update URI:        https://github.com/Emlebentommy/WP-LocalAccessible
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'ABSPATH' ) || exit;

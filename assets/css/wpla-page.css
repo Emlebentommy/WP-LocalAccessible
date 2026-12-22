@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – page adjustments.
+ * LocalAccessible – page adjustments.
  *
  * Every rule is inactive until wpla-core.js puts the matching class on <html>
  * (contract: specification §5.5). All rules live in the cascade layer "wpla"
@@ -19,7 +19,7 @@
  *   rules → contrast → palette colours → highlights → focus → helpers.
  * - Screen only: printing shows the page unchanged.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  * @since   1.0.0
  */
 

@@ -1,6 +1,6 @@
 # Wettbewerbsanalyse
 
-Vergleich von WP LocalAccessible mit 19 Produkten, die Besucherinnen und Besuchern Anzeige- und Lesehilfen anbieten. Stand: Dezember 2026.
+Vergleich von LocalAccessible mit 19 Produkten, die Besucherinnen und Besuchern Anzeige- und Lesehilfen anbieten. Stand: Dezember 2026.
 
 ## Inhalt
 
@@ -11,12 +11,12 @@ Vergleich von WP LocalAccessible mit 19 Produkten, die Besucherinnen und Besuche
 5. [Einstellungen für Website-Betreiber](#5-einstellungen-für-website-betreiber)
 6. [Datenschutzmodelle](#6-datenschutzmodelle)
 7. [Kritik an Overlays und rechtliche Einordnung](#7-kritik-an-overlays-und-rechtliche-einordnung)
-8. [Abgeleiteter Funktionsumfang von WP LocalAccessible](#8-abgeleiteter-funktionsumfang-von-wp-localaccessible)
+8. [Abgeleiteter Funktionsumfang von LocalAccessible](#8-abgeleiteter-funktionsumfang-von-localaccessible)
 9. [Quellen](#9-quellen)
 
 ## 1 Ziel und Vorgehen
 
-Ziel der Analyse war, den Funktionsumfang und die Datenschutzmodelle vergleichbarer Produkte zu erfassen, um daraus den Umfang von WP LocalAccessible abzuleiten: welche Funktionen Besucherinnen und Besucher erwarten können, welche Einstellungen Website-Betreiber brauchen und was bewusst nicht umgesetzt wird.
+Ziel der Analyse war, den Funktionsumfang und die Datenschutzmodelle vergleichbarer Produkte zu erfassen, um daraus den Umfang von LocalAccessible abzuleiten: welche Funktionen Besucherinnen und Besucher erwarten können, welche Einstellungen Website-Betreiber brauchen und was bewusst nicht umgesetzt wird.
 
 **Stand:** Dezember 2026. Die Angaben der Hersteller ändern sich; sie sind eine Momentaufnahme.
 
@@ -35,7 +35,7 @@ Ziel der Analyse war, den Funktionsumfang und die Datenschutzmodelle vergleichba
 
 Funktionen kostenpflichtiger Stufen (Pro-Versionen) werden mitgezählt, wenn sie in der Herstellerdokumentation beschrieben sind. Nicht alle Produkte lassen sich ohne Konto oder Lizenz im Betrieb prüfen; bei Produkten ohne frei einsehbaren Quelltext beruhen die Angaben auf der Dokumentation des Herstellers und nicht auf eigener Messung. Die Tabellen bewerten keine Qualität der Umsetzung; ein Häkchen sagt nur, dass es die Funktion gibt.
 
-Die Spalte **WPLA** in den Tabellen zeigt den Stand von WP LocalAccessible 1.0.0. Sie ist in der Summe Σ nicht enthalten.
+Die Spalte **WPLA** in den Tabellen zeigt den Stand von LocalAccessible 1.0.0. Sie ist in der Summe Σ nicht enthalten.
 
 ## 2 Untersuchte Produkte
 
@@ -189,7 +189,7 @@ Profile schalten mehrere Funktionen mit einem Klick ein. 11 der 19 Produkte biet
 
 Die meisten Hersteller benennen Profile nach Behinderungen oder Diagnosen (z. B. „Blind“, „ADHD“, „Epilepsy Safe“). Welche Funktionen ein Profil im Einzelnen einschaltet, ist bei einigen Produkten nicht veröffentlicht.
 
-**Warum WP LocalAccessible neutrale Profilnamen verwendet:** Die Profile von WP LocalAccessible sind nach ihrer Wirkung benannt („Weniger Bewegung“, „Besser sehen“, „Konzentriert lesen“, „Klare Struktur“, „Legasthenie-freundlich“, „Tastatur und Maus“, „Größer und deutlicher“). Gründe:
+**Warum LocalAccessible neutrale Profilnamen verwendet:** Die Profile von LocalAccessible sind nach ihrer Wirkung benannt („Weniger Bewegung“, „Besser sehen“, „Konzentriert lesen“, „Klare Struktur“, „Legasthenie-freundlich“, „Tastatur und Maus“, „Größer und deutlicher“). Gründe:
 
 1. EDF und IAAP weisen darauf hin, dass Informationen über eine Behinderung besondere Kategorien personenbezogener Daten sind und dass Overlays, die automatisch Hilfstechnologien erkennen, deshalb problematisch sind. Ein Profil, das den Namen einer Behinderung trägt, kann schon mit seiner Auswahl Rückschlüsse nahelegen.
 2. Ein Profilname wie „Epilepsy Safe“ kann als Zusage verstanden werden, dass das Ergebnis für die genannte Gruppe geeignet ist. Das lässt sich für eine Sammlung von CSS-Anpassungen nicht belegen (siehe Abschnitt 7 zu Wirkaussagen).
@@ -201,7 +201,7 @@ Die Profile sind Voreinstellungen, die sich einzeln weiter anpassen lassen.
 
 Die Produkte unterscheiden sich stark darin, was Betreiber selbst einstellen können, und ob die Einstellungen im WordPress-Backend oder in einem Konto beim Hersteller liegen. Bei SaaS-Produkten liegt die Konfiguration meist im Herstellerkonto; nach Änderungen muss teils ein neuer Einbindungscode kopiert werden (EW).
 
-| Einstellung | Beispiele im Markt | WP LocalAccessible |
+| Einstellung | Beispiele im Markt | LocalAccessible |
 |---|---|---|
 | Position | 6 bis 9 Positionen (AE, EW, RA, RB, UW, AIO); getrennt nach Gerät (OT, RA, AY, EA) | 6 Positionen, getrennt für kleine Bildschirme, Abstände einstellbar |
 | Symbol, Größe, Form | mehrere Symbole (UW 6, AY 4, AIO 31), Größen, Formen (AB, RA, AY) | 4 Symbole, 3 Größen, 3 Formen, optionale Beschriftung |
@@ -239,7 +239,7 @@ Bei AB, UW, EW, AE, EQ, AL, AIO (und bei EA in der Standardeinrichtung, SI über
 
 Die Datenschutzkonferenz (DSK) führt in der Orientierungshilfe Digitale Dienste aus, dass die Einbindung von Inhalten Dritter, auch von Skripten und Schriftarten, regelmäßig eine Offenlegung personenbezogener Daten an die Betreiber der Drittserver bedeutet und dafür eine Rechtsgrundlage nach Art. 6 DSGVO erforderlich ist. Ob die Anbieter diese Daten auch für eigene Zwecke nutzen, wirkt sich auf die mögliche Rechtsgrundlage aus. Übermittlungen in Drittländer erfordern zusätzlich ein Übermittlungsinstrument. Ob der Einsatz im Einzelfall zulässig ist, müssen Betreiber mit ihrer oder ihrem Datenschutzbeauftragten klären.
 
-Als Präzedenzfall für die Einbindung von Dateien von Drittservern gilt das Urteil des LG München I vom 20.01.2022 (3 O 17493/20) zu Google Fonts: Die dynamische IP-Adresse ist für den Websitebetreiber ein personenbezogenes Datum; die Weitergabe an Google ohne Einwilligung beim Seitenaufruf war nicht gerechtfertigt, weil die Schriften auch ohne Verbindung zu einem Google-Server genutzt werden können. Später wurden massenhaft automatisiert erzeugte Ansprüche teils als rechtsmissbräuchlich eingestuft; offene Fragen zum Schadensersatz liegen beim Europäischen Gerichtshof (C-654/25). Das Urteil betraf Schriftarten, nicht Overlays; der Gedanke, dass vermeidbare Verbindungen zu Drittservern einer Rechtfertigung bedürfen, lässt sich aber übertragen. WP LocalAccessible liefert Schriften und Symbole deshalb mit.
+Als Präzedenzfall für die Einbindung von Dateien von Drittservern gilt das Urteil des LG München I vom 20.01.2022 (3 O 17493/20) zu Google Fonts: Die dynamische IP-Adresse ist für den Websitebetreiber ein personenbezogenes Datum; die Weitergabe an Google ohne Einwilligung beim Seitenaufruf war nicht gerechtfertigt, weil die Schriften auch ohne Verbindung zu einem Google-Server genutzt werden können. Später wurden massenhaft automatisiert erzeugte Ansprüche teils als rechtsmissbräuchlich eingestuft; offene Fragen zum Schadensersatz liegen beim Europäischen Gerichtshof (C-654/25). Das Urteil betraf Schriftarten, nicht Overlays; der Gedanke, dass vermeidbare Verbindungen zu Drittservern einer Rechtfertigung bedürfen, lässt sich aber übertragen. LocalAccessible liefert Schriften und Symbole deshalb mit.
 
 Der EDF/IAAP-Erklärung und dem Overlay Fact Sheet zufolge kommt bei Overlays hinzu, dass Einstellungen, die Besucher einschalten (oder die automatisch erkannt werden), Rückschlüsse auf eine Behinderung zulassen können, die als sensible Daten gelten. Einige Overlays setzen Cookies, die Einstellungen seitenübergreifend mitführen.
 
@@ -274,7 +274,7 @@ Einige Plugins binden optionale Dienste an, die Inhalte an Dritte senden oder Da
 - **Gesetzgebung.** Der Vorschlag der EU-Kommission (Digital Omnibus, November 2025) würde die Regeln in einen neuen Art. 88a DSGVO verschieben. Nach den gesichteten Quellen war der Vorschlag im Dezember 2026 nicht verabschiedet.
 - **Praxis.** Hersteller wie Eye-Able und UserWay stufen ihre Speicherung als technisch notwendig bzw. lokal und nicht für Tracking genutzt ein; das sind Herstellerangaben, keine behördlichen Feststellungen.
 
-Aus dem Vergleich ergibt sich für WP LocalAccessible: Speicherung erst nach der ersten Änderung durch die Besucherin oder den Besucher; standardmäßig `sessionStorage`; dauerhaftes Merken nur auf ausdrücklichen Wunsch (Ankreuzfeld „Einstellungen auf diesem Gerät merken“) mit Ablaufdatum; der Modus „Immer auf dem Gerät der Besuchenden merken“ ist nur nach eigener rechtlicher Prüfung zu wählen. Details: [Datenschutz.md](Datenschutz.md).
+Aus dem Vergleich ergibt sich für LocalAccessible: Speicherung erst nach der ersten Änderung durch die Besucherin oder den Besucher; standardmäßig `sessionStorage`; dauerhaftes Merken nur auf ausdrücklichen Wunsch (Ankreuzfeld „Einstellungen auf diesem Gerät merken“) mit Ablaufdatum; der Modus „Immer auf dem Gerät der Besuchenden merken“ ist nur nach eigener rechtlicher Prüfung zu wählen. Details: [Datenschutz.md](Datenschutz.md).
 
 ## 7 Kritik an Overlays und rechtliche Einordnung
 
@@ -305,7 +305,7 @@ Dieser Abschnitt fasst dokumentierte Aussagen und amtliche Entscheidungen zusamm
 - Öffentliche Stellen unterliegen der BITV 2.0. Die Erklärung zur Barrierefreiheit, ein Feedback-Mechanismus und Informationen in Leichter Sprache und Deutscher Gebärdensprache sind dort unabhängig von jedem Widget vorgeschrieben (§§ 4 und 7).
 - Werbeaussagen zu Wirkung oder Konformität eines Produkts unterliegen dem Verbot irreführender geschäftlicher Handlungen (§ 5 UWG).
 
-**Folgerungen für WP LocalAccessible.**
+**Folgerungen für LocalAccessible.**
 
 - Das Plugin macht **keine Aussagen zur Konformität oder zu Ergebnissen** und weist in der Dokumentation darauf hin, dass es eine barrierefrei gestaltete Website ergänzt, aber nicht ersetzt.
 - Alle Anpassungen werden von der Besucherin oder dem Besucher ausgelöst; es gibt keine automatische Erkennung von Hilfstechnologien.
@@ -314,7 +314,7 @@ Dieser Abschnitt fasst dokumentierte Aussagen und amtliche Entscheidungen zusamm
 
 Berichte über Prüfungen „ohne Overlay“ (z. B. bei österreichischen oder französischen Verfahren) stammen aus Sekundärquellen und sind hier nicht aufgeführt, weil sie nicht verifiziert werden konnten.
 
-## 8 Abgeleiteter Funktionsumfang von WP LocalAccessible
+## 8 Abgeleiteter Funktionsumfang von LocalAccessible
 
 Maßstab war die Verbreitung der Funktion bei den 19 Produkten (Abschnitt 3), ihr Nutzen für Besucherinnen und Besucher und ob sie ohne externe Dienste, Cookies oder Eingriffe in den Quelltext auskommt.
 

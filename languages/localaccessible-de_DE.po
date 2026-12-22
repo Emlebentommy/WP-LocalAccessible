@@ -2,44 +2,41 @@ msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language: de_DE_formal\n"
-"Language-Team: WP LocalAccessible\n"
-"Last-Translator: WP LocalAccessible contributors\n"
+"Language: de_DE\n"
+"Language-Team: LocalAccessible\n"
+"Last-Translator: LocalAccessible contributors\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-21T22:35:32+00:00\n"
+"PO-Revision-Date: 2026-12-22T00:28:26+00:00\n"
 "POT-Creation-Date: 2026-12-21T21:43:30+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Project-Id-Version: WP LocalAccessible 1.0.0\n"
+"Project-Id-Version: LocalAccessible 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Emlebentommy/WP-LocalAccessible/issues\n"
-"X-Domain: wp-localaccessible\n"
+"X-Domain: localaccessible\n"
 
 #. Plugin Name of the plugin
-#: wp-localaccessible.php:3
-msgid "WP LocalAccessible"
-msgstr "WP LocalAccessible"
+#: localaccessible.php:3
+#: includes/class-wpla-admin.php:97
+msgid "LocalAccessible"
+msgstr "LocalAccessible"
 
 #. Plugin URI of the plugin
-#: wp-localaccessible.php:4
+#: localaccessible.php:4
 msgid "https://github.com/Emlebentommy/WP-LocalAccessible"
 msgstr "https://github.com/Emlebentommy/WP-LocalAccessible"
 
 #. Description of the plugin
-#: wp-localaccessible.php:5
+#: localaccessible.php:5
 msgid "Local display and reading aids for visitors – no cookies, no external requests, no tracking."
 msgstr "Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher – ohne Cookies, ohne externe Anfragen, ohne Tracking."
 
 #. Author of the plugin
-#: wp-localaccessible.php:9
-msgid "WP LocalAccessible contributors"
-msgstr "WP LocalAccessible contributors"
+#: localaccessible.php:9
+msgid "LocalAccessible contributors"
+msgstr "LocalAccessible contributors"
 
 #: includes/class-wpla-admin.php:96
-msgid "Accessibility widget (WP LocalAccessible)"
-msgstr "Widget für Anzeige- und Lesehilfen (WP LocalAccessible)"
-
-#: includes/class-wpla-admin.php:97
-msgid "LocalAccessible"
-msgstr "LocalAccessible"
+msgid "Accessibility widget (LocalAccessible)"
+msgstr "Widget für Anzeige- und Lesehilfen (LocalAccessible)"
 
 #: includes/class-wpla-admin.php:134
 msgid "Settings"
@@ -50,8 +47,8 @@ msgid "The settings have been imported."
 msgstr "Die Einstellungen wurden importiert."
 
 #: includes/class-wpla-admin.php:186
-msgid "The settings could not be imported. Please choose a JSON file exported by WP LocalAccessible (100 KB at most) or paste its content."
-msgstr "Die Einstellungen konnten nicht importiert werden. Bitte wählen Sie eine von WP LocalAccessible exportierte JSON-Datei (höchstens 100 KB) oder fügen Sie deren Inhalt ein."
+msgid "The settings could not be imported. Please choose a JSON file exported by LocalAccessible (100 KB at most) or paste its content."
+msgstr "Die Einstellungen konnten nicht importiert werden. Bitte wähle eine von LocalAccessible exportierte JSON-Datei (höchstens 100 KB) oder füge deren Inhalt ein."
 
 #: includes/class-wpla-admin.php:187
 msgid "All settings have been reset to their defaults."
@@ -60,7 +57,7 @@ msgstr "Alle Einstellungen wurden auf die Standardwerte zurückgesetzt."
 #: includes/class-wpla-admin.php:208
 #: includes/class-wpla-admin.php:846
 msgid "Sorry, you are not allowed to manage these settings."
-msgstr "Sie haben keine Berechtigung, diese Einstellungen zu verwalten."
+msgstr "Du hast keine Berechtigung, diese Einstellungen zu verwalten."
 
 #: includes/class-wpla-admin.php:661
 msgid "— No page —"
@@ -204,7 +201,7 @@ msgstr "Willkommen auf unserer Website"
 
 #: includes/class-wpla-admin.php:1064
 msgid "This is sample content for the preview. Open the panel and try the display and reading aids: they change this page in the same way as your website."
-msgstr "Dies ist Beispielinhalt für die Vorschau. Öffnen Sie das Panel und probieren Sie die Anzeige- und Lesehilfen aus: Die Hilfen verändern diese Seite genauso wie Ihre Website."
+msgstr "Dies ist Beispielinhalt für die Vorschau. Öffne das Panel und probiere die Anzeige- und Lesehilfen aus: Die Hilfen verändern diese Seite genauso wie deine Website."
 
 #: includes/class-wpla-admin.php:1066
 msgid "Opening hours"
@@ -661,8 +658,8 @@ msgid "Sliders"
 msgstr "Schieberegler"
 
 #: includes/class-wpla-privacy.php:43
-msgid "WP LocalAccessible offers visitors optional display and reading aids. It sets no cookies, loads nothing from other servers and sends no data to your server or to third parties. The suggested text below matches the current settings of the plugin; review it whenever you change them. Technical details: the settings are stored under the key “wpla_prefs_v1”, a hidden button under “wpla_hidden_v1”, both in the Web Storage of the visitor’s browser."
-msgstr "WP LocalAccessible bietet Besuchenden optionale Anzeige- und Lesehilfen. Das Plugin setzt keine Cookies, lädt nichts von anderen Servern und sendet keine Daten an den Server der Website oder an Dritte. Der folgende Textvorschlag passt zu den aktuellen Einstellungen des Plugins; bitte nach jeder Änderung der Einstellungen prüfen. Technische Details: Die Einstellungen werden unter dem Schlüssel „wpla_prefs_v1“ gespeichert, eine ausgeblendete Schaltfläche unter „wpla_hidden_v1“, beides im Web Storage des Browsers der Besuchenden."
+msgid "LocalAccessible offers visitors optional display and reading aids. It sets no cookies, loads nothing from other servers and sends no data to your server or to third parties. The suggested text below matches the current settings of the plugin; review it whenever you change them. Technical details: the settings are stored under the key “wpla_prefs_v1”, a hidden button under “wpla_hidden_v1”, both in the Web Storage of the visitor’s browser."
+msgstr "LocalAccessible bietet Besuchenden optionale Anzeige- und Lesehilfen. Das Plugin setzt keine Cookies, lädt nichts von anderen Servern und sendet keine Daten an den Server der Website oder an Dritte. Der folgende Textvorschlag passt zu den aktuellen Einstellungen des Plugins; bitte nach jeder Änderung der Einstellungen prüfen. Technische Details: Die Einstellungen werden unter dem Schlüssel „wpla_prefs_v1“ gespeichert, eine ausgeblendete Schaltfläche unter „wpla_hidden_v1“, beides im Web Storage des Browsers der Besuchenden."
 
 #: includes/class-wpla-privacy.php:44
 msgid "Suggested text:"
@@ -1139,7 +1136,7 @@ msgstr "Anzeige- und Lesehilfen – kein Reparaturwerkzeug."
 
 #: includes/views/admin-page.php:37
 msgid "The widget offers your visitors optional display and reading aids. It does not make your website accessible or legally compliant. Please test your website and remove barriers in the website itself."
-msgstr "Das Widget bietet Ihren Besuchenden optionale Anzeige- und Lesehilfen. Es behebt keine Barrieren Ihrer Website und garantiert keine rechtliche Konformität. Bitte testen Sie Ihre Website selbst und beseitigen Sie Barrieren in der Website selbst."
+msgstr "Das Widget bietet deinen Besuchenden optionale Anzeige- und Lesehilfen. Es behebt keine Barrieren deiner Website und garantiert keine rechtliche Konformität. Bitte teste deine Website selbst und beseitige Barrieren in der Website selbst."
 
 #: includes/views/admin-page.php:39
 msgid "Dismiss this notice"
@@ -1409,7 +1406,7 @@ msgstr "Animationen sind immer ausgeschaltet, wenn das System der Besuchenden re
 
 #: includes/views/admin-page.php:296
 msgid "Choose the functions visitors can use. They appear in the panel grouped by these categories, in this order."
-msgstr "Wählen Sie die Funktionen, die Besuchende nutzen können. Die Funktionen erscheinen im Panel nach diesen Kategorien gruppiert, in dieser Reihenfolge."
+msgstr "Wähle die Funktionen, die Besuchende nutzen können. Die Funktionen erscheinen im Panel nach diesen Kategorien gruppiert, in dieser Reihenfolge."
 
 #: includes/views/admin-page.php:313
 msgid "Select all"
@@ -1425,7 +1422,7 @@ msgstr "Vorlesen verwendet nur Stimmen, die auf dem Gerät der Besuchenden insta
 
 #: includes/views/admin-page.php:340
 msgid "Profiles switch on several functions with one click. Visitors can still change every single setting. Functions you have switched off are left out of a profile; a profile without any remaining function is not shown."
-msgstr "Profile schalten mit einem Klick mehrere Funktionen ein. Besuchende können weiterhin jede einzelne Einstellung ändern. Funktionen, die Sie ausgeschaltet haben, werden in einem Profil weggelassen; ein Profil ohne verbleibende Funktion wird nicht angezeigt."
+msgstr "Profile schalten mit einem Klick mehrere Funktionen ein. Besuchende können weiterhin jede einzelne Einstellung ändern. Funktionen, die du ausgeschaltet hast, werden in einem Profil weggelassen; ein Profil ohne verbleibende Funktion wird nicht angezeigt."
 
 #: includes/views/admin-page.php:343
 msgid "Profiles shown in the panel"
@@ -1475,7 +1472,7 @@ msgstr "Im Panel verlinkt als „Erklärung zur Barrierefreiheit“."
 
 #: includes/views/admin-page.php:414
 msgid "There are no published pages yet. Enter the address of your accessibility statement below."
-msgstr "Es gibt noch keine veröffentlichten Seiten. Geben Sie unten die Adresse Ihrer Erklärung zur Barrierefreiheit ein."
+msgstr "Es gibt noch keine veröffentlichten Seiten. Gib unten die Adresse deiner Erklärung zur Barrierefreiheit ein."
 
 #: includes/views/admin-page.php:421
 msgid "Accessibility statement (address)"
@@ -1519,7 +1516,7 @@ msgstr "Die Schaltfläche bleibt ausgeblendet, bis Besuchende den Browser-Tab sc
 
 #: includes/views/admin-page.php:475
 msgid "Please link the accessibility statement, the feedback option and your Easy-to-read and sign-language content outside the widget as well, e.g. in the footer, so that everyone can reach them."
-msgstr "Bitte verlinken Sie die Erklärung zur Barrierefreiheit, die Feedback-Möglichkeit sowie Inhalte in Leichter Sprache und Gebärdensprache auch außerhalb des Widgets, z. B. im Footer, damit alle sie erreichen können."
+msgstr "Bitte verlinke die Erklärung zur Barrierefreiheit, die Feedback-Möglichkeit sowie Inhalte in Leichter Sprache und Gebärdensprache auch außerhalb des Widgets, z. B. im Footer, damit alle sie erreichen können."
 
 #: includes/views/admin-page.php:488
 msgid "Excluded areas (CSS selectors)"
@@ -1527,7 +1524,7 @@ msgstr "Ausgeschlossene Bereiche (CSS-Selektoren)"
 
 #: includes/views/admin-page.php:490
 msgid "Comma-separated CSS selectors, e.g. <code>.site-logo, #map</code>. The adjustments leave matching elements and their content unchanged. You can also add the attribute <code>data-wpla-ignore</code> to an element."
-msgstr "Durch Kommas getrennte CSS-Selektoren, z. B. <code>.site-logo, #map</code>. Die Anpassungen lassen passende Elemente und deren Inhalt unverändert. Sie können einem Element auch das Attribut <code>data-wpla-ignore</code> hinzufügen."
+msgstr "Durch Kommas getrennte CSS-Selektoren, z. B. <code>.site-logo, #map</code>. Die Anpassungen lassen passende Elemente und deren Inhalt unverändert. Du kannst einem Element auch das Attribut <code>data-wpla-ignore</code> hinzufügen."
 
 #: includes/views/admin-page.php:499
 msgid "Uninstall"
@@ -1563,8 +1560,8 @@ msgid "Import settings"
 msgstr "Einstellungen importieren"
 
 #: includes/views/admin-page.php:519
-msgid "Choose a JSON file exported by WP LocalAccessible or paste its content (100 KB at most). Settings missing in the file get their default value."
-msgstr "Eine von WP LocalAccessible exportierte JSON-Datei auswählen oder ihren Inhalt einfügen (höchstens 100 KB). Fehlende Einstellungen erhalten ihren Standardwert."
+msgid "Choose a JSON file exported by LocalAccessible or paste its content (100 KB at most). Settings missing in the file get their default value."
+msgstr "Eine von LocalAccessible exportierte JSON-Datei auswählen oder ihren Inhalt einfügen (höchstens 100 KB). Fehlende Einstellungen erhalten ihren Standardwert."
 
 #: includes/views/admin-page.php:521
 msgid "Settings file (.json)"
@@ -1738,7 +1735,7 @@ msgstr "Sitzungsaufzeichnung und Heatmaps"
 
 #: includes/views/admin-page.php:641
 msgid "If such tools run on your website, they can record the classes the widget adds to the html element and thereby the adjustments a visitor uses. Please take this into account."
-msgstr "Laufen solche Werkzeuge auf der Website, können sie die Klassen aufzeichnen, die das Widget dem html-Element hinzufügt, und damit die von Besuchenden genutzten Anpassungen. Bitte berücksichtigen Sie das."
+msgstr "Laufen solche Werkzeuge auf der Website, können sie die Klassen aufzeichnen, die das Widget dem html-Element hinzufügt, und damit die von Besuchenden genutzten Anpassungen. Bitte berücksichtige das."
 
 #: includes/views/admin-page.php:644
 msgid "Legal assessment"
@@ -1746,7 +1743,7 @@ msgstr "Rechtliche Einschätzung"
 
 #: includes/views/admin-page.php:645
 msgid "Storing the settings in the browser is meant to be strictly necessary for the function the visitor explicitly requests (e.g. § 25 (2) no. 2 TDDDG in Germany, Art. 5 (3) ePrivacy Directive). The mode “Always remember on the visitor’s device” keeps settings longer without asking. This is not legal advice – please check your situation yourself."
-msgstr "Die Speicherung der Einstellungen im Browser soll für die von den Besuchenden ausdrücklich gewünschte Funktion unbedingt erforderlich sein (z. B. § 25 Abs. 2 Nr. 2 TDDDG in Deutschland, Art. 5 Abs. 3 ePrivacy-Richtlinie). Der Modus „Immer auf dem Gerät der Besuchenden merken“ hält Einstellungen länger, ohne zu fragen. Das ist keine Rechtsberatung – bitte prüfen Sie Ihre Situation selbst."
+msgstr "Die Speicherung der Einstellungen im Browser soll für die von den Besuchenden ausdrücklich gewünschte Funktion unbedingt erforderlich sein (z. B. § 25 Abs. 2 Nr. 2 TDDDG in Deutschland, Art. 5 Abs. 3 ePrivacy-Richtlinie). Der Modus „Immer auf dem Gerät der Besuchenden merken“ hält Einstellungen länger, ohne zu fragen. Das ist keine Rechtsberatung – bitte prüfe deine Situation selbst."
 
 #. translators: %s: link to the privacy policy guide of WordPress.
 #: includes/views/admin-page.php:653

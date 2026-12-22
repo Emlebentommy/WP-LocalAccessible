@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – core engine.
+ * LocalAccessible – core engine.
  *
  * Loaded synchronously in <head> (before the first paint). It
  * - reads the JSON configuration printed by PHP (`#wpla-config`),
@@ -14,7 +14,7 @@
  * keys are read or written, and nothing is written before the visitor changes
  * a setting. When every setting is back to its default the key is removed.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  * @since   1.0.0
  */
 ( function ( window, document ) {
@@ -368,7 +368,7 @@
 	function warn( error ) {
 		const instance = window.WPLA;
 		if ( instance && instance.debug && window.console ) {
-			window.console.warn( '[WP LocalAccessible]', error );
+			window.console.warn( '[LocalAccessible]', error );
 		}
 	}
 

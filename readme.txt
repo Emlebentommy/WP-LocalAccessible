@@ -1,5 +1,5 @@
-=== WP LocalAccessible ===
-Contributors: wplocalaccessible
+=== LocalAccessible ===
+Contributors: your-wordpress-org-username
 Tags: accessibility, a11y, readability, privacy, gdpr
 Requires at least: 6.0
 Tested up to: 7.2
@@ -12,7 +12,7 @@ Display and reading aids for your visitors. Runs entirely in the browser: no coo
 
 == Description ==
 
-WP LocalAccessible adds a button and a panel to your website. Visitors use it to adjust how the site is displayed: larger text, more spacing, other contrasts, reading aids, read aloud and a few navigation aids. Everything is calculated in the visitor's browser. The plugin sets no cookies, makes no requests to other servers and has no tracking. Fonts and icons ship with the plugin.
+LocalAccessible adds a button and a panel to your website. Visitors use it to adjust how the site is displayed: larger text, more spacing, other contrasts, reading aids, read aloud and a few navigation aids. Everything is calculated in the visitor's browser. The plugin sets no cookies, makes no requests to other servers and has no tracking. Fonts and icons ship with the plugin.
 
 **What the plugin does not do:** it complements an accessible website, it does not replace one. It does not change your HTML, does not add alternative texts or ARIA attributes and does not check your site. It makes no statement about whether your website meets legal requirements or standards. Please test your website with the widget switched off, using a keyboard, a screen reader and zoom.
 
@@ -83,15 +83,17 @@ Documentation and source: https://github.com/Emlebentommy/WP-LocalAccessible
 
 The source language is English. German (informal and formal) is included.
 
-= Licenses =
+= Licenses and credits =
 
-The plugin is licensed under GPL-2.0-or-later. The fonts OpenDyslexic and Atkinson Hyperlegible are licensed under the SIL Open Font License 1.1; the license texts are in `assets/fonts/`.
+The plugin is licensed under the GPLv2 or later. Bundled fonts, each licensed under the SIL Open Font License 1.1 (license texts in `assets/fonts/`):
+
+* OpenDyslexic, copyright Abbie Gonzalez
+* Atkinson Hyperlegible, copyright Braille Institute of America, Inc.
 
 == Installation ==
 
-1. Download the ready-to-install ZIP: https://github.com/Emlebentommy/WP-LocalAccessible/raw/main/dist/wp-localaccessible.zip
-2. In WordPress, go to Plugins > Add New > Upload Plugin, choose the ZIP, install and activate it.
-3. The settings are under Settings > LocalAccessible.
+1. In WordPress, go to Plugins > Add New, search for "LocalAccessible", install and activate it. Alternatively upload the plugin ZIP under Plugins > Add New > Upload Plugin.
+2. Open Settings > LocalAccessible and review the options. Test mode shows the widget to administrators only, which is useful for a first try.
 
 Requirements: WordPress 6.0 or later, PHP 7.4 or later.
 
@@ -131,9 +133,11 @@ It was tested with Twenty Twenty-Five, Twenty Twenty-One, Astra, GeneratePress, 
 
 == Screenshots ==
 
-1. The open panel on a desktop screen.
-2. The open panel on a smartphone.
-3. The settings page with the Design tab and live preview.
+1. The panel with profiles and display aids, opened on a desktop screen.
+2. The panel as a full-screen sheet on a smartphone.
+3. Larger text, dark contrast and highlighted links applied to a page.
+4. The page structure view with headings, page regions and links.
+5. The settings page with the Design tab and the live preview.
 
 == Changelog ==
 

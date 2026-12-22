@@ -1,8 +1,8 @@
 {
-  "name": "wp-localaccessible",
+  "name": "localaccessible",
   "version": "1.0.0",
   "private": true,
-  "description": "Development tooling for the WP LocalAccessible WordPress plugin (not shipped with the plugin).",
+  "description": "Development tooling for the LocalAccessible WordPress plugin (not shipped with the plugin).",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "test:static": "bash tests/check-local.sh",

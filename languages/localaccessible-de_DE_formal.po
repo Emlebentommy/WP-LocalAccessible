@@ -1,1840 +1,1836 @@
-# Copyright (C) 2026 WP LocalAccessible contributors
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: WP LocalAccessible\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de_DE_formal\n"
+"Language-Team: LocalAccessible\n"
+"Last-Translator: LocalAccessible contributors\n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T22:35:32+00:00\n"
-"Project-Id-Version: WP LocalAccessible 1.0.0\n"
+"PO-Revision-Date: 2026-12-22T00:28:26+00:00\n"
+"POT-Creation-Date: 2026-12-21T21:43:30+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: LocalAccessible 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Emlebentommy/WP-LocalAccessible/issues\n"
-"X-Domain: wp-localaccessible\n"
-"X-Generator: WP-CLI 3.0.1\n"
+"X-Domain: localaccessible\n"
 
 #. Plugin Name of the plugin
-#: wp-localaccessible.php:3
-msgid "WP LocalAccessible"
-msgstr ""
-
-#. Plugin URI of the plugin
-#: wp-localaccessible.php:4
-msgid "https://github.com/Emlebentommy/WP-LocalAccessible"
-msgstr ""
-
-#. Description of the plugin
-#: wp-localaccessible.php:5
-msgid "Local display and reading aids for visitors – no cookies, no external requests, no tracking."
-msgstr ""
-
-#. Author of the plugin
-#: wp-localaccessible.php:9
-msgid "WP LocalAccessible contributors"
-msgstr ""
-
-#: includes/class-wpla-admin.php:96
-msgid "Accessibility widget (WP LocalAccessible)"
-msgstr ""
-
+#: localaccessible.php:3
 #: includes/class-wpla-admin.php:97
 msgid "LocalAccessible"
-msgstr ""
+msgstr "LocalAccessible"
+
+#. Plugin URI of the plugin
+#: localaccessible.php:4
+msgid "https://github.com/Emlebentommy/WP-LocalAccessible"
+msgstr "https://github.com/Emlebentommy/WP-LocalAccessible"
+
+#. Description of the plugin
+#: localaccessible.php:5
+msgid "Local display and reading aids for visitors – no cookies, no external requests, no tracking."
+msgstr "Lokale Anzeige- und Lesehilfen für Besucherinnen und Besucher – ohne Cookies, ohne externe Anfragen, ohne Tracking."
+
+#. Author of the plugin
+#: localaccessible.php:9
+msgid "LocalAccessible contributors"
+msgstr "LocalAccessible contributors"
+
+#: includes/class-wpla-admin.php:96
+msgid "Accessibility widget (LocalAccessible)"
+msgstr "Widget für Anzeige- und Lesehilfen (LocalAccessible)"
 
 #: includes/class-wpla-admin.php:134
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 #: includes/class-wpla-admin.php:185
 msgid "The settings have been imported."
-msgstr ""
+msgstr "Die Einstellungen wurden importiert."
 
 #: includes/class-wpla-admin.php:186
-msgid "The settings could not be imported. Please choose a JSON file exported by WP LocalAccessible (100 KB at most) or paste its content."
-msgstr ""
+msgid "The settings could not be imported. Please choose a JSON file exported by LocalAccessible (100 KB at most) or paste its content."
+msgstr "Die Einstellungen konnten nicht importiert werden. Bitte wählen Sie eine von LocalAccessible exportierte JSON-Datei (höchstens 100 KB) oder fügen Sie deren Inhalt ein."
 
 #: includes/class-wpla-admin.php:187
 msgid "All settings have been reset to their defaults."
-msgstr ""
+msgstr "Alle Einstellungen wurden auf die Standardwerte zurückgesetzt."
 
 #: includes/class-wpla-admin.php:208
 #: includes/class-wpla-admin.php:846
 msgid "Sorry, you are not allowed to manage these settings."
-msgstr ""
+msgstr "Sie haben keine Berechtigung, diese Einstellungen zu verwalten."
 
 #: includes/class-wpla-admin.php:661
 msgid "— No page —"
-msgstr ""
+msgstr "— Keine Seite —"
 
 #. translators: %s: number of days.
 #: includes/class-wpla-admin.php:765
 #, php-format
 msgid "%s day after the last change"
 msgid_plural "%s days after the last change"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%s Tag nach der letzten Änderung"
+msgstr[1] "%s Tage nach der letzten Änderung"
 
 #: includes/class-wpla-admin.php:771
 msgid "sessionStorage"
-msgstr ""
+msgstr "sessionStorage"
 
 #: includes/class-wpla-admin.php:772
 msgid "Until the visitor closes the browser tab."
-msgstr ""
+msgstr "Bis zum Schließen des Browser-Tabs."
 
 #: includes/class-wpla-admin.php:776
 msgid "localStorage"
-msgstr ""
+msgstr "localStorage"
 
 #: includes/class-wpla-admin.php:781
 msgid "None – the settings are only kept in memory."
-msgstr ""
+msgstr "Keine – die Einstellungen werden nur im Arbeitsspeicher gehalten."
 
 #: includes/class-wpla-admin.php:782
 msgid "Until the visitor opens another page."
-msgstr ""
+msgstr "Bis zum Aufruf einer anderen Seite."
 
 #: includes/class-wpla-admin.php:786
 msgid "sessionStorage; localStorage only after the visitor ticks “Remember my settings on this device”."
-msgstr ""
+msgstr "sessionStorage; localStorage nur, wenn „Einstellungen auf diesem Gerät merken“ angehakt wird."
 
 #. translators: %s: storage period, e.g. "30 days after the last change".
 #: includes/class-wpla-admin.php:788
 #, php-format
 msgid "Until the visitor closes the browser tab; remembered settings: %s."
-msgstr ""
+msgstr "Bis zum Schließen des Browser-Tabs; gemerkte Einstellungen: %s."
 
 #: includes/class-wpla-admin.php:805
 msgid "Pass"
-msgstr ""
+msgstr "Bestanden"
 
 #: includes/class-wpla-admin.php:806
 msgid "Fail"
-msgstr ""
+msgstr "Nicht bestanden"
 
 #. translators: 1: what was checked, 2: measured contrast ratio, e.g. "4.52:1", 3: "Pass" or "Fail", 4: required contrast ratio, e.g. "3:1".
 #: includes/class-wpla-admin.php:808
 #, php-format
 msgid "%1$s: %2$s – %3$s (required: %4$s)"
-msgstr ""
+msgstr "%1$s: %2$s – %3$s (erforderlich: %4$s)"
 
 #: includes/class-wpla-admin.php:809
 msgid "Icon on the button color"
-msgstr ""
+msgstr "Symbol auf der Schaltflächenfarbe"
 
 #: includes/class-wpla-admin.php:810
 msgid "Icon and text on the button color"
-msgstr ""
+msgstr "Symbol und Text auf der Schaltflächenfarbe"
 
 #: includes/class-wpla-admin.php:811
 msgid "Button color on the light panel"
-msgstr ""
+msgstr "Schaltflächenfarbe auf dem hellen Panel"
 
 #: includes/class-wpla-admin.php:812
 msgid "Button color on the dark panel"
-msgstr ""
+msgstr "Schaltflächenfarbe auf dem dunklen Panel"
 
 #: includes/class-wpla-admin.php:813
 msgid "Reset all settings to their defaults? This cannot be undone."
-msgstr ""
+msgstr "Alle Einstellungen auf die Standardwerte zurücksetzen? Das lässt sich nicht rückgängig machen."
 
 #. translators: %s: name of a category of functions.
 #: includes/class-wpla-admin.php:815
 #, php-format
 msgid "All functions in “%s” are selected."
-msgstr ""
+msgstr "Alle Funktionen in „%s“ sind ausgewählt."
 
 #. translators: %s: name of a category of functions.
 #: includes/class-wpla-admin.php:817
 #, php-format
 msgid "All functions in “%s” are deselected."
-msgstr ""
+msgstr "Alle Funktionen in „%s“ sind abgewählt."
 
 #: includes/class-wpla-admin.php:818
 #: includes/views/admin-page.php:364
 msgid "(switched off)"
-msgstr ""
+msgstr "(ausgeschaltet)"
 
 #: includes/class-wpla-admin.php:819
 msgid "The widget is switched off: visitors do not see it."
-msgstr ""
+msgstr "Das Widget ist ausgeschaltet: Besuchende sehen es nicht."
 
 #: includes/class-wpla-admin.php:820
 msgid "Test mode is on: only administrators see the widget."
-msgstr ""
+msgstr "Der Testmodus ist aktiv: Nur Administratoren sehen das Widget."
 
 #: includes/class-wpla-admin.php:821
 msgid "The button is hidden at this screen size."
-msgstr ""
+msgstr "Die Schaltfläche ist bei dieser Bildschirmgröße ausgeblendet."
 
 #. translators: %s: scale in percent, e.g. "62 %".
 #: includes/class-wpla-admin.php:823
 #, php-format
 msgid "Shown at %s of the actual size."
-msgstr ""
+msgstr "Angezeigt in %s der tatsächlichen Größe."
 
 #: includes/class-wpla-admin.php:824
 msgid "Preview"
-msgstr ""
+msgstr "Vorschau"
 
 #: includes/class-wpla-admin.php:1047
 msgid "Sample website"
-msgstr ""
+msgstr "Beispielwebsite"
 
 #: includes/class-wpla-admin.php:1054
 msgid "Main menu"
-msgstr ""
+msgstr "Hauptmenü"
 
 #: includes/class-wpla-admin.php:1056
 msgid "Home"
-msgstr ""
+msgstr "Startseite"
 
 #: includes/class-wpla-admin.php:1057
 msgid "Services"
-msgstr ""
+msgstr "Leistungen"
 
 #: includes/class-wpla-admin.php:1058
 #: includes/class-wpla-admin.php:1071
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 #: includes/class-wpla-admin.php:1063
 msgid "Welcome to our website"
-msgstr ""
+msgstr "Willkommen auf unserer Website"
 
 #: includes/class-wpla-admin.php:1064
 msgid "This is sample content for the preview. Open the panel and try the display and reading aids: they change this page in the same way as your website."
-msgstr ""
+msgstr "Dies ist Beispielinhalt für die Vorschau. Öffnen Sie das Panel und probieren Sie die Anzeige- und Lesehilfen aus: Die Hilfen verändern diese Seite genauso wie Ihre Website."
 
 #: includes/class-wpla-admin.php:1066
 msgid "Opening hours"
-msgstr ""
+msgstr "Öffnungszeiten"
 
 #: includes/class-wpla-admin.php:1068
 msgid "Monday to Friday: 9 am to 6 pm"
-msgstr ""
+msgstr "Montag bis Freitag: 9 bis 18 Uhr"
 
 #: includes/class-wpla-admin.php:1069
 msgid "Saturday: 10 am to 2 pm"
-msgstr ""
+msgstr "Samstag: 10 bis 14 Uhr"
 
 #: includes/class-wpla-admin.php:1072
 msgid "Do you have a question?"
-msgstr ""
+msgstr "Haben Sie eine Frage?"
 
 #: includes/class-wpla-admin.php:1072
 msgid "Send us a message"
-msgstr ""
+msgstr "Schreiben Sie uns eine Nachricht"
 
 #: includes/class-wpla-admin.php:1072
 msgid "or call us – we are happy to help."
-msgstr ""
+msgstr "oder rufen Sie uns an – wir helfen gern weiter."
 
 #: includes/class-wpla-admin.php:1074
 msgid "Email address"
-msgstr ""
+msgstr "E-Mail-Adresse"
 
 #: includes/class-wpla-admin.php:1076
 msgid "Subscribe to the newsletter"
-msgstr ""
+msgstr "Newsletter abonnieren"
 
 #: includes/class-wpla-admin.php:1080
 msgid "Legal notice"
-msgstr ""
+msgstr "Impressum"
 
 #: includes/class-wpla-admin.php:1080
 msgid "Privacy policy"
-msgstr ""
+msgstr "Datenschutzerklärung"
 
 #: includes/class-wpla-frontend.php:265
 #: includes/class-wpla-frontend.php:403
 #: includes/views/admin-page.php:214
 #: includes/views/admin-page.php:216
 msgid "Adjust display"
-msgstr ""
+msgstr "Darstellung anpassen"
 
 #: includes/class-wpla-frontend.php:401
 #: includes/class-wpla-frontend.php:402
 #: includes/views/admin-page.php:389
 #: includes/views/admin-page.php:391
 msgid "Display and reading aids"
-msgstr ""
+msgstr "Anzeige- und Lesehilfen"
 
 #: includes/class-wpla-frontend.php:404
 msgid "Close"
-msgstr ""
+msgstr "Schließen"
 
 #: includes/class-wpla-frontend.php:405
 msgid "Reset all settings"
-msgstr ""
+msgstr "Alle Einstellungen zurücksetzen"
 
 #: includes/class-wpla-frontend.php:406
 msgid "All settings have been reset."
-msgstr ""
+msgstr "Alle Einstellungen wurden zurückgesetzt."
 
 #: includes/class-wpla-frontend.php:407
 #: includes/views/admin-page.php:24
 msgid "Profiles"
-msgstr ""
+msgstr "Profile"
 
 #: includes/class-wpla-frontend.php:408
 #: includes/class-wpla-settings.php:898
 msgid "Text and readability"
-msgstr ""
+msgstr "Text und Lesbarkeit"
 
 #: includes/class-wpla-frontend.php:409
 #: includes/class-wpla-settings.php:899
 msgid "Colors and contrast"
-msgstr ""
+msgstr "Farben und Kontrast"
 
 #: includes/class-wpla-frontend.php:410
 #: includes/class-wpla-settings.php:900
 msgid "Orientation and navigation"
-msgstr ""
+msgstr "Orientierung und Bedienung"
 
 #: includes/class-wpla-frontend.php:411
 msgid "On"
-msgstr ""
+msgstr "An"
 
 #: includes/class-wpla-frontend.php:412
 msgid "Off"
-msgstr ""
+msgstr "Aus"
 
 #. translators: 1: current level, 2: number of levels.
 #: includes/class-wpla-frontend.php:414
 #, php-format
 msgid "Level %1$s of %2$s"
-msgstr ""
+msgstr "Stufe %1$s von %2$s"
 
 #. translators: 1: name of a setting, 2: its new value.
 #: includes/class-wpla-frontend.php:416
 #, php-format
 msgid "%1$s: %2$s"
-msgstr ""
+msgstr "%1$s: %2$s"
 
 #. translators: %s: profile name.
 #: includes/class-wpla-frontend.php:418
 #, php-format
 msgid "Profile %s activated"
-msgstr ""
+msgstr "Profil „%s“ aktiviert"
 
 #. translators: %s: profile name.
 #: includes/class-wpla-frontend.php:420
 #, php-format
 msgid "Profile %s deactivated"
-msgstr ""
+msgstr "Profil „%s“ deaktiviert"
 
 #: includes/class-wpla-frontend.php:421
 msgid "Decrease text size"
-msgstr ""
+msgstr "Schrift verkleinern"
 
 #: includes/class-wpla-frontend.php:422
 msgid "Increase text size"
-msgstr ""
+msgstr "Schrift vergrößern"
 
 #: includes/class-wpla-frontend.php:423
 msgid "Accessibility statement"
-msgstr ""
+msgstr "Erklärung zur Barrierefreiheit"
 
 #: includes/class-wpla-frontend.php:424
 #: includes/views/admin-page.php:431
 msgid "Report a barrier"
-msgstr ""
+msgstr "Barriere melden"
 
 #: includes/class-wpla-frontend.php:425
 #: includes/views/admin-page.php:440
 msgid "Easy-to-read"
-msgstr ""
+msgstr "Leichte Sprache"
 
 #: includes/class-wpla-frontend.php:426
 #: includes/views/admin-page.php:450
 msgid "Sign language"
-msgstr ""
+msgstr "Gebärdensprache"
 
 #: includes/class-wpla-frontend.php:427
 #: includes/views/admin-page.php:466
 msgid "Hide button"
-msgstr ""
+msgstr "Schaltfläche ausblenden"
 
 #: includes/class-wpla-frontend.php:428
 msgid "The button is hidden until you close this browser tab."
-msgstr ""
+msgstr "Die Schaltfläche bleibt ausgeblendet, bis dieser Browser-Tab geschlossen wird."
 
 #. translators: %s: keyboard shortcut, e.g. "Alt + A".
 #: includes/class-wpla-frontend.php:430
 #, php-format
 msgid "Press %s to show it again."
-msgstr ""
+msgstr "Mit %s wird sie wieder eingeblendet."
 
 #. translators: %s: keyboard shortcut, e.g. "Alt + A".
 #: includes/class-wpla-frontend.php:432
 #, php-format
 msgid "Keyboard shortcut: %s"
-msgstr ""
+msgstr "Tastenkombination: %s"
 
 #. translators: %s: number of days (inserted by the front-end script).
 #: includes/class-wpla-frontend.php:434
 #, php-format
 msgid "Your settings are stored only in this browser (for %s day, no cookies) and are never sent anywhere. “Reset all settings” deletes them."
 msgid_plural "Your settings are stored only in this browser (for %s days, no cookies) and are never sent anywhere. “Reset all settings” deletes them."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Die Einstellungen werden nur in diesem Browser gespeichert (%s Tag, ohne Cookies) und nirgendwohin gesendet. „Alle Einstellungen zurücksetzen“ löscht sie."
+msgstr[1] "Die Einstellungen werden nur in diesem Browser gespeichert (%s Tage, ohne Cookies) und nirgendwohin gesendet. „Alle Einstellungen zurücksetzen“ löscht sie."
 
 #: includes/class-wpla-frontend.php:440
 msgid "Your settings are kept only in this browser until you close the tab. No cookies, nothing is sent anywhere."
-msgstr ""
+msgstr "Die Einstellungen werden nur bis zum Schließen des Tabs in diesem Browser gehalten. Keine Cookies, nichts wird irgendwohin gesendet."
 
 #: includes/class-wpla-frontend.php:441
 msgid "Your settings are not stored. No cookies, nothing is sent anywhere."
-msgstr ""
+msgstr "Die Einstellungen werden nicht gespeichert. Keine Cookies, nichts wird irgendwohin gesendet."
 
 #: includes/class-wpla-frontend.php:442
 msgid "Remember my settings on this device"
-msgstr ""
+msgstr "Einstellungen auf diesem Gerät merken"
 
 #. translators: %s: number of days (inserted by the front-end script).
 #: includes/class-wpla-frontend.php:444
 #, php-format
 msgid "Stores your choice only in this browser for %s day – no cookies, nothing is sent anywhere. “Reset all settings” deletes it."
 msgid_plural "Stores your choice only in this browser for %s days – no cookies, nothing is sent anywhere. “Reset all settings” deletes it."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Speichert die Auswahl nur in diesem Browser, für %s Tag – ohne Cookies, nichts wird irgendwohin gesendet. „Alle Einstellungen zurücksetzen“ löscht sie."
+msgstr[1] "Speichert die Auswahl nur in diesem Browser, für %s Tage – ohne Cookies, nichts wird irgendwohin gesendet. „Alle Einstellungen zurücksetzen“ löscht sie."
 
 #: includes/class-wpla-frontend.php:450
 msgid "Skip to content"
-msgstr ""
+msgstr "Zum Inhalt springen"
 
 #: includes/class-wpla-frontend.php:451
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #. translators: %s: level number.
 #: includes/class-wpla-frontend.php:453
 #, php-format
 msgid "Level %s"
-msgstr ""
+msgstr "Stufe %s"
 
 #: includes/class-wpla-frontend.php:454
 msgid "Your system’s high-contrast theme is active, so color adjustments are switched off."
-msgstr ""
+msgstr "Das Hochkontrast-Design des Systems ist aktiv, daher sind Farbanpassungen ausgeschaltet."
 
 #: includes/class-wpla-frontend.php:457
 #: includes/class-wpla-settings.php:720
 msgid "Page structure"
-msgstr ""
+msgstr "Seitenstruktur"
 
 #: includes/class-wpla-frontend.php:458
 msgid "Headings"
-msgstr ""
+msgstr "Überschriften"
 
 #: includes/class-wpla-frontend.php:459
 msgid "Page regions"
-msgstr ""
+msgstr "Seitenbereiche"
 
 #: includes/class-wpla-frontend.php:460
 msgid "Links"
-msgstr ""
+msgstr "Links"
 
 #: includes/class-wpla-frontend.php:461
 msgid "Nothing found on this page."
-msgstr ""
+msgstr "Auf dieser Seite wurde nichts gefunden."
 
 #: includes/class-wpla-frontend.php:462
 msgid "Back"
-msgstr ""
+msgstr "Zurück"
 
 #. translators: %s: heading level (1–6).
 #: includes/class-wpla-frontend.php:464
 #, php-format
 msgid "Heading level %s"
-msgstr ""
+msgstr "Überschrift Ebene %s"
 
 #: includes/class-wpla-frontend.php:465
 msgid "Header"
-msgstr ""
+msgstr "Kopfbereich"
 
 #: includes/class-wpla-frontend.php:466
 msgid "Navigation"
-msgstr ""
+msgstr "Navigation"
 
 #: includes/class-wpla-frontend.php:467
 msgid "Main content"
-msgstr ""
+msgstr "Hauptinhalt"
 
 #: includes/class-wpla-frontend.php:468
 msgid "Complementary content"
-msgstr ""
+msgstr "Ergänzender Inhalt"
 
 #: includes/class-wpla-frontend.php:469
 msgid "Footer"
-msgstr ""
+msgstr "Fußbereich"
 
 #: includes/class-wpla-frontend.php:470
 msgid "Search"
-msgstr ""
+msgstr "Suche"
 
 #: includes/class-wpla-frontend.php:471
 msgid "Form"
-msgstr ""
+msgstr "Formular"
 
 #: includes/class-wpla-frontend.php:472
 msgid "Region"
-msgstr ""
+msgstr "Bereich"
 
 #: includes/class-wpla-frontend.php:475
 msgid "Read aloud controls"
-msgstr ""
+msgstr "Steuerung für Vorlesen"
 
 #: includes/class-wpla-frontend.php:476
 msgid "Read page"
-msgstr ""
+msgstr "Seite vorlesen"
 
 #: includes/class-wpla-frontend.php:477
 msgid "Pause"
-msgstr ""
+msgstr "Pausieren"
 
 #: includes/class-wpla-frontend.php:478
 msgid "Resume"
-msgstr ""
+msgstr "Fortsetzen"
 
 #: includes/class-wpla-frontend.php:479
 msgid "Click on a text or select text to have it read aloud by your device’s voice."
-msgstr ""
+msgstr "Text anklicken oder markieren, um ihn mit der Stimme des Geräts vorlesen zu lassen."
 
 #: includes/class-wpla-frontend.php:480
 msgid "No voice is installed on this device for this language. For privacy reasons, online voices are not used."
-msgstr ""
+msgstr "Auf diesem Gerät ist für diese Sprache keine Stimme installiert. Aus Datenschutzgründen werden keine Online-Stimmen verwendet."
 
 #: includes/class-wpla-frontend.php:481
 msgid "Stop reading"
-msgstr ""
+msgstr "Vorlesen beenden"
 
 #: includes/class-wpla-frontend.php:482
 msgid "Reading aloud"
-msgstr ""
+msgstr "Wird vorgelesen"
 
 #: includes/class-wpla-frontend.php:485
 #: includes/class-wpla-settings.php:593
 msgid "Reading mode"
-msgstr ""
+msgstr "Lesemodus"
 
 #: includes/class-wpla-frontend.php:486
 msgid "Close reading mode"
-msgstr ""
+msgstr "Lesemodus schließen"
 
 #: includes/class-wpla-frontend.php:487
 msgid "No main content found."
-msgstr ""
+msgstr "Kein Hauptinhalt gefunden."
 
 #: includes/class-wpla-frontend.php:490
 msgid "Keys: H headings, M menus, F form fields, B buttons, G images, L links. Hold Shift to go backwards."
-msgstr ""
+msgstr "Tasten: H Überschriften, M Menüs, F Formularfelder, B Schaltflächen, G Bilder, L Links. Mit gedrückter Umschalttaste geht es rückwärts."
 
 #: includes/class-wpla-frontend.php:491
 msgid "No more elements of this type."
-msgstr ""
+msgstr "Keine weiteren Elemente dieser Art."
 
 #: includes/class-wpla-frontend.php:494
 msgid "Left aligned"
-msgstr ""
+msgstr "Linksbündig"
 
 #: includes/class-wpla-frontend.php:495
 msgid "Centered"
-msgstr ""
+msgstr "Zentriert"
 
 #: includes/class-wpla-frontend.php:496
 msgid "Right aligned"
-msgstr ""
+msgstr "Rechtsbündig"
 
 #: includes/class-wpla-frontend.php:497
 msgid "Dark contrast"
-msgstr ""
+msgstr "Dunkler Kontrast"
 
 #: includes/class-wpla-frontend.php:498
 msgid "Light contrast"
-msgstr ""
+msgstr "Heller Kontrast"
 
 #: includes/class-wpla-frontend.php:499
 msgid "High contrast"
-msgstr ""
+msgstr "Hoher Kontrast"
 
 #: includes/class-wpla-frontend.php:500
 msgid "Inverted colors"
-msgstr ""
+msgstr "Farben invertieren"
 
 #: includes/class-wpla-frontend.php:501
 msgid "Low saturation"
-msgstr ""
+msgstr "Geringe Sättigung"
 
 #: includes/class-wpla-frontend.php:502
 msgid "High saturation"
-msgstr ""
+msgstr "Hohe Sättigung"
 
 #: includes/class-wpla-frontend.php:503
 msgid "Monochrome"
-msgstr ""
+msgstr "Graustufen"
 
 #: includes/class-wpla-frontend.php:504
 msgid "Red weakness (protanopia)"
-msgstr ""
+msgstr "Rotschwäche (Protanopie)"
 
 #: includes/class-wpla-frontend.php:505
 msgid "Green weakness (deuteranopia)"
-msgstr ""
+msgstr "Grünschwäche (Deuteranopie)"
 
 #: includes/class-wpla-frontend.php:506
 msgid "Blue weakness (tritanopia)"
-msgstr ""
+msgstr "Blauschwäche (Tritanopie)"
 
 #: includes/class-wpla-frontend.php:507
 #: includes/class-wpla-frontend.php:514
 msgid "Black"
-msgstr ""
+msgstr "Schwarz"
 
 #: includes/class-wpla-frontend.php:508
 #: includes/class-wpla-frontend.php:515
 msgid "White"
-msgstr ""
+msgstr "Weiß"
 
 #: includes/class-wpla-frontend.php:509
 msgid "Readable font"
-msgstr ""
+msgstr "Gut lesbare Schrift"
 
 #: includes/class-wpla-frontend.php:510
 msgid "Dyslexia-friendly font"
-msgstr ""
+msgstr "Legasthenie-freundliche Schrift"
 
 #: includes/class-wpla-frontend.php:513
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 #: includes/class-wpla-frontend.php:516
 msgid "Dark blue"
-msgstr ""
+msgstr "Dunkelblau"
 
 #: includes/class-wpla-frontend.php:517
 msgid "Dark green"
-msgstr ""
+msgstr "Dunkelgrün"
 
 #: includes/class-wpla-frontend.php:518
 msgid "Dark red"
-msgstr ""
+msgstr "Dunkelrot"
 
 #: includes/class-wpla-frontend.php:519
 msgid "Yellow"
-msgstr ""
+msgstr "Gelb"
 
 #: includes/class-wpla-frontend.php:520
 msgid "Cream"
-msgstr ""
+msgstr "Creme"
 
 #: includes/class-wpla-frontend.php:521
 msgid "Light yellow"
-msgstr ""
+msgstr "Hellgelb"
 
 #: includes/class-wpla-frontend.php:522
 msgid "Light blue"
-msgstr ""
+msgstr "Hellblau"
 
 #: includes/class-wpla-frontend.php:523
 msgid "Light green"
-msgstr ""
+msgstr "Hellgrün"
 
 #: includes/class-wpla-frontend.php:524
 msgid "Dark gray"
-msgstr ""
+msgstr "Dunkelgrau"
 
 #: includes/class-wpla-icons.php:59
 msgid "Universal access"
-msgstr ""
+msgstr "Universeller Zugang"
 
 #: includes/class-wpla-icons.php:60
 msgid "Person"
-msgstr ""
+msgstr "Person"
 
 #: includes/class-wpla-icons.php:61
 msgid "Eye"
-msgstr ""
+msgstr "Auge"
 
 #: includes/class-wpla-icons.php:62
 msgid "Sliders"
-msgstr ""
+msgstr "Schieberegler"
 
 #: includes/class-wpla-privacy.php:43
-msgid "WP LocalAccessible offers visitors optional display and reading aids. It sets no cookies, loads nothing from other servers and sends no data to your server or to third parties. The suggested text below matches the current settings of the plugin; review it whenever you change them. Technical details: the settings are stored under the key “wpla_prefs_v1”, a hidden button under “wpla_hidden_v1”, both in the Web Storage of the visitor’s browser."
-msgstr ""
+msgid "LocalAccessible offers visitors optional display and reading aids. It sets no cookies, loads nothing from other servers and sends no data to your server or to third parties. The suggested text below matches the current settings of the plugin; review it whenever you change them. Technical details: the settings are stored under the key “wpla_prefs_v1”, a hidden button under “wpla_hidden_v1”, both in the Web Storage of the visitor’s browser."
+msgstr "LocalAccessible bietet Besuchenden optionale Anzeige- und Lesehilfen. Das Plugin setzt keine Cookies, lädt nichts von anderen Servern und sendet keine Daten an den Server der Website oder an Dritte. Der folgende Textvorschlag passt zu den aktuellen Einstellungen des Plugins; bitte nach jeder Änderung der Einstellungen prüfen. Technische Details: Die Einstellungen werden unter dem Schlüssel „wpla_prefs_v1“ gespeichert, eine ausgeblendete Schaltfläche unter „wpla_hidden_v1“, beides im Web Storage des Browsers der Besuchenden."
 
 #: includes/class-wpla-privacy.php:44
 msgid "Suggested text:"
-msgstr ""
+msgstr "Textvorschlag:"
 
 #: includes/class-wpla-privacy.php:45
 msgid "This website offers optional display and reading aids, for example larger text, stronger contrast or a reading guide. The settings you choose there are processed only in your browser. They are not transmitted to us or to third parties, no cookies are set and no usage statistics are collected."
-msgstr ""
+msgstr "Diese Website bietet optionale Anzeige- und Lesehilfen, zum Beispiel größere Schrift, stärkeren Kontrast oder ein Leselineal. Die dort gewählten Einstellungen werden ausschließlich im jeweiligen Browser verarbeitet. Diese werden weder an uns noch an Dritte übermittelt, es werden keine Cookies gesetzt und keine Nutzungsstatistiken erhoben."
 
 #. translators: %s: number of days.
 #: includes/class-wpla-privacy.php:51
 #, php-format
 msgid "Your settings are kept in the session storage of your browser and deleted when you close the browser tab. Only if you select “Remember my settings on this device” are they stored in the local storage of your browser instead, for %s day after your last change."
 msgid_plural "Your settings are kept in the session storage of your browser and deleted when you close the browser tab. Only if you select “Remember my settings on this device” are they stored in the local storage of your browser instead, for %s days after your last change."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Die Einstellungen werden im Session Storage des Browsers gehalten und beim Schließen des Browser-Tabs gelöscht. Nur wenn „Einstellungen auf diesem Gerät merken“ ausgewählt wird, werden sie stattdessen für %s Tag nach der letzten Änderung im Local Storage des Browsers gespeichert."
+msgstr[1] "Die Einstellungen werden im Session Storage des Browsers gehalten und beim Schließen des Browser-Tabs gelöscht. Nur wenn „Einstellungen auf diesem Gerät merken“ ausgewählt wird, werden sie stattdessen für %s Tage nach der letzten Änderung im Local Storage des Browsers gespeichert."
 
 #. translators: %s: number of days.
 #: includes/class-wpla-privacy.php:64
 #, php-format
 msgid "When you change a setting, your settings are stored in the local storage of your browser for %s day after your last change, so that they are still available on your next visit."
 msgid_plural "When you change a setting, your settings are stored in the local storage of your browser for %s days after your last change, so that they are still available on your next visit."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Wenn eine Einstellung geändert wird, werden die Einstellungen für %s Tag nach der letzten Änderung im Local Storage des Browsers gespeichert, damit sie beim nächsten Besuch weiterhin verfügbar sind."
+msgstr[1] "Wenn eine Einstellung geändert wird, werden die Einstellungen für %s Tage nach der letzten Änderung im Local Storage des Browsers gespeichert, damit sie beim nächsten Besuch weiterhin verfügbar sind."
 
 #: includes/class-wpla-privacy.php:75
 msgid "When you change a setting, your settings are kept in the session storage of your browser and deleted when you close the browser tab."
-msgstr ""
+msgstr "Wenn eine Einstellung geändert wird, werden die Einstellungen im Session Storage des Browsers gehalten und beim Schließen des Browser-Tabs gelöscht."
 
 #: includes/class-wpla-privacy.php:79
 msgid "Your settings are not stored; they are lost as soon as you leave or reload the page."
-msgstr ""
+msgstr "Die Einstellungen werden nicht gespeichert; sie gehen verloren, sobald die Seite verlassen oder neu geladen wird."
 
 #: includes/class-wpla-privacy.php:85
 msgid "If you hide the button of the display aids, this choice is kept in the session storage of your browser until you close the browser tab."
-msgstr ""
+msgstr "Wird die Schaltfläche der Anzeigehilfen ausgeblendet, bleibt diese Auswahl im Session Storage des Browsers erhalten, bis der Browser-Tab geschlossen wird."
 
 #: includes/class-wpla-privacy.php:87
 msgid "You can delete the stored settings at any time with “Reset all settings” in the panel of the display aids or by deleting the site data of this website in your browser."
-msgstr ""
+msgstr "Die gespeicherten Einstellungen lassen sich jederzeit mit „Alle Einstellungen zurücksetzen“ im Panel der Anzeige- und Lesehilfen oder durch Löschen der Websitedaten dieser Website im Browser entfernen."
 
 #: includes/class-wpla-privacy.php:92
 msgid "The read-aloud function uses only voices installed on your device. The text is not sent to online speech services."
-msgstr ""
+msgstr "Die Vorlesefunktion verwendet nur Stimmen, die auf dem Gerät installiert sind. Der Text wird nicht an Online-Sprachdienste gesendet."
 
 #: includes/class-wpla-settings.php:510
 msgid "Text size"
-msgstr ""
+msgstr "Schriftgröße"
 
 #: includes/class-wpla-settings.php:511
 msgid "Enlarges the text of the page in five steps, up to 200 %."
-msgstr ""
+msgstr "Vergrößert den Text der Seite in fünf Stufen bis auf 200 %."
 
 #: includes/class-wpla-settings.php:518
 msgid "Line height"
-msgstr ""
+msgstr "Zeilenabstand"
 
 #: includes/class-wpla-settings.php:519
 msgid "Increases the line height to 1.5, 1.75 or 2 times the font size and adds space after paragraphs."
-msgstr ""
+msgstr "Erhöht den Zeilenabstand auf das 1,5-, 1,75- oder 2-Fache der Schriftgröße und fügt Abstand nach Absätzen hinzu."
 
 #: includes/class-wpla-settings.php:526
 msgid "Letter spacing"
-msgstr ""
+msgstr "Zeichenabstand"
 
 #: includes/class-wpla-settings.php:527
 msgid "Increases the space between letters in three steps."
-msgstr ""
+msgstr "Vergrößert den Abstand zwischen den Buchstaben in drei Stufen."
 
 #: includes/class-wpla-settings.php:534
 msgid "Word spacing"
-msgstr ""
+msgstr "Wortabstand"
 
 #: includes/class-wpla-settings.php:535
 msgid "Increases the space between words in three steps."
-msgstr ""
+msgstr "Vergrößert den Abstand zwischen den Wörtern in drei Stufen."
 
 #: includes/class-wpla-settings.php:542
 msgid "Text alignment"
-msgstr ""
+msgstr "Textausrichtung"
 
 #: includes/class-wpla-settings.php:543
 msgid "Aligns the text of the page left, centered or right."
-msgstr ""
+msgstr "Richtet den Text der Seite linksbündig, zentriert oder rechtsbündig aus."
 
 #: includes/class-wpla-settings.php:550
 msgid "Bold text"
-msgstr ""
+msgstr "Fettschrift"
 
 #: includes/class-wpla-settings.php:551
 msgid "Shows the text of the page in a bold font weight."
-msgstr ""
+msgstr "Zeigt den Text der Seite in fetter Schrift."
 
 #: includes/class-wpla-settings.php:557
 msgid "Font"
-msgstr ""
+msgstr "Schriftart"
 
 #: includes/class-wpla-settings.php:558
 msgid "Switches the text to Atkinson Hyperlegible (readable font) or OpenDyslexic (dyslexia-friendly font); both fonts are bundled with the plugin and only load when chosen."
-msgstr ""
+msgstr "Stellt den Text auf Atkinson Hyperlegible (gut lesbare Schrift) oder OpenDyslexic (legasthenie-freundliche Schrift) um; beide Schriften sind im Plugin enthalten und werden nur bei Auswahl geladen."
 
 #: includes/class-wpla-settings.php:565
 msgid "Highlight links"
-msgstr ""
+msgstr "Links hervorheben"
 
 #: includes/class-wpla-settings.php:566
 msgid "Underlines links and marks them with a high-contrast outline so they stand out from the text."
-msgstr ""
+msgstr "Unterstreicht Links und umrandet sie kontrastreich, damit sie sich vom Text abheben."
 
 #: includes/class-wpla-settings.php:572
 msgid "Highlight headings"
-msgstr ""
+msgstr "Überschriften hervorheben"
 
 #: includes/class-wpla-settings.php:573
 msgid "Marks headings with a high-contrast outline to make the structure of the page easier to see."
-msgstr ""
+msgstr "Umrandet Überschriften kontrastreich, damit die Struktur der Seite leichter zu erkennen ist."
 
 #: includes/class-wpla-settings.php:579
 msgid "Text magnifier"
-msgstr ""
+msgstr "Textlupe"
 
 #: includes/class-wpla-settings.php:580
 msgid "Shows the text under the mouse pointer or keyboard focus in large print in a bar at the edge of the screen."
-msgstr ""
+msgstr "Zeigt den Text unter dem Mauszeiger oder Tastaturfokus in großer Schrift in einer Leiste am Bildschirmrand."
 
 #: includes/class-wpla-settings.php:586
 #: includes/views/admin-page.php:628
 msgid "Read aloud"
-msgstr ""
+msgstr "Vorlesen"
 
 #: includes/class-wpla-settings.php:587
 msgid "Reads clicked or selected text aloud with a voice installed on the visitor’s device; online voices are never used, so the function is unavailable on devices without a local voice."
-msgstr ""
+msgstr "Liest angeklickten oder markierten Text mit einer Stimme vor, die auf dem Gerät der Besuchenden installiert ist; Online-Stimmen werden nie verwendet, daher ist die Funktion auf Geräten ohne lokale Stimme nicht verfügbar."
 
 #: includes/class-wpla-settings.php:594
 msgid "Opens the main content of the page in a simplified view without layout, menus or sidebars."
-msgstr ""
+msgstr "Öffnet den Hauptinhalt der Seite in einer vereinfachten Ansicht ohne Layout, Menüs oder Seitenleisten."
 
 #: includes/class-wpla-settings.php:600
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrast"
 
 #: includes/class-wpla-settings.php:601
 msgid "Switches the page to dark, light or high contrast or inverts its colors."
-msgstr ""
+msgstr "Schaltet die Seite auf dunklen, hellen oder hohen Kontrast um oder invertiert ihre Farben."
 
 #: includes/class-wpla-settings.php:608
 msgid "Saturation"
-msgstr ""
+msgstr "Sättigung"
 
 #: includes/class-wpla-settings.php:609
 msgid "Reduces or increases the color saturation or shows the page in black and white."
-msgstr ""
+msgstr "Verringert oder erhöht die Farbsättigung oder zeigt die Seite in Graustufen."
 
 #: includes/class-wpla-settings.php:616
 msgid "Color vision filter"
-msgstr ""
+msgstr "Farbfilter bei Farbsehschwäche"
 
 #: includes/class-wpla-settings.php:617
 msgid "Applies a color filter that can make some color combinations easier to tell apart for visitors with a red, green or blue color weakness."
-msgstr ""
+msgstr "Wendet einen Farbfilter an, der Besuchenden mit Rot-, Grün- oder Blauschwäche manche Farbkombinationen leichter unterscheidbar machen kann."
 
 #: includes/class-wpla-settings.php:624
 msgid "Blue light filter"
-msgstr ""
+msgstr "Blaulichtfilter"
 
 #: includes/class-wpla-settings.php:625
 msgid "Gives the page a warm, yellowish tint in three strengths, similar to the night mode of many devices."
-msgstr ""
+msgstr "Gibt der Seite in drei Stärken einen warmen, gelblichen Farbton, ähnlich dem Nachtmodus vieler Geräte."
 
 #: includes/class-wpla-settings.php:632
 msgid "Text color"
-msgstr ""
+msgstr "Textfarbe"
 
 #: includes/class-wpla-settings.php:633
 msgid "Lets visitors choose the text color from a fixed palette."
-msgstr ""
+msgstr "Lässt Besuchende die Textfarbe aus einer festen Palette wählen."
 
 #: includes/class-wpla-settings.php:640
 msgid "Heading color"
-msgstr ""
+msgstr "Überschriftenfarbe"
 
 #: includes/class-wpla-settings.php:641
 msgid "Lets visitors choose the heading color from a fixed palette."
-msgstr ""
+msgstr "Lässt Besuchende die Überschriftenfarbe aus einer festen Palette wählen."
 
 #: includes/class-wpla-settings.php:648
 msgid "Background color"
-msgstr ""
+msgstr "Hintergrundfarbe"
 
 #: includes/class-wpla-settings.php:649
 msgid "Lets visitors choose the background color from a fixed palette."
-msgstr ""
+msgstr "Lässt Besuchende die Hintergrundfarbe aus einer festen Palette wählen."
 
 #: includes/class-wpla-settings.php:656
 msgid "Reading guide"
-msgstr ""
+msgstr "Leselineal"
 
 #: includes/class-wpla-settings.php:657
 msgid "Shows a horizontal bar that follows the mouse pointer or keyboard focus to help keep the place while reading."
-msgstr ""
+msgstr "Zeigt einen waagerechten Balken, der dem Mauszeiger oder Tastaturfokus folgt und hilft, beim Lesen die Zeile zu halten."
 
 #: includes/class-wpla-settings.php:663
 msgid "Reading mask"
-msgstr ""
+msgstr "Lesemaske"
 
 #: includes/class-wpla-settings.php:664
 msgid "Darkens the page except for a horizontal strip around the mouse pointer or keyboard focus."
-msgstr ""
+msgstr "Dunkelt die Seite bis auf einen waagerechten Streifen um Mauszeiger oder Tastaturfokus ab."
 
 #: includes/class-wpla-settings.php:670
 msgid "Big cursor"
-msgstr ""
+msgstr "Großer Mauszeiger"
 
 #: includes/class-wpla-settings.php:671
 msgid "Shows a large black or white mouse pointer; offered only on devices with a mouse or trackpad."
-msgstr ""
+msgstr "Zeigt einen großen schwarzen oder weißen Mauszeiger; wird nur auf Geräten mit Maus oder Touchpad angeboten."
 
 #: includes/class-wpla-settings.php:678
 msgid "Highlight focus"
-msgstr ""
+msgstr "Fokus hervorheben"
 
 #: includes/class-wpla-settings.php:679
 msgid "Shows a thick, high-contrast outline around the element that has the keyboard focus."
-msgstr ""
+msgstr "Zeigt eine dicke, kontrastreiche Umrandung um das Element mit dem Tastaturfokus."
 
 #: includes/class-wpla-settings.php:685
 msgid "Highlight on hover"
-msgstr ""
+msgstr "Hervorheben beim Überfahren"
 
 #: includes/class-wpla-settings.php:686
 msgid "Outlines the element under the mouse pointer; offered only on devices with a mouse or trackpad."
-msgstr ""
+msgstr "Umrandet das Element unter dem Mauszeiger; wird nur auf Geräten mit Maus oder Touchpad angeboten."
 
 #: includes/class-wpla-settings.php:692
 msgid "Keyboard shortcuts"
-msgstr ""
+msgstr "Tastaturbefehle"
 
 #: includes/class-wpla-settings.php:693
 msgid "Adds single-key shortcuts that jump to the next heading, menu, form field, button, image or link."
-msgstr ""
+msgstr "Fügt Einzeltasten-Befehle hinzu, mit denen sich zur nächsten Überschrift, zum nächsten Menü, Formularfeld, Button, Bild oder Link springen lässt."
 
 #: includes/class-wpla-settings.php:699
 msgid "Stop animations"
-msgstr ""
+msgstr "Animationen anhalten"
 
 #: includes/class-wpla-settings.php:700
 msgid "Stops CSS animations and transitions and pauses videos, animated GIFs and common sliders."
-msgstr ""
+msgstr "Hält CSS-Animationen und -Übergänge an und pausiert Videos, animierte GIFs und gängige Slider."
 
 #: includes/class-wpla-settings.php:706
 msgid "Hide images"
-msgstr ""
+msgstr "Bilder ausblenden"
 
 #: includes/class-wpla-settings.php:707
 msgid "Hides images and background images while keeping the layout and the alternative texts."
-msgstr ""
+msgstr "Blendet Bilder und Hintergrundbilder aus; Layout und Alternativtexte bleiben erhalten."
 
 #: includes/class-wpla-settings.php:713
 msgid "Mute sounds"
-msgstr ""
+msgstr "Ton aus"
 
 #: includes/class-wpla-settings.php:714
 msgid "Mutes the audio and video elements of the page; sound in embedded players such as YouTube cannot be muted."
-msgstr ""
+msgstr "Schaltet die Audio- und Videoelemente der Seite stumm; Ton in eingebetteten Playern wie YouTube lässt sich nicht stummschalten."
 
 #: includes/class-wpla-settings.php:721
 msgid "Lists the headings, page regions and links of the current page and jumps to them."
-msgstr ""
+msgstr "Listet Überschriften, Seitenbereiche und Links der aktuellen Seite auf und springt dorthin."
 
 #: includes/class-wpla-settings.php:800
 msgid "Less motion"
-msgstr ""
+msgstr "Weniger Bewegung"
 
 #: includes/class-wpla-settings.php:801
 msgid "Stops animations and tones down colors – for visitors who find movement or flashing content uncomfortable."
-msgstr ""
+msgstr "Hält Animationen an und dämpft Farben – für Besuchende, denen Bewegung oder blinkende Inhalte unangenehm sind."
 
 #: includes/class-wpla-settings.php:808
 msgid "See better"
-msgstr ""
+msgstr "Besser sehen"
 
 #: includes/class-wpla-settings.php:809
 msgid "Larger, clearer text, higher contrast and a big cursor."
-msgstr ""
+msgstr "Größere, klarere Schrift, höherer Kontrast und ein großer Mauszeiger."
 
 #: includes/class-wpla-settings.php:818
 msgid "Focused reading"
-msgstr ""
+msgstr "Konzentriert lesen"
 
 #: includes/class-wpla-settings.php:819
 msgid "Fewer distractions: reading mask, no animations, calmer colors."
-msgstr ""
+msgstr "Weniger Ablenkung: Lesemaske, keine Animationen, ruhigere Farben."
 
 #: includes/class-wpla-settings.php:827
 msgid "Clear structure"
-msgstr ""
+msgstr "Klare Struktur"
 
 #: includes/class-wpla-settings.php:828
 msgid "Highlighted headings and links, readable font and more line spacing."
-msgstr ""
+msgstr "Hervorgehobene Überschriften und Links, gut lesbare Schrift und mehr Zeilenabstand."
 
 #: includes/class-wpla-settings.php:837
 msgid "Dyslexia-friendly"
-msgstr ""
+msgstr "Legasthenie-freundlich"
 
 #: includes/class-wpla-settings.php:838
 msgid "Dyslexia-friendly font, more letter and line spacing and a reading guide."
-msgstr ""
+msgstr "Legasthenie-freundliche Schrift, mehr Zeichen- und Zeilenabstand und ein Leselineal."
 
 #: includes/class-wpla-settings.php:847
 msgid "Keyboard and pointer"
-msgstr ""
+msgstr "Tastatur und Maus"
 
 #: includes/class-wpla-settings.php:848
 msgid "Strong focus outline, keyboard shortcuts, big cursor and highlighted links."
-msgstr ""
+msgstr "Deutlicher Fokusrahmen, Tastaturbefehle, großer Mauszeiger und hervorgehobene Links."
 
 #: includes/class-wpla-settings.php:857
 msgid "Larger and clearer"
-msgstr ""
+msgstr "Größer und deutlicher"
 
 #: includes/class-wpla-settings.php:858
 msgid "Larger text, a big cursor, clearly marked links and no animations."
-msgstr ""
+msgstr "Größere Schrift, großer Mauszeiger, deutlich markierte Links und keine Animationen."
 
 #: includes/class-wpla-settings.php:913
 msgid "Bottom right"
-msgstr ""
+msgstr "Unten rechts"
 
 #: includes/class-wpla-settings.php:914
 msgid "Bottom left"
-msgstr ""
+msgstr "Unten links"
 
 #: includes/class-wpla-settings.php:915
 msgid "Top right"
-msgstr ""
+msgstr "Oben rechts"
 
 #: includes/class-wpla-settings.php:916
 msgid "Top left"
-msgstr ""
+msgstr "Oben links"
 
 #: includes/class-wpla-settings.php:917
 msgid "Middle right"
-msgstr ""
+msgstr "Mitte rechts"
 
 #: includes/class-wpla-settings.php:918
 msgid "Middle left"
-msgstr ""
+msgstr "Mitte links"
 
 #: includes/class-wpla-settings.php:924
 msgid "On all pages"
-msgstr ""
+msgstr "Auf allen Seiten"
 
 #: includes/class-wpla-settings.php:925
 msgid "Only on the selected pages"
-msgstr ""
+msgstr "Nur auf den ausgewählten Seiten"
 
 #: includes/class-wpla-settings.php:926
 msgid "On all pages except the selected ones"
-msgstr ""
+msgstr "Auf allen Seiten außer den ausgewählten"
 
 #: includes/class-wpla-settings.php:931
 msgid "Until the tab is closed; visitors can choose to remember their settings"
-msgstr ""
+msgstr "Bis zum Schließen des Tabs; Besuchende können das Merken ihrer Einstellungen wählen"
 
 #: includes/class-wpla-settings.php:932
 msgid "Until the tab is closed"
-msgstr ""
+msgstr "Bis zum Schließen des Tabs"
 
 #: includes/class-wpla-settings.php:933
 msgid "Always remember on the visitor’s device"
-msgstr ""
+msgstr "Immer auf dem Gerät der Besuchenden merken"
 
 #: includes/class-wpla-settings.php:934
 msgid "Do not store (settings are lost when the page changes)"
-msgstr ""
+msgstr "Nicht speichern (Einstellungen gehen beim Seitenwechsel verloren)"
 
 #: includes/class-wpla-settings.php:939
 msgid "No keyboard shortcut"
-msgstr ""
+msgstr "Keine Tastenkombination"
 
 #: includes/class-wpla-settings.php:940
 msgid "Alt + A (Option + A on a Mac)"
-msgstr ""
+msgstr "Alt + A (Option + A auf dem Mac)"
 
 #: includes/class-wpla-settings.php:945
 msgid "At the start of the page"
-msgstr ""
+msgstr "Am Seitenanfang"
 
 #: includes/class-wpla-settings.php:946
 msgid "At the end of the page"
-msgstr ""
+msgstr "Am Seitenende"
 
 #: includes/class-wpla-settings.php:953
 msgid "Same as on desktop"
-msgstr ""
+msgstr "Wie auf dem Desktop"
 
 #: includes/class-wpla-settings.php:960
 msgid "Small (48 px)"
-msgstr ""
+msgstr "Klein (48 px)"
 
 #: includes/class-wpla-settings.php:961
 msgid "Medium (56 px)"
-msgstr ""
+msgstr "Mittel (56 px)"
 
 #: includes/class-wpla-settings.php:962
 msgid "Large (64 px)"
-msgstr ""
+msgstr "Groß (64 px)"
 
 #: includes/class-wpla-settings.php:967
 msgid "Circle"
-msgstr ""
+msgstr "Kreis"
 
 #: includes/class-wpla-settings.php:968
 msgid "Rounded square"
-msgstr ""
+msgstr "Abgerundetes Quadrat"
 
 #: includes/class-wpla-settings.php:969
 msgid "Square"
-msgstr ""
+msgstr "Quadrat"
 
 #: includes/class-wpla-settings.php:974
 msgid "Light"
-msgstr ""
+msgstr "Hell"
 
 #: includes/class-wpla-settings.php:975
 msgid "Dark"
-msgstr ""
+msgstr "Dunkel"
 
 #: includes/class-wpla-settings.php:976
 msgid "Automatic (follows the visitor’s system setting)"
-msgstr ""
+msgstr "Automatisch (folgt der Systemeinstellung der Besuchenden)"
 
 #: includes/class-wpla-settings.php:981
 msgid "Compact (14 px)"
-msgstr ""
+msgstr "Kompakt (14 px)"
 
 #: includes/class-wpla-settings.php:982
 msgid "Normal (16 px)"
-msgstr ""
+msgstr "Normal (16 px)"
 
 #: includes/class-wpla-settings.php:983
 msgid "Large (18 px)"
-msgstr ""
+msgstr "Groß (18 px)"
 
 #: includes/views/admin-page.php:21
 msgid "General"
-msgstr ""
+msgstr "Allgemein"
 
 #: includes/views/admin-page.php:22
 msgid "Design"
-msgstr ""
+msgstr "Darstellung"
 
 #: includes/views/admin-page.php:23
 msgid "Functions"
-msgstr ""
+msgstr "Funktionen"
 
 #: includes/views/admin-page.php:25
 msgid "Texts & links"
-msgstr ""
+msgstr "Texte und Links"
 
 #: includes/views/admin-page.php:26
 msgid "Advanced"
-msgstr ""
+msgstr "Erweitert"
 
 #: includes/views/admin-page.php:27
 msgid "Help & privacy"
-msgstr ""
+msgstr "Hilfe und Datenschutz"
 
 #: includes/views/admin-page.php:36
 msgid "Display and reading aids – not a repair tool."
-msgstr ""
+msgstr "Anzeige- und Lesehilfen – kein Reparaturwerkzeug."
 
 #: includes/views/admin-page.php:37
 msgid "The widget offers your visitors optional display and reading aids. It does not make your website accessible or legally compliant. Please test your website and remove barriers in the website itself."
-msgstr ""
+msgstr "Das Widget bietet Ihren Besuchenden optionale Anzeige- und Lesehilfen. Es behebt keine Barrieren Ihrer Website und garantiert keine rechtliche Konformität. Bitte testen Sie Ihre Website selbst und beseitigen Sie Barrieren in der Website selbst."
 
 #: includes/views/admin-page.php:39
 msgid "Dismiss this notice"
-msgstr ""
+msgstr "Hinweis schließen"
 
 #: includes/views/admin-page.php:44
 msgid "Sections of the settings"
-msgstr ""
+msgstr "Bereiche der Einstellungen"
 
 #: includes/views/admin-page.php:61
 msgid "Widget"
-msgstr ""
+msgstr "Widget"
 
 #: includes/views/admin-page.php:62
 msgid "Show the widget on the website"
-msgstr ""
+msgstr "Widget auf der Website anzeigen"
 
 #: includes/views/admin-page.php:63
 msgid "When switched off, the plugin loads nothing on the website."
-msgstr ""
+msgstr "Wenn ausgeschaltet, lädt das Plugin nichts auf der Website."
 
 #: includes/views/admin-page.php:67
 msgid "Test mode"
-msgstr ""
+msgstr "Testmodus"
 
 #: includes/views/admin-page.php:68
 msgid "Show the widget only to administrators"
-msgstr ""
+msgstr "Widget nur für Administratoren anzeigen"
 
 #: includes/views/admin-page.php:69
 msgid "Visitors do not see the widget while test mode is on. Use it to try out the widget on your live website."
-msgstr ""
+msgstr "Solange der Testmodus aktiv ist, sehen Besuchende das Widget nicht. So lässt sich das Widget auf der Live-Website ausprobieren."
 
 #: includes/views/admin-page.php:71
 msgid "Pages"
-msgstr ""
+msgstr "Seiten"
 
 #: includes/views/admin-page.php:74
 msgid "Selected pages (IDs)"
-msgstr ""
+msgstr "Ausgewählte Seiten (IDs)"
 
 #: includes/views/admin-page.php:76
 msgid "Comma-separated IDs of pages, posts or other content, e.g. <code>12, 34</code>. Only used when the widget is shown only on, or hidden on, the selected pages. The ID is part of the address of the edit screen (<code>post=12</code>)."
-msgstr ""
+msgstr "Durch Kommas getrennte IDs von Seiten, Beiträgen oder anderen Inhalten, z. B. <code>12, 34</code>. Wird nur verwendet, wenn das Widget nur auf den ausgewählten Seiten oder auf allen außer diesen angezeigt wird. Die ID steht in der Adresse der Bearbeitungsseite (<code>post=12</code>)."
 
 #: includes/views/admin-page.php:82
 #: includes/views/admin-page.php:85
 msgid "Screen sizes"
-msgstr ""
+msgstr "Bildschirmgrößen"
 
 #: includes/views/admin-page.php:86
 msgid "Hide the widget on small screens"
-msgstr ""
+msgstr "Widget auf kleinen Bildschirmen ausblenden"
 
 #: includes/views/admin-page.php:87
 msgid "Hide the widget on large screens"
-msgstr ""
+msgstr "Widget auf großen Bildschirmen ausblenden"
 
 #: includes/views/admin-page.php:94
 msgid "Small screens up to (px)"
-msgstr ""
+msgstr "Kleine Bildschirme bis (px)"
 
 #: includes/views/admin-page.php:95
 msgid "Screens up to this width count as small screens: the position and distances for small screens apply. 320 to 1440 pixels, default 768."
-msgstr ""
+msgstr "Bildschirme bis zu dieser Breite gelten als kleine Bildschirme: Es gelten Position und Abstände für kleine Bildschirme. 320 bis 1440 Pixel, Standard 768."
 
 #: includes/views/admin-page.php:99
 msgid "Storage of visitor settings"
-msgstr ""
+msgstr "Speicherung der Einstellungen von Besuchenden"
 
 #: includes/views/admin-page.php:101
 msgid "Recommended. Settings are kept in the sessionStorage of the open tab. In the panel, visitors can tick “Remember my settings on this device” to keep them in localStorage for the storage period."
-msgstr ""
+msgstr "Empfohlen. Die Einstellungen werden im sessionStorage des geöffneten Tabs gehalten. Im Panel können Besuchende „Einstellungen auf diesem Gerät merken“ anhaken, um sie für die Speicherdauer im localStorage zu behalten."
 
 #: includes/views/admin-page.php:102
 msgid "Settings are kept in the sessionStorage and deleted when the visitor closes the tab."
-msgstr ""
+msgstr "Die Einstellungen werden im sessionStorage gehalten und beim Schließen des Tabs gelöscht."
 
 #: includes/views/admin-page.php:103
 msgid "Settings are kept in the localStorage for the storage period without asking the visitor. <strong>Needs your own legal assessment in the EU.</strong>"
-msgstr ""
+msgstr "Die Einstellungen werden für die Speicherdauer im localStorage gehalten, ohne Besuchende zu fragen. <strong>In der EU ist eine eigene rechtliche Bewertung nötig.</strong>"
 
 #: includes/views/admin-page.php:104
 msgid "Settings apply to the current page view only."
-msgstr ""
+msgstr "Die Einstellungen gelten nur für die aktuelle Seitenansicht."
 
 #: includes/views/admin-page.php:106
 msgid "In every mode: no cookies, and the data never leaves the visitor’s browser. Nothing is stored before a visitor changes a setting."
-msgstr ""
+msgstr "In jedem Modus: keine Cookies, und die Daten verlassen nie den Browser der Besuchenden. Gespeichert wird erst, wenn Besuchende eine Einstellung ändern."
 
 #: includes/views/admin-page.php:110
 msgid "Storage period (days)"
-msgstr ""
+msgstr "Speicherdauer (Tage)"
 
 #: includes/views/admin-page.php:111
 msgid "How long remembered settings are kept in the localStorage: 1 to 365 days, counted from the last change."
-msgstr ""
+msgstr "Wie lange gemerkte Einstellungen im localStorage gehalten werden: 1 bis 365 Tage, ab der letzten Änderung gerechnet."
 
 #: includes/views/admin-page.php:115
 msgid "Keyboard shortcut"
-msgstr ""
+msgstr "Tastenkombination"
 
 #: includes/views/admin-page.php:116
 msgid "Opens and closes the panel. It never fires while a visitor types in a form field."
-msgstr ""
+msgstr "Öffnet und schließt das Panel. Die Tastenkombination löst nie aus, während Besuchende in ein Formularfeld tippen."
 
 #: includes/views/admin-page.php:120
 msgid "Position in the keyboard order"
-msgstr ""
+msgstr "Position in der Tastaturreihenfolge"
 
 #: includes/views/admin-page.php:122
 msgid "Where keyboard users reach the button when they press the Tab key. At the start, the button follows an existing skip link."
-msgstr ""
+msgstr "Wo Tastaturnutzende die Schaltfläche mit der Tab-Taste erreichen. Am Anfang folgt die Schaltfläche auf einen vorhandenen Sprunglink."
 
 #: includes/views/admin-page.php:126
 msgid "Skip link"
-msgstr ""
+msgstr "Sprunglink"
 
 #: includes/views/admin-page.php:127
 msgid "Add a “Skip to content” link if the theme has none"
-msgstr ""
+msgstr "Link „Zum Inhalt springen“ hinzufügen, wenn das Theme keinen hat"
 
 #: includes/views/admin-page.php:131
 msgid "Target of the skip link (CSS selector)"
-msgstr ""
+msgstr "Ziel des Sprunglinks (CSS-Selektor)"
 
 #: includes/views/admin-page.php:133
 msgid "Optional. Leave empty to find the main content automatically (<code>main</code>, <code>[role=\"main\"]</code>, <code>#content</code> and similar)."
-msgstr ""
+msgstr "Optional. Leer lassen, damit der Hauptinhalt automatisch gefunden wird (<code>main</code>, <code>[role=\"main\"]</code>, <code>#content</code> und Ähnliches)."
 
 #: includes/views/admin-page.php:150
 msgid "Position on large screens"
-msgstr ""
+msgstr "Position auf großen Bildschirmen"
 
 #: includes/views/admin-page.php:151
 msgid "Position on small screens"
-msgstr ""
+msgstr "Position auf kleinen Bildschirmen"
 
 #: includes/views/admin-page.php:154
 #: includes/views/admin-page.php:157
 msgid "Distance from the edge"
-msgstr ""
+msgstr "Abstand zum Rand"
 
 #: includes/views/admin-page.php:160
 msgid "Horizontal, large screens (px)"
-msgstr ""
+msgstr "Horizontal, große Bildschirme (px)"
 
 #: includes/views/admin-page.php:161
 msgid "Vertical, large screens (px)"
-msgstr ""
+msgstr "Vertikal, große Bildschirme (px)"
 
 #: includes/views/admin-page.php:162
 msgid "Horizontal, small screens (px)"
-msgstr ""
+msgstr "Horizontal, kleine Bildschirme (px)"
 
 #: includes/views/admin-page.php:163
 msgid "Vertical, small screens (px)"
-msgstr ""
+msgstr "Vertikal, kleine Bildschirme (px)"
 
 #: includes/views/admin-page.php:172
 msgid "Distance of the button from the screen edges, 0 to 300 pixels. With a middle position, only the horizontal distance applies."
-msgstr ""
+msgstr "Abstand der Schaltfläche zu den Bildschirmrändern, 0 bis 300 Pixel. Bei einer mittleren Position gilt nur der horizontale Abstand."
 
 #: includes/views/admin-page.php:177
 #: includes/views/admin-page.php:180
 msgid "Icon"
-msgstr ""
+msgstr "Symbol"
 
 #: includes/views/admin-page.php:199
 msgid "Button size"
-msgstr ""
+msgstr "Größe der Schaltfläche"
 
 #: includes/views/admin-page.php:200
 msgid "Button shape"
-msgstr ""
+msgstr "Form der Schaltfläche"
 
 #: includes/views/admin-page.php:203
 #: includes/views/admin-page.php:397
 msgid "Button text"
-msgstr ""
+msgstr "Text der Schaltfläche"
 
 #: includes/views/admin-page.php:204
 msgid "Show a text next to the icon"
-msgstr ""
+msgstr "Text neben dem Symbol anzeigen"
 
 #: includes/views/admin-page.php:205
 msgid "Without a visible text, the button is announced to screen readers as “Display and reading aids”."
-msgstr ""
+msgstr "Ohne sichtbaren Text wird die Schaltfläche Screenreadern als „Anzeige- und Lesehilfen“ angesagt."
 
 #: includes/views/admin-page.php:209
 msgid "Text next to the icon"
-msgstr ""
+msgstr "Text neben dem Symbol"
 
 #. translators: %s: default button text.
 #: includes/views/admin-page.php:213
 #, php-format
 msgid "Shown when “Show a text next to the icon” is ticked. Leave empty for the default text “%s”. 40 characters at most."
-msgstr ""
+msgstr "Wird angezeigt, wenn „Text neben dem Symbol anzeigen“ aktiviert ist. Leer lassen für den Standardtext „%s“. Höchstens 40 Zeichen."
 
 #: includes/views/admin-page.php:222
 msgid "Button color"
-msgstr ""
+msgstr "Schaltflächenfarbe"
 
 #: includes/views/admin-page.php:228
 msgid "Button color: color picker"
-msgstr ""
+msgstr "Schaltflächenfarbe: Farbwähler"
 
 #. translators: %s: default colour as hex code.
 #: includes/views/admin-page.php:234
 #, php-format
 msgid "Background of the button and of active controls in the panel, as a hex code such as %s."
-msgstr ""
+msgstr "Hintergrund der Schaltfläche und der aktiven Bedienelemente im Panel, als Hex-Code wie %s."
 
 #: includes/views/admin-page.php:242
 msgid "Icon and text color"
-msgstr ""
+msgstr "Farbe von Symbol und Text"
 
 #: includes/views/admin-page.php:248
 msgid "Icon and text color: color picker"
-msgstr ""
+msgstr "Farbe von Symbol und Text: Farbwähler"
 
 #: includes/views/admin-page.php:254
 msgid "Automatic: black or white, whichever contrasts more with the button color"
-msgstr ""
+msgstr "Automatisch: Schwarz oder Weiß, je nachdem, was mehr Kontrast zur Schaltflächenfarbe bietet"
 
 #: includes/views/admin-page.php:256
 msgid "Color of the icon and of the text on the button."
-msgstr ""
+msgstr "Farbe des Symbols und des Textes auf der Schaltfläche."
 
 #: includes/views/admin-page.php:260
 msgid "Contrast check"
-msgstr ""
+msgstr "Kontrastprüfung"
 
 #: includes/views/admin-page.php:265
 msgid "The icon needs a contrast of at least 3:1 to the button color, 4.5:1 with a visible text. Active controls in the panel use the button color as background and need at least 3:1 to the panel background."
-msgstr ""
+msgstr "Das Symbol braucht einen Kontrast von mindestens 3:1 zur Schaltflächenfarbe, mit sichtbarem Text 4,5:1. Aktive Bedienelemente im Panel verwenden die Schaltflächenfarbe als Hintergrund und brauchen mindestens 3:1 zum Panel-Hintergrund."
 
 #: includes/views/admin-page.php:269
 msgid "Panel color scheme"
-msgstr ""
+msgstr "Farbschema des Panels"
 
 #: includes/views/admin-page.php:270
 msgid "Panel text size"
-msgstr ""
+msgstr "Schriftgröße im Panel"
 
 #: includes/views/admin-page.php:273
 msgid "Stacking order (z-index)"
-msgstr ""
+msgstr "Stapelreihenfolge (z-index)"
 
 #. translators: %s: default z-index value.
 #: includes/views/admin-page.php:276
 #, php-format
 msgid "Only change this if other elements of your website cover the button. Default: %s."
-msgstr ""
+msgstr "Nur ändern, wenn andere Elemente der Website die Schaltfläche verdecken. Standard: %s."
 
 #: includes/views/admin-page.php:283
 msgid "Animations"
-msgstr ""
+msgstr "Animationen"
 
 #: includes/views/admin-page.php:284
 msgid "Animate the panel when it opens and closes"
-msgstr ""
+msgstr "Panel beim Öffnen und Schließen animieren"
 
 #: includes/views/admin-page.php:285
 msgid "Animations are always off for visitors whose system asks for reduced motion."
-msgstr ""
+msgstr "Animationen sind immer ausgeschaltet, wenn das System der Besuchenden reduzierte Bewegung anfordert."
 
 #: includes/views/admin-page.php:296
 msgid "Choose the functions visitors can use. They appear in the panel grouped by these categories, in this order."
-msgstr ""
+msgstr "Wählen Sie die Funktionen, die Besuchende nutzen können. Die Funktionen erscheinen im Panel nach diesen Kategorien gruppiert, in dieser Reihenfolge."
 
 #: includes/views/admin-page.php:313
 msgid "Select all"
-msgstr ""
+msgstr "Alle auswählen"
 
 #: includes/views/admin-page.php:314
 msgid "Select none"
-msgstr ""
+msgstr "Keine auswählen"
 
 #: includes/views/admin-page.php:332
 msgid "Read aloud only uses voices installed on the visitor’s device. Online voices are never used, so no text is sent to a speech service. Where no local voice exists for the page language, the function is shown as unavailable."
-msgstr ""
+msgstr "Vorlesen verwendet nur Stimmen, die auf dem Gerät der Besuchenden installiert sind. Online-Stimmen werden nie verwendet, sodass kein Text an einen Sprachdienst gesendet wird. Wenn für die Seitensprache keine lokale Stimme vorhanden ist, wird die Funktion als nicht verfügbar angezeigt."
 
 #: includes/views/admin-page.php:340
 msgid "Profiles switch on several functions with one click. Visitors can still change every single setting. Functions you have switched off are left out of a profile; a profile without any remaining function is not shown."
-msgstr ""
+msgstr "Profile schalten mit einem Klick mehrere Funktionen ein. Besuchende können weiterhin jede einzelne Einstellung ändern. Funktionen, die Sie ausgeschaltet haben, werden in einem Profil weggelassen; ein Profil ohne verbleibende Funktion wird nicht angezeigt."
 
 #: includes/views/admin-page.php:343
 msgid "Profiles shown in the panel"
-msgstr ""
+msgstr "Im Panel angezeigte Profile"
 
 #: includes/views/admin-page.php:355
 msgid "Uses:"
-msgstr ""
+msgstr "Verwendet:"
 
 #: includes/views/admin-page.php:367
 msgid "All functions of this profile are switched off, so the profile is not shown."
-msgstr ""
+msgstr "Alle Funktionen dieses Profils sind ausgeschaltet, daher wird das Profil nicht angezeigt."
 
 #: includes/views/admin-page.php:384
 msgid "Panel heading"
-msgstr ""
+msgstr "Überschrift des Panels"
 
 #. translators: %s: default panel heading.
 #: includes/views/admin-page.php:388
 #, php-format
 msgid "Leave empty for the default heading “%s”. 60 characters at most."
-msgstr ""
+msgstr "Leer lassen für die Standardüberschrift „%s“. Höchstens 60 Zeichen."
 
 #: includes/views/admin-page.php:400
 msgid "The text next to the button icon is set on the Design tab."
-msgstr ""
+msgstr "Der Text neben dem Symbol der Schaltfläche wird im Tab „Darstellung“ festgelegt."
 
 #: includes/views/admin-page.php:401
 msgid "Go to the Design tab"
-msgstr ""
+msgstr "Zum Tab „Darstellung“"
 
 #: includes/views/admin-page.php:406
 msgid "Accessibility statement (page)"
-msgstr ""
+msgstr "Erklärung zur Barrierefreiheit (Seite)"
 
 #: includes/views/admin-page.php:410
 msgid "View page"
-msgstr ""
+msgstr "Seite ansehen"
 
 #: includes/views/admin-page.php:410
 msgid "(opens in a new tab)"
-msgstr ""
+msgstr "(öffnet in neuem Tab)"
 
 #: includes/views/admin-page.php:411
 msgid "Linked in the panel as “Accessibility statement”."
-msgstr ""
+msgstr "Im Panel verlinkt als „Erklärung zur Barrierefreiheit“."
 
 #: includes/views/admin-page.php:414
 msgid "There are no published pages yet. Enter the address of your accessibility statement below."
-msgstr ""
+msgstr "Es gibt noch keine veröffentlichten Seiten. Geben Sie unten die Adresse Ihrer Erklärung zur Barrierefreiheit ein."
 
 #: includes/views/admin-page.php:421
 msgid "Accessibility statement (address)"
-msgstr ""
+msgstr "Erklärung zur Barrierefreiheit (Adresse)"
 
 #: includes/views/admin-page.php:424
 msgid "Only used when no page is selected above. http or https."
-msgstr ""
+msgstr "Wird nur verwendet, wenn oben keine Seite ausgewählt ist. http oder https."
 
 #: includes/views/admin-page.php:433
 msgid "Address of a contact page or form, or an email address (<code>mailto:</code>), where visitors can report barriers."
-msgstr ""
+msgstr "Adresse einer Kontaktseite oder eines Formulars oder eine E-Mail-Adresse (<code>mailto:</code>), über die Besuchende Barrieren melden können."
 
 #: includes/views/admin-page.php:443
 msgid "Address of your information in Easy-to-read language (Leichte Sprache), if available."
-msgstr ""
+msgstr "Adresse der Informationen in Leichter Sprache, falls vorhanden."
 
 #: includes/views/admin-page.php:453
 msgid "Address of your information in sign language, if available."
-msgstr ""
+msgstr "Adresse der Informationen in Gebärdensprache, falls vorhanden."
 
 #: includes/views/admin-page.php:460
 msgid "Privacy note"
-msgstr ""
+msgstr "Datenschutzhinweis"
 
 #: includes/views/admin-page.php:461
 msgid "Show a short privacy note in the panel"
-msgstr ""
+msgstr "Kurzen Datenschutzhinweis im Panel anzeigen"
 
 #: includes/views/admin-page.php:462
 msgid "Tells visitors that no cookies are used, where their settings are stored and how to delete them."
-msgstr ""
+msgstr "Informiert Besuchende, dass keine Cookies verwendet werden, wo ihre Einstellungen gespeichert sind und wie sie gelöscht werden."
 
 #: includes/views/admin-page.php:467
 msgid "Allow visitors to hide the button"
-msgstr ""
+msgstr "Besuchenden erlauben, die Schaltfläche auszublenden"
 
 #: includes/views/admin-page.php:468
 msgid "The button stays hidden until the visitor closes the browser tab. With a keyboard shortcut, it can be shown again."
-msgstr ""
+msgstr "Die Schaltfläche bleibt ausgeblendet, bis Besuchende den Browser-Tab schließen. Mit einer Tastenkombination lässt sie sich wieder einblenden."
 
 #: includes/views/admin-page.php:475
 msgid "Please link the accessibility statement, the feedback option and your Easy-to-read and sign-language content outside the widget as well, e.g. in the footer, so that everyone can reach them."
-msgstr ""
+msgstr "Bitte verlinken Sie die Erklärung zur Barrierefreiheit, die Feedback-Möglichkeit sowie Inhalte in Leichter Sprache und Gebärdensprache auch außerhalb des Widgets, z. B. im Footer, damit alle sie erreichen können."
 
 #: includes/views/admin-page.php:488
 msgid "Excluded areas (CSS selectors)"
-msgstr ""
+msgstr "Ausgeschlossene Bereiche (CSS-Selektoren)"
 
 #: includes/views/admin-page.php:490
 msgid "Comma-separated CSS selectors, e.g. <code>.site-logo, #map</code>. The adjustments leave matching elements and their content unchanged. You can also add the attribute <code>data-wpla-ignore</code> to an element."
-msgstr ""
+msgstr "Durch Kommas getrennte CSS-Selektoren, z. B. <code>.site-logo, #map</code>. Die Anpassungen lassen passende Elemente und deren Inhalt unverändert. Sie können einem Element auch das Attribut <code>data-wpla-ignore</code> hinzufügen."
 
 #: includes/views/admin-page.php:499
 msgid "Uninstall"
-msgstr ""
+msgstr "Deinstallation"
 
 #: includes/views/admin-page.php:500
 msgid "Delete all plugin settings when the plugin is deleted"
-msgstr ""
+msgstr "Beim Löschen des Plugins alle Plugin-Einstellungen löschen"
 
 #: includes/views/admin-page.php:508
 msgid "Export, import and reset"
-msgstr ""
+msgstr "Export, Import und Zurücksetzen"
 
 #: includes/views/admin-page.php:509
 msgid "These actions take effect immediately. Unsaved changes in the form above are not included."
-msgstr ""
+msgstr "Diese Aktionen wirken sofort. Nicht gespeicherte Änderungen im Formular oben werden nicht berücksichtigt."
 
 #: includes/views/admin-page.php:512
 msgid "Export settings"
-msgstr ""
+msgstr "Einstellungen exportieren"
 
 #: includes/views/admin-page.php:513
 msgid "Downloads the saved settings as a JSON file, e.g. to transfer them to another website."
-msgstr ""
+msgstr "Lädt die gespeicherten Einstellungen als JSON-Datei herunter, z. B. um sie auf eine andere Website zu übertragen."
 
 #: includes/views/admin-page.php:514
 msgid "Download settings"
-msgstr ""
+msgstr "Einstellungen herunterladen"
 
 #: includes/views/admin-page.php:518
 #: includes/views/admin-page.php:528
 msgid "Import settings"
-msgstr ""
+msgstr "Einstellungen importieren"
 
 #: includes/views/admin-page.php:519
-msgid "Choose a JSON file exported by WP LocalAccessible or paste its content (100 KB at most). Settings missing in the file get their default value."
-msgstr ""
+msgid "Choose a JSON file exported by LocalAccessible or paste its content (100 KB at most). Settings missing in the file get their default value."
+msgstr "Eine von LocalAccessible exportierte JSON-Datei auswählen oder ihren Inhalt einfügen (höchstens 100 KB). Fehlende Einstellungen erhalten ihren Standardwert."
 
 #: includes/views/admin-page.php:521
 msgid "Settings file (.json)"
-msgstr ""
+msgstr "Einstellungsdatei (.json)"
 
 #: includes/views/admin-page.php:525
 msgid "Or paste the content of the file"
-msgstr ""
+msgstr "Oder den Inhalt der Datei einfügen"
 
 #: includes/views/admin-page.php:532
 msgid "Reset settings"
-msgstr ""
+msgstr "Einstellungen zurücksetzen"
 
 #: includes/views/admin-page.php:533
 msgid "Restores the default settings of the plugin. Settings that visitors have stored in their own browsers are not affected."
-msgstr ""
+msgstr "Stellt die Standardeinstellungen des Plugins wieder her. Einstellungen, die Besuchende in ihren eigenen Browsern gespeichert haben, bleiben unberührt."
 
 #: includes/views/admin-page.php:534
 msgid "Reset to defaults"
-msgstr ""
+msgstr "Auf Standard zurücksetzen"
 
 #: includes/views/admin-page.php:543
 msgid "At a glance"
-msgstr ""
+msgstr "Auf einen Blick"
 
 #: includes/views/admin-page.php:545
 msgid "No cookies."
-msgstr ""
+msgstr "Keine Cookies."
 
 #: includes/views/admin-page.php:546
 msgid "No requests to other websites: scripts, styles, fonts and icons are loaded from your own website."
-msgstr ""
+msgstr "Keine Anfragen an andere Websites: Skripte, Stile, Schriften und Symbole werden von der eigenen Website geladen."
 
 #: includes/views/admin-page.php:547
 msgid "No data is sent to your server or to anyone else; there are no statistics."
-msgstr ""
+msgstr "Es werden keine Daten an den eigenen Server oder an andere gesendet; es gibt keine Statistiken."
 
 #. translators: %s: name of the storage mode.
 #: includes/views/admin-page.php:553
 #, php-format
 msgid "Storage of visitor settings: %s"
-msgstr ""
+msgstr "Speicherung der Einstellungen von Besuchenden: %s"
 
 #: includes/views/admin-page.php:560
 msgid "What the widget does"
-msgstr ""
+msgstr "Was das Widget leistet"
 
 #: includes/views/admin-page.php:561
 msgid "The widget lets visitors adapt how your website looks and reads – for example text size, spacing, font, contrast and colors – and offers aids such as a reading guide, a text magnifier, a list of the page structure and read-aloud with the voices of their own device. All adjustments run in the visitor’s browser, are optional and only affect the visitor who chooses them."
-msgstr ""
+msgstr "Mit dem Widget können Besuchende anpassen, wie die Website aussieht und sich liest – zum Beispiel Schriftgröße, Abstände, Schriftart, Kontrast und Farben – und erhalten Hilfen wie ein Leselineal, eine Textlupe, eine Übersicht der Seitenstruktur und Vorlesen mit den Stimmen des eigenen Geräts. Alle Anpassungen laufen im Browser der Besuchenden, sind optional und wirken nur für die Person, die sie auswählt."
 
 #: includes/views/admin-page.php:563
 msgid "What the widget does not do"
-msgstr ""
+msgstr "Was das Widget nicht leistet"
 
 #: includes/views/admin-page.php:565
 msgid "It does not make your website accessible, and it does not make it compliant with WCAG, EN 301 549, the European Accessibility Act (in Germany: BFSG) or any other law or standard."
-msgstr ""
+msgstr "Es sorgt weder für Barrierefreiheit der Website noch für Konformität mit WCAG, EN 301 549, dem European Accessibility Act (in Deutschland: BFSG) oder anderen Gesetzen oder Standards."
 
 #: includes/views/admin-page.php:566
 msgid "It does not repair missing alternative texts, headings, form labels, keyboard access or insufficient contrast in your website. These barriers have to be removed in the theme, the content and the plugins themselves."
-msgstr ""
+msgstr "Es behebt keine fehlenden Alternativtexte, Überschriften, Formularbeschriftungen, Tastaturbedienbarkeit oder unzureichenden Kontraste der Website. Diese Barrieren müssen im Theme, in den Inhalten und in den Plugins selbst beseitigt werden."
 
 #: includes/views/admin-page.php:567
 msgid "It does not detect or change screen readers or other assistive technology. People who rely on assistive technology use their own tools; the widget complements, but never replaces, an accessible website."
-msgstr ""
+msgstr "Es erkennt keine Screenreader oder andere assistive Technologien und verändert sie nicht. Menschen, die auf assistive Technologien angewiesen sind, nutzen ihre eigenen Werkzeuge; das Widget ergänzt eine barrierefreie Website, ersetzt sie aber nie."
 
 #: includes/views/admin-page.php:568
 msgid "It does not use artificial intelligence and does not change your content automatically."
-msgstr ""
+msgstr "Es nutzt keine künstliche Intelligenz und verändert Inhalte nicht automatisch."
 
 #: includes/views/admin-page.php:571
 msgid "Recommendations"
-msgstr ""
+msgstr "Empfehlungen"
 
 #: includes/views/admin-page.php:573
 msgid "Test your website with the widget switched off: it has to be usable without it."
-msgstr ""
+msgstr "Die Website mit ausgeschaltetem Widget testen: Die Website muss auch ohne das Widget nutzbar sein."
 
 #: includes/views/admin-page.php:574
 msgid "Link the accessibility statement, the feedback option and Easy-to-read and sign-language content outside the widget as well, e.g. in the footer."
-msgstr ""
+msgstr "Die Erklärung zur Barrierefreiheit, die Feedback-Möglichkeit sowie Inhalte in Leichter Sprache und Gebärdensprache auch außerhalb des Widgets verlinken, z. B. im Footer."
 
 #: includes/views/admin-page.php:575
 msgid "Try every function you offer on typical pages of your website, ideally in test mode first."
-msgstr ""
+msgstr "Jede angebotene Funktion auf typischen Seiten der Website ausprobieren, am besten zuerst im Testmodus."
 
 #: includes/views/admin-page.php:578
 msgid "Data sheet for data protection officers"
-msgstr ""
+msgstr "Datenblatt für Datenschutzbeauftragte"
 
 #: includes/views/admin-page.php:582
 msgid "Cookies"
-msgstr ""
+msgstr "Cookies"
 
 #: includes/views/admin-page.php:583
 msgid "None. The plugin never sets or reads cookies."
-msgstr ""
+msgstr "Keine. Das Plugin setzt und liest nie Cookies."
 
 #: includes/views/admin-page.php:586
 msgid "Requests to third parties"
-msgstr ""
+msgstr "Anfragen an Dritte"
 
 #: includes/views/admin-page.php:587
 msgid "None. All files (scripts, styles, fonts, icons) are delivered by your own website. No CDN, no external fonts, no analytics."
-msgstr ""
+msgstr "Keine. Alle Dateien (Skripte, Stile, Schriften, Symbole) werden von der eigenen Website ausgeliefert. Kein CDN, keine externen Schriften, keine Analyse."
 
 #: includes/views/admin-page.php:590
 msgid "Server requests of the widget"
-msgstr ""
+msgstr "Serveranfragen des Widgets"
 
 #: includes/views/admin-page.php:591
 msgid "None. The configuration is part of the page; the widget sends nothing to your server."
-msgstr ""
+msgstr "Keine. Die Konfiguration ist Teil der Seite; das Widget sendet nichts an den Server."
 
 #: includes/views/admin-page.php:594
 msgid "Data stored in the browser"
-msgstr ""
+msgstr "Im Browser gespeicherte Daten"
 
 #. translators: 1: storage key of the settings, 2: storage key of the hidden button.
 #: includes/views/admin-page.php:599
 #, php-format
 msgid "Only after a visitor changes a setting: the key %1$s with the chosen setting values (e.g. the text size level) and, when stored permanently in localStorage, an expiry date – no identifiers, no IP address, no browsing history. The key %2$s (sessionStorage) only when the visitor hides the button. When all settings are back at their defaults, the key is removed."
-msgstr ""
+msgstr "Erst nachdem Besuchende eine Einstellung ändern: der Schlüssel %1$s mit den gewählten Einstellungswerten (z. B. der Stufe der Schriftgröße) und, bei dauerhafter Speicherung im localStorage, ein Ablaufdatum – keine Kennungen, keine IP-Adresse, kein Browserverlauf. Der Schlüssel %2$s (sessionStorage) nur, wenn Besuchende die Schaltfläche ausblenden. Sobald alle Einstellungen wieder auf den Standardwerten stehen, wird der Schlüssel entfernt."
 
 #: includes/views/admin-page.php:607
 msgid "Type of storage"
-msgstr ""
+msgstr "Art der Speicherung"
 
 #. translators: 1: name of the storage mode, 2: storage type.
 #: includes/views/admin-page.php:612
 #, php-format
 msgid "Current setting “%1$s”: %2$s"
-msgstr ""
+msgstr "Aktuelle Einstellung „%1$s“: %2$s"
 
 #: includes/views/admin-page.php:620
 msgid "Storage period"
-msgstr ""
+msgstr "Speicherdauer"
 
 #: includes/views/admin-page.php:624
 msgid "Deletion"
-msgstr ""
+msgstr "Löschung"
 
 #: includes/views/admin-page.php:625
 msgid "“Reset all settings” in the panel deletes the stored keys immediately. Visitors can also delete them by clearing the site data in their browser."
-msgstr ""
+msgstr "„Alle Einstellungen zurücksetzen“ im Panel löscht die gespeicherten Schlüssel sofort. Besuchende können sie auch löschen, indem sie die Websitedaten im Browser entfernen."
 
 #: includes/views/admin-page.php:629
 msgid "Uses only voices installed on the visitor’s device (Web Speech API). Online voices are never used, so no text is sent to a speech service."
-msgstr ""
+msgstr "Verwendet nur Stimmen, die auf dem Gerät der Besuchenden installiert sind (Web Speech API). Online-Stimmen werden nie verwendet, sodass kein Text an einen Sprachdienst gesendet wird."
 
 #: includes/views/admin-page.php:632
 msgid "Statistics"
-msgstr ""
+msgstr "Statistik"
 
 #: includes/views/admin-page.php:633
 msgid "None. The plugin does not record whether or how the widget is used."
-msgstr ""
+msgstr "Keine. Das Plugin erfasst nicht, ob oder wie das Widget genutzt wird."
 
 #: includes/views/admin-page.php:636
 msgid "Outside this plugin"
-msgstr ""
+msgstr "Außerhalb dieses Plugins"
 
 #: includes/views/admin-page.php:637
 msgid "WordPress itself contacts WordPress.org, e.g. to check for updates, and may load emoji images from WordPress.org servers. Your theme and other plugins may load external resources as well. None of this is caused by this plugin."
-msgstr ""
+msgstr "WordPress selbst kontaktiert WordPress.org, z. B. um nach Updates zu suchen, und lädt unter Umständen Emoji-Bilder von WordPress.org-Servern. Theme und andere Plugins können ebenfalls externe Ressourcen laden. Nichts davon wird von diesem Plugin verursacht."
 
 #: includes/views/admin-page.php:640
 msgid "Session recording and heatmaps"
-msgstr ""
+msgstr "Sitzungsaufzeichnung und Heatmaps"
 
 #: includes/views/admin-page.php:641
 msgid "If such tools run on your website, they can record the classes the widget adds to the html element and thereby the adjustments a visitor uses. Please take this into account."
-msgstr ""
+msgstr "Laufen solche Werkzeuge auf der Website, können sie die Klassen aufzeichnen, die das Widget dem html-Element hinzufügt, und damit die von Besuchenden genutzten Anpassungen. Bitte berücksichtigen Sie das."
 
 #: includes/views/admin-page.php:644
 msgid "Legal assessment"
-msgstr ""
+msgstr "Rechtliche Einschätzung"
 
 #: includes/views/admin-page.php:645
 msgid "Storing the settings in the browser is meant to be strictly necessary for the function the visitor explicitly requests (e.g. § 25 (2) no. 2 TDDDG in Germany, Art. 5 (3) ePrivacy Directive). The mode “Always remember on the visitor’s device” keeps settings longer without asking. This is not legal advice – please check your situation yourself."
-msgstr ""
+msgstr "Die Speicherung der Einstellungen im Browser soll für die von den Besuchenden ausdrücklich gewünschte Funktion unbedingt erforderlich sein (z. B. § 25 Abs. 2 Nr. 2 TDDDG in Deutschland, Art. 5 Abs. 3 ePrivacy-Richtlinie). Der Modus „Immer auf dem Gerät der Besuchenden merken“ hält Einstellungen länger, ohne zu fragen. Das ist keine Rechtsberatung – bitte prüfen Sie Ihre Situation selbst."
 
 #. translators: %s: link to the privacy policy guide of WordPress.
 #: includes/views/admin-page.php:653
 #, php-format
 msgid "A suggested text for your privacy policy is available in the %s."
-msgstr ""
+msgstr "Ein Textvorschlag für die Datenschutzerklärung steht im %s bereit."
 
 #: includes/views/admin-page.php:654
 msgid "privacy policy guide"
-msgstr ""
+msgstr "Leitfaden zur Datenschutzerklärung"
 
 #: includes/views/admin-page.php:659
 msgid "Developer notes"
-msgstr ""
+msgstr "Hinweise für Entwickler"
 
 #: includes/views/admin-page.php:661
 msgid "Open the panel from your own button or link"
-msgstr ""
+msgstr "Das Panel über eine eigene Schaltfläche oder einen eigenen Link öffnen"
 
 #. translators: 1: CSS class, 2: link target, 3: HTML attribute.
 #: includes/views/admin-page.php:666
 #, php-format
 msgid "Give any element the class %1$s, link to %2$s or add the attribute %3$s."
-msgstr ""
+msgstr "Einem beliebigen Element die Klasse %1$s geben, auf %2$s verlinken oder das Attribut %3$s hinzufügen."
 
 #: includes/views/admin-page.php:672
 msgid "Display settings"
-msgstr ""
+msgstr "Anzeigeeinstellungen"
 
 #: includes/views/admin-page.php:674
 msgid "Exclude areas"
-msgstr ""
+msgstr "Bereiche ausschließen"
 
 #. translators: %s: HTML attribute.
 #: includes/views/admin-page.php:679
 #, php-format
 msgid "Elements with the attribute %s and their content are not changed by the adjustments (see also “Excluded areas” on the Advanced tab)."
-msgstr ""
+msgstr "Elemente mit dem Attribut %s und ihr Inhalt werden von den Anpassungen nicht verändert (siehe auch „Ausgeschlossene Bereiche“ im Tab „Erweitert“)."
 
 #: includes/views/admin-page.php:684
 msgid "JavaScript"
-msgstr ""
+msgstr "JavaScript"
 
 #. translators: %s: name of a JavaScript event.
 #: includes/views/admin-page.php:690
 #, php-format
 msgid "the event %s on the document after every change (detail: state, changed)."
-msgstr ""
+msgstr "das Ereignis %s auf dem Dokument nach jeder Änderung (detail: state, changed)."
 
 #: includes/views/admin-page.php:695
 msgid "PHP filters"
-msgstr ""
+msgstr "PHP-Filter"
 
 #: includes/views/admin-page.php:697
 msgid "Styling"
-msgstr ""
+msgstr "Gestaltung"
 
 #. translators: 1: CSS example, 2: list of part names.
 #: includes/views/admin-page.php:702
 #, php-format
 msgid "The widget uses a shadow root. Style it from your theme with CSS parts, e.g. %1$s. Available parts: %2$s."
-msgstr ""
+msgstr "Das Widget verwendet ein Shadow Root. Es lässt sich im Theme mit CSS-Parts gestalten, z. B. %1$s. Verfügbare Parts: %2$s."
 
 #: includes/views/admin-page.php:723
 msgid "Live preview"
-msgstr ""
+msgstr "Live-Vorschau"
 
 #: includes/views/admin-page.php:724
 msgid "Shows your changes immediately, before saving. Visitors see them only after you save. In the preview, the readable and the dyslexia-friendly font are replaced by similar system fonts."
-msgstr ""
+msgstr "Zeigt Änderungen sofort, noch vor dem Speichern. Besuchende sehen sie erst nach dem Speichern. In der Vorschau werden die gut lesbare und die legasthenie-freundliche Schrift durch ähnliche Systemschriften ersetzt."
 
 #: includes/views/admin-page.php:726
 msgid "Screen size of the preview"
-msgstr ""
+msgstr "Bildschirmgröße der Vorschau"
 
 #: includes/views/admin-page.php:727
 msgid "Desktop"
-msgstr ""
+msgstr "Desktop"
 
 #: includes/views/admin-page.php:728
 msgid "Mobile"
-msgstr ""
+msgstr "Mobil"
 
 #: includes/views/admin-page.php:730
 msgid "Show panel"
-msgstr ""
+msgstr "Panel anzeigen"
 
 #: includes/views/admin-page.php:734
 msgid "Live preview of the accessibility widget"
-msgstr ""
+msgstr "Live-Vorschau des Widgets für Anzeige- und Lesehilfen"

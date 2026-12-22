@@ -8,7 +8,7 @@
 # Not scanned: languages/ (generated translations; they contain the plugin header
 # strings such as the Plugin URI, which is never requested).
 # Allowed: XML namespace identifiers (never requested) and the plugin header /
-# license URLs in wp-localaccessible.php, plus comments that only document URLs.
+# license URLs in localaccessible.php, plus comments that only document URLs.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -17,7 +17,7 @@ files=$(git ls-files -- '*.php' '*.js' '*.css' '*.svg' '*.json' | grep -v -E '^(
 
 url_hits=$(grep -H -n -i -E "https?://[a-z0-9.-]+|[\"'(]//[a-z0-9-]+(\.[a-z0-9-]+)+" $files \
 	| grep -v -E "www\.w3\.org/(2000/svg|1999/xhtml|1999/xlink)" \
-	| grep -v -E "^wp-localaccessible\.php:[0-9]+: \* (Plugin URI|License URI|Update URI):" \
+	| grep -v -E "^localaccessible\.php:[0-9]+: \* (Plugin URI|License URI):" \
 	| grep -v -E ":[0-9]+:\s*(\*|//|#)" || true)
 if [ -n "$url_hits" ]; then
 	echo "External URLs found:"

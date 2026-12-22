@@ -2,7 +2,7 @@
 /**
  * Plugin orchestrator: boots the components, loads translations and handles activation.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,7 +17,7 @@ final class WPLA_Plugin {
 	 *
 	 * @var string
 	 */
-	const TEXT_DOMAIN = 'wp-localaccessible';
+	const TEXT_DOMAIN = 'localaccessible';
 
 	/**
 	 * The single instance.

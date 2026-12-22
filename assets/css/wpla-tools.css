@@ -1,5 +1,5 @@
 /**
- * WP LocalAccessible – styles of the interactive tools.
+ * LocalAccessible – styles of the interactive tools.
  *
  * Loaded by wpla-tools.js into the shadow root of <wpla-overlays>, so nothing here
  * can leak into the page and theme rules cannot reach the overlays. Overlays live in
@@ -7,7 +7,7 @@
  * No animations or transitions are used, so reduced-motion preferences are honoured
  * by construction.
  *
- * @package WP_LocalAccessible
+ * @package LocalAccessible
  * @since   1.0.0
  */
 
